@@ -1,6 +1,6 @@
 # Module 1 · RiskLens visual inspector: design
 
-Date: 2026-11-28 · Status: final draft, awaiting Brandon's approval · Repo: fork `darwinz/Building-Custom-AI-Capstone`
+Date: 2026-11-28 · Status: approved by Brandon 2026-11-29 · Repo: fork `darwinz/Building-Custom-AI-Capstone`
 
 ## Intent
 
