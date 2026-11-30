@@ -155,3 +155,17 @@ def test_manifest_covers_every_row():
     assert all(set(r) == {"image_id", "source_path", "label", "defect_type", "pool"} for r in m)
     assert len({r["image_id"] for r in m}) == len(rows)
     assert sum(r["pool"] == "unused" for r in m) == 59
+
+
+def test_manifest_paths_relative():
+    ns = pure_namespace("split")
+    a = _fixture_rows()
+    b = _fixture_rows()
+    for img, _ in b:
+        img.info["source_path"] = img.info["source_path"].replace("/x/", "/cache/other/snapshots/abc123/")
+    ma = ns["build_split"](a, 42)["manifest"]
+    mb = ns["build_split"](b, 42)["manifest"]
+    assert all(not r["source_path"].startswith("/") for r in ma)
+    assert {r["source_path"] for r in ma if r["defect_type"] == "good"} >= {"train/good/000.png"}
+    assert any(r["source_path"] == "test/broken_large/000.png" for r in ma)
+    assert ma == mb
