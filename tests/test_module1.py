@@ -44,3 +44,114 @@ def test_stage1_headings_present():
 def test_pure_namespace_missing_marker():
     with pytest.raises(KeyError):
         pure_namespace("does-not-exist")
+
+
+# ---- Task 2: split builder -------------------------------------------------
+from PIL import Image
+
+
+def _fixture_rows():
+    """120 GOOD + 20/22/21 defective, each a unique 4x4 RGB image with a source_path."""
+    rows, n = [], 0
+
+    def make(path, label):
+        nonlocal n
+        n += 1
+        img = Image.new("RGB", (4, 4), (n % 256, (n // 256) % 256, 7))
+        img.info["source_path"] = path
+        rows.append((img, label))
+
+    for i in range(120):
+        make(f"/x/images/train/bottle/good/{i:03d}.png", "good")
+    for typ, count in [("broken_large", 20), ("broken_small", 22), ("contamination", 21)]:
+        for i in range(count):
+            make(f"/x/images/test/bottle/{typ}/{i:03d}.png", "defective")
+    return rows
+
+
+POOLS = ["test", "dev_scoring", "dev_exemplars", "reserve", "unused"]
+
+
+def _ids(ns, pool_rows):
+    return [ns["image_id"](img) for img, _ in pool_rows]
+
+
+def _count(rows, label):
+    return sum(1 for _, lab in rows if lab == label)
+
+
+def test_split_counts():
+    ns = pure_namespace("split")
+    s = ns["build_split"](_fixture_rows(), 42)
+    assert (_count(s["test"], "good"), _count(s["test"], "defective")) == (30, 30)
+    assert (_count(s["dev_scoring"], "good"), _count(s["dev_scoring"], "defective")) == (21, 21)
+    assert (_count(s["dev_exemplars"], "good"), _count(s["dev_exemplars"], "defective")) == (1, 3)
+    assert (_count(s["reserve"], "good"), _count(s["reserve"], "defective")) == (9, 9)
+    assert len(s["unused"]) == 59 and _count(s["unused"], "good") == 59
+    per_type = {}
+    for img, _ in s["test"]:
+        t = ns["defect_type_of"](img)
+        per_type[t] = per_type.get(t, 0) + 1
+    assert per_type == {"good": 30, "broken_large": 10, "broken_small": 10, "contamination": 10}
+    # GOOD first, then defect types alphabetically
+    types = [ns["defect_type_of"](img) for img, _ in s["test"]]
+    assert types == sorted(types, key=lambda t: (t != "good", t))
+
+
+def test_split_disjoint_and_validates():
+    ns = pure_namespace("split")
+    s = ns["build_split"](_fixture_rows(), 42)
+    seen = set()
+    for pool in POOLS:
+        ids = _ids(ns, s[pool])
+        assert not seen & set(ids)
+        seen |= set(ids)
+    assert len(seen) == len(_fixture_rows())
+    out = ns["validate_image_split"](s["test"], s["dev_scoring"] + s["dev_exemplars"])
+    assert out["test_counts"] == {"good": 30, "defective": 30}
+
+
+def test_split_is_order_independent():
+    ns = pure_namespace("split")
+    rows = _fixture_rows()
+    a = ns["build_split"](rows, 42)
+    b = ns["build_split"](list(reversed(rows)), 42)
+    c = ns["build_split"](rows, 42)
+    for pool in POOLS:
+        assert _ids(ns, a[pool]) == _ids(ns, b[pool]) == _ids(ns, c[pool])
+    assert a["manifest"] == b["manifest"]
+
+
+def test_split_seed_changes_membership():
+    ns = pure_namespace("split")
+    rows = _fixture_rows()
+    assert (_ids(ns, ns["build_split"](rows, 42)["test"])
+            != _ids(ns, ns["build_split"](rows, 43)["test"]))
+
+
+def test_split_short_group_raises():
+    ns = pure_namespace("split")
+    rows = [r for r in _fixture_rows() if "contamination" not in r[0].info["source_path"]]
+    cont = [r for r in _fixture_rows() if "contamination" in r[0].info["source_path"]][:15]
+    with pytest.raises(ValueError):
+        ns["build_split"](rows + cont, 42)
+
+
+def test_split_does_not_mutate_input():
+    ns = pure_namespace("split")
+    rows = _fixture_rows()
+    before = [(id(i), l, i.info["source_path"]) for i, l in rows]
+    ns["build_split"](rows, 42)
+    assert before == [(id(i), l, i.info["source_path"]) for i, l in rows]
+
+
+def test_manifest_covers_every_row():
+    ns = pure_namespace("split")
+    rows = _fixture_rows()
+    s = ns["build_split"](rows, 42)
+    m = s["manifest"]
+    assert len(m) == len(rows)
+    assert {r["pool"] for r in m} == set(POOLS)
+    assert all(set(r) == {"image_id", "source_path", "label", "defect_type", "pool"} for r in m)
+    assert len({r["image_id"] for r in m}) == len(rows)
+    assert sum(r["pool"] == "unused" for r in m) == 59
