@@ -275,3 +275,79 @@ def test_parse_unrepresentable_reply():
     r = _parse()(BadRepr())
     assert r["fallback"] is True and r["verdict"] == "DEFECTIVE"
     assert r["raw_reply"] == "<unrepresentable BadRepr>"
+
+
+# ---- Task 4: messages, images and evidence helpers --------------------------
+def _img(size, color=(1, 2, 3), mode="RGB"):
+    return Image.new(mode, (size, size), color)
+
+
+def _msgs():
+    return pure_namespace("messages")
+
+
+def test_build_messages_zero_shot():
+    q = _img(8)
+    out = _msgs()["build_messages"](q, "PROMPT")
+    assert len(out) == 1 and out[0]["role"] == "user"
+    assert out[0]["content"] == [{"type": "image", "image": q}, {"type": "text", "text": "PROMPT"}]
+
+
+def test_build_messages_few_shot_order():
+    ex = [(_img(8, (i, i, i)), '{"verdict": "GOOD"}') for i in range(4)]
+    q = _img(8, (200, 0, 0))
+    out = _msgs()["build_messages"](q, "P", ex)
+    assert len(out) == 9
+    assert [m["role"] for m in out] == ["user", "assistant"] * 4 + ["user"]
+    for i, (img, ans) in enumerate(ex):
+        assert out[2 * i]["content"] == [{"type": "image", "image": img}, {"type": "text", "text": "P"}]
+        assert out[2 * i + 1]["content"] == [{"type": "text", "text": ans}]
+    images = [p["image"] for m in out for p in m["content"] if p["type"] == "image"]
+    assert len(images) == 5 and images[-1] is q
+
+
+def test_prepare_image_no_upscale():
+    prep = _msgs()["prepare_image"]
+    src = _img(900)
+    for size in (900, 1024, None):
+        out = prep(src, size)
+        assert out.size == (900, 900) and out.mode == "RGB" and out is not src
+    assert prep(src, 384).size == (384, 384)
+    assert prep(_img(900, 5, "L"), None).mode == "RGB"
+    assert src.size == (900, 900)
+
+
+def test_evidence_guard_modes(tmp_path):
+    g = pure_namespace("evidence")["evidence_guard"]
+    missing, present = str(tmp_path / "a.json"), tmp_path / "b.json"
+    present.write_text("{}")
+    assert g(missing, "run") is True
+    with pytest.raises(FileExistsError):
+        g(str(present), "run")
+    assert g(str(present), "load") is False
+    with pytest.raises(FileNotFoundError):
+        g(missing, "load")
+    with pytest.raises(ValueError):
+        g(missing, "bogus")
+
+
+def test_to_prediction():
+    tp = pure_namespace("evidence")["to_prediction"]
+    assert tp({"verdict": "GOOD"}) == "good"
+    assert tp({"verdict": "DEFECTIVE"}) == "defective"
+    for bad in ({"verdict": "MAYBE"}, {}, {"verdict": "good"}, None, "GOOD", ["GOOD"]):
+        assert tp(bad) == "invalid"
+
+
+def test_select_rung_tiebreaks():
+    sel = pure_namespace("evidence")["select_rung"]
+
+    def e(f1, fb=0, sec=1.0):
+        return {"metrics": {"defect_f1": f1}, "fallback_count": fb, "mean_seconds": sec}
+
+    assert sel({"a": e(0.8), "b": e(0.9)}) == "b"
+    assert sel({"a": e(0.9, 3), "b": e(0.9, 1)}) == "b"
+    assert sel({"a": e(0.9, 1, 5.0), "b": e(0.9, 1, 2.0)}) == "b"
+    assert sel({"z": e(0.9), "a": e(0.9)}) == "a"
+    with pytest.raises(ValueError):
+        sel({})
