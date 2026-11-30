@@ -351,3 +351,43 @@ def test_select_rung_tiebreaks():
     assert sel({"z": e(0.9), "a": e(0.9)}) == "a"
     with pytest.raises(ValueError):
         sel({})
+
+
+# ---- Task 5: GPU cells (structure only; nothing here touches a GPU) ----------
+import ast
+
+
+def _top_level_names(source):
+    names = set()
+    for node in ast.parse(source).body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.add(node.name)
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            names |= {t.id for t in targets if isinstance(t, ast.Name)}
+    return names
+
+
+def test_stage1_gpu_cells_defined():
+    defined = set()
+    for c in nb.cells:
+        if c.cell_type == "code":
+            defined |= _top_level_names(c.source)
+    for name in ["ask_vlm_messages", "make_inspector", "run_dev", "inspect", "ensure_locked_revision",
+                 "PROMPTS", "EXEMPLAR_ANSWERS", "CHOSEN_SIZE", "CHOSEN_PROCESSOR_KWARGS"]:
+        assert name in defined, name
+    idx = [i for i, c in enumerate(nb.cells)
+           if c.cell_type == "markdown" and "📊 Evaluation · Stage 1" in c.source]
+    assert len(idx) == 1
+    lock = nb.cells[idx[0] - 1]
+    assert lock.cell_type == "code" and "CHOSEN_SIZE" in _top_level_names(lock.source)
+    assert 'freeze_record(FINAL_CONFIG_PATH' in lock.source
+
+
+def test_stage1_gpu_cells_constants():
+    src = "\n".join(c.source for c in nb.cells if c.cell_type == "code")
+    assert "MAX_NEW_TOKENS = 160" in src and "SIZES = [384, 640, 900]" in src
+    assert not any(c.cell_type == "code" and "NotImplementedError(\"D1." in c.source
+                   for c in nb.cells[:[i for i, c in enumerate(nb.cells) if "📊 Evaluation · Stage 1" in c.source][0]])
+    # Sweep B must never assign to the global processor's settings.
+    assert "processor.image_processor.size =" not in src
