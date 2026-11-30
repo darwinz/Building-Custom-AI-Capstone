@@ -251,10 +251,27 @@ def test_parse_never_raises():
     fuzz = ['{', '}{', '{"verdict":}', '}', '{{{{', '"', '\\', '{"a":"', '{"verdict":"GOOD"',
             '```', '```json\n{', '[]', '[{"verdict":"GOOD"}]', '{"verdict":"GOOD","description":"x"',
             '\x00{', '{"verdict":NaN}', '{"verdict":"GOOD","description":"' + "{" * 500,
-            '{} {}', '{"verdict":{"a":1},"description":"x"}', 'null', '12']
+            '{} {}', '{"verdict":{"a":1},"description":"x"}', 'null', '12',
+            '{"a":' * 5000 + '1' + '}' * 5000]
     assert len(fuzz) >= 20
-    for s in fuzz + [None, 5, b"x", [], {}, object()]:
+    class BadRepr:
+        def __repr__(self):
+            raise RuntimeError("boom")
+
+    for s in fuzz + [None, 5, b"x", [], {}, object(), BadRepr()]:
         r = p(s)
+        assert set(r) == {"verdict", "defect_type", "description", "raw_reply", "fallback"}
+        assert isinstance(r["raw_reply"], str)
         assert r["verdict"] in ("GOOD", "DEFECTIVE")
         if r["fallback"]:
             assert r["verdict"] == "DEFECTIVE"
+
+
+def test_parse_unrepresentable_reply():
+    class BadRepr:
+        def __repr__(self):
+            raise RuntimeError("boom")
+
+    r = _parse()(BadRepr())
+    assert r["fallback"] is True and r["verdict"] == "DEFECTIVE"
+    assert r["raw_reply"] == "<unrepresentable BadRepr>"
