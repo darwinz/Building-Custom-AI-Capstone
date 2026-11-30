@@ -169,3 +169,92 @@ def test_manifest_paths_relative():
     assert {r["source_path"] for r in ma if r["defect_type"] == "good"} >= {"train/good/000.png"}
     assert any(r["source_path"] == "test/broken_large/000.png" for r in ma)
     assert ma == mb
+
+
+# ---- D1.3 parser ----------------------------------------------------------
+
+def _parse():
+    return pure_namespace("parser")["parse_inspection"]
+
+
+def _reply(**kw):
+    return json.dumps(kw)
+
+
+def test_parse_valid_good():
+    r = _parse()('{"verdict":"GOOD","defect_type":"x","description":"Clean rim."}')
+    assert r["verdict"] == "GOOD" and r["defect_type"] is None
+    assert r["description"] == "Clean rim." and r["fallback"] is False
+
+
+def test_parse_valid_defective():
+    p = _parse()
+    r = p(_reply(verdict="DEFECTIVE", defect_type=" broken_large ", description=" Chip. "))
+    assert (r["verdict"], r["defect_type"], r["description"], r["fallback"]) == \
+        ("DEFECTIVE", "broken_large", "Chip.", False)
+    for dt in ({}, {"defect_type": ""}, {"defect_type": "  "}, {"defect_type": 5}, {"defect_type": None}):
+        r = p(_reply(verdict="DEFECTIVE", description="Chip.", **dt))
+        assert r["defect_type"] == "unspecified" and r["fallback"] is False
+
+
+def test_parse_fenced_and_prose():
+    p = _parse()
+    body = '{"verdict":"DEFECTIVE","defect_type":"contamination","description":"Stain."}'
+    r = p(f"Sure!\n```json\n{body}\n```\nThanks")
+    assert r["verdict"] == "DEFECTIVE" and r["defect_type"] == "contamination" and not r["fallback"]
+    two = body + ' {"verdict":"GOOD","defect_type":null,"description":"Fine."}'
+    assert p(two)["verdict"] == "DEFECTIVE"
+
+
+def test_parse_braces_inside_strings():
+    p = _parse()
+    r = p('{"verdict":"DEFECTIVE","defect_type":"broken_small","description":"a {chipped} rim"}')
+    assert r["description"] == "a {chipped} rim" and not r["fallback"]
+    r = p('{"verdict":"GOOD","description":"quote \\" and } brace"}')
+    assert r["description"] == 'quote " and } brace' and not r["fallback"]
+
+
+def test_parse_verdict_normalization():
+    p = _parse()
+    assert p(_reply(verdict=" defective ", description="d"))["verdict"] == "DEFECTIVE"
+    assert p(_reply(verdict="good", description="d"))["verdict"] == "GOOD"
+    for v in ("NOT DEFECTIVE", "Good.", "BAD", "", None, ["GOOD"]):
+        r = p(_reply(verdict=v, description="d"))
+        assert r["fallback"] is True and r["verdict"] == "DEFECTIVE"
+
+
+def test_parse_no_defects_prose():
+    r = _parse()("No defects found.")
+    assert r["fallback"] is True and r["verdict"] == "DEFECTIVE"
+    assert r["defect_type"] == "unparsed_reply" and r["raw_reply"] == "No defects found."
+    assert r["description"] == "Model reply could not be parsed; route to manual review."
+
+
+def test_parse_missing_description():
+    p = _parse()
+    for extra in ({}, {"description": ""}, {"description": "   "}, {"description": 3}):
+        assert p(_reply(verdict="GOOD", **extra))["fallback"] is True
+
+
+def test_parse_non_string_and_empty():
+    ns = pure_namespace("parser")
+    assert ns["FALLBACK_DEFECT_TYPE"] == "unparsed_reply"
+    for bad, raw in ((None, "None"), ("", "")):
+        r = ns["parse_inspection"](bad)
+        assert r["fallback"] is True and r["verdict"] == "DEFECTIVE"
+        assert r["defect_type"] == "unparsed_reply" and r["description"] and r["raw_reply"] == raw
+        assert set(r) == {"verdict", "defect_type", "description", "raw_reply", "fallback"}
+
+
+def test_parse_never_raises():
+    p = _parse()
+    fuzz = ['{', '}{', '{"verdict":}', '}', '{{{{', '"', '\\', '{"a":"', '{"verdict":"GOOD"',
+            '```', '```json\n{', '[]', '[{"verdict":"GOOD"}]', '{"verdict":"GOOD","description":"x"',
+            '\x00{', '{"verdict":NaN}', '{"verdict":"GOOD","description":"' + "{" * 500,
+            '{} {}', '{"verdict":{"a":1},"description":"x"}', 'null', '12']
+    assert len(fuzz) >= 20
+    for s in fuzz + [None, 5, b"x", [], {}, object()]:
+        r = p(s)
+        assert r["verdict"] in ("GOOD", "DEFECTIVE")
+        if r["fallback"]:
+            assert r["verdict"] == "DEFECTIVE"
