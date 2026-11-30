@@ -416,3 +416,21 @@ def test_lock_cell_reads_saved_evidence():
     # No dependence on D1.4/D1.7 session state.
     names = {n.id for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
     assert not names & {"ladder", "resolution", "SIZES", "LADDER_PATH", "RESOLUTION_PATH"}
+
+
+def _cell(cid):
+    [c] = [c for c in nb.cells if c.get("id") == cid]
+    return c.source
+
+
+def test_final_wave_structure():
+    assert "use_cache=True" in _cell("a5ce4da7")
+    assert "GOOD|DEFECTIVE" not in _cell("17c84f64")  # the prompt contract is prose, not a template to echo
+    for cid, path in [("17c84f64", "LADDER_PATH"), ("b5f63c19", "RESOLUTION_PATH")]:
+        assert f'"load" if os.path.exists({path}) else M1_EVIDENCE_MODE' in _cell(cid)
+    contract = _cell("m1-d14-contract-011")
+    assert "parse_inspection" in contract and "ladder[CHOSEN_RUNG][\"records\"]" in contract
+    assert "ask_vlm" not in contract and "inspect(" not in contract  # display only, no model calls
+    assert '_entry["vlm_revision"]' in _lock_cell()
+    probe = _cell("m1-d12-probe-006")
+    assert "dev_scoring[:6]" not in probe and "defect_type_of" in probe
