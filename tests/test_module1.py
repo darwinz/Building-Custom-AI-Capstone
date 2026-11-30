@@ -391,3 +391,28 @@ def test_stage1_gpu_cells_constants():
                    for c in nb.cells[:[i for i, c in enumerate(nb.cells) if "📊 Evaluation · Stage 1" in c.source][0]])
     # Sweep B must never assign to the global processor's settings.
     assert "processor.image_processor.size =" not in src
+
+
+def _lock_cell():
+    idx = [i for i, c in enumerate(nb.cells)
+           if c.cell_type == "markdown" and "📊 Evaluation · Stage 1" in c.source][0]
+    return nb.cells[idx - 1].source
+
+
+def test_lock_cell_payload_keys():
+    tree = ast.parse(_lock_cell())
+    payloads = [n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.value, ast.Dict)
+                and any(isinstance(t, ast.Name) and t.id == "final_config" for t in n.targets)]
+    assert len(payloads) == 1
+    keys = {k.value for k in payloads[0].keys}
+    assert keys == {"rung", "prompt", "exemplar_ids", "exemplar_answers", "max_new_tokens", "size",
+                    "processor_kwargs", "vlm_id", "vlm_revision", "fallback_policy", "split_sha256"}
+
+
+def test_lock_cell_reads_saved_evidence():
+    src = _lock_cell()
+    assert "evidence/m1_dev_ladder.json" in src and "evidence/m1_resolution.json" in src
+    assert "CHOSEN_RUNG = select_rung(_saved_ladder)" in src
+    # No dependence on D1.4/D1.7 session state.
+    names = {n.id for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+    assert not names & {"ladder", "resolution", "SIZES", "LADDER_PATH", "RESOLUTION_PATH"}
