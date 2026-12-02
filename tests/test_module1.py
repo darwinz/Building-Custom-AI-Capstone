@@ -434,3 +434,12 @@ def test_final_wave_structure():
     assert '_entry["vlm_revision"]' in _lock_cell()
     probe = _cell("m1-d12-probe-006")
     assert "dev_scoring[:6]" not in probe and "defect_type_of" in probe
+
+
+def test_setup_cell_forces_fp16_on_pre_ampere():
+    # Spec: a T4 runs fp16. Emulated bf16 on sm_75 disables SDPA's memory-efficient kernel (r3 OOM'd at 7.59 GiB).
+    src = _cell("m1-setup-000")
+    assert "torch.cuda.get_device_capability(0) < (8, 0) and DTYPE == torch.bfloat16" in src
+    assert "DTYPE = torch.float16" in src and 'environment["dtype"] = str(DTYPE)' in src
+    assert "revision=VLM_REVISION, dtype=DTYPE" in src
+    ast.parse(src)
