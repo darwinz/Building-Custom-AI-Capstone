@@ -58,3 +58,9 @@ All three score accuracy 0.500, recall 1.000, F1 0.667: exactly the constant alw
 ## Left to the builder
 
 Helper names, cell placement, and the exact table layout.
+
+## Amendment 2026-12-07: r5_scored_fields
+
+**What r4 showed** (`evidence/m1_dev_ladder_r4.json`): acc 0.929, P 1.000, R 0.857, F1 0.923, leave-one-out F1 0.923, dev AUROC 0.907, threshold +3.909, pass-1/pass-2 mismatch 0. All 24 GOOD verdicts used the text fallback, because every GOOD continuation was `"defect_type": null, "description": null`. The verdicts were right, but each GOOD note said "route to manual review", and C1.2 names "returning empty defect evidence" as a common mistake. The 3 errors are all missed contamination, scoring just under the threshold (3.35–3.77).
+
+**Change.** `r5_scored_fields` is r4 with one difference: a GOOD verdict's continuation is prefilled through `{"verdict": "GOOD", "defect_type": null, "description": "`, so the model has to write the description as a string. The DEFECTIVE path is unchanged. Scores, threshold and verdicts are identical to r4 by construction; only the text fields, fallback count and s/img can differ. Under the existing `select_rung` rule (equal selection F1, then fewer fallbacks), r5 wins if it reduces fallbacks. It is saved write-once to `evidence/m1_dev_ladder_r5.json`. D1.7, the lock and `build_final_inspector` handle both scored rungs (`SCORED_RUNGS`).

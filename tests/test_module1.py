@@ -559,13 +559,15 @@ def test_scored_rung_cells_structure():
         assert name in _top_level_names(d13), name
     assert d13.count("continue_final_message=True") == 1
     assert "make_scored_inspector(" in d13.split("def build_final_inspector")[1]
-    assert '"load" if os.path.exists(R4_PATH) else M1_EVIDENCE_MODE' in d14
-    assert 'R4_PATH = "evidence/m1_dev_ladder_r4.json"' in d14
-    assert "measure_scored(" in d14 and 'ladder_v1["r2_checklist"]["prompt"]' in d14
-    assert "measure_scored(" in d17
-    assert '"evidence/m1_dev_ladder_r4.json"' in lock and "score_mismatch" in lock
+    assert '"load" if os.path.exists(_path) else M1_EVIDENCE_MODE' in d14
+    assert 'R4_PATH = "evidence/m1_dev_ladder_r4.json"' in d14 and 'R5_PATH = "evidence/m1_dev_ladder_r5.json"' in d14
+    assert "fields=_rung == R5_RUNG" in d14 and 'ladder_v1["r2_checklist"]["prompt"]' in d14
+    assert "measure_scored(" in d17 and "CHOSEN_RUNG in SCORED_RUNGS" in d17
+    assert '"evidence/m1_dev_ladder_r4.json"' in lock and '"evidence/m1_dev_ladder_r5.json"' in lock
+    assert "score_mismatch" in lock and "CHOSEN_RUNG in SCORED_RUNGS" in lock
+    assert "fields=cfg[\"rung\"] == R5_RUNG" in d13
     names = {n.id for n in ast.walk(ast.parse(lock)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-    assert not names & {"ladder", "ladder_v1", "ladder_r4", "R4_PATH"}
+    assert not names & {"ladder", "ladder_v1", "R4_PATH", "R5_PATH"}
     [policy] = [ast.literal_eval(n.value) for n in ast.parse(d13).body
                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "FALLBACK_POLICY"]
     assert "never GOOD" in policy and "r4_scored" in policy and "keeps the scored verdict" in policy
@@ -590,3 +592,27 @@ def test_prefill_tokenization_with_real_processor():
         full = ids(ns["VERDICT_PREFILL"] + cand)
         assert full[:len(base)] == base and len(full) > len(base)
         assert proc.tokenizer.decode(full[len(base):]) == cand
+
+
+def test_continuation_prefill_r4_and_r5():
+    ns = _scoring()
+    cp = ns["continuation_prefill"]
+    assert cp("DEFECTIVE", fields=False) == '{"verdict": "DEFECTIVE", '
+    assert cp("GOOD", fields=False) == '{"verdict": "GOOD", '
+    # r5 starts a GOOD reply's text fields so the model must write the description as a string.
+    assert cp("GOOD", fields=True) == '{"verdict": "GOOD", "defect_type": null, "description": "'
+    assert cp("DEFECTIVE", fields=True) == '{"verdict": "DEFECTIVE", '
+    assert ns["SCORED_RUNGS"] == ("r4_scored", "r5_scored_fields")
+    # A completed r5 GOOD reply parses without fallback; an unfinished one keeps GOOD with the text fallback.
+    done = ns["parse_inspection"](cp("GOOD", fields=True) + 'Rim and glass look intact."}')
+    note = ns["scored_note"](done, "GOOD", -2.0, 3.9)
+    assert note["fallback"] is False and note["description"] == "Rim and glass look intact."
+    cut = ns["parse_inspection"](cp("GOOD", fields=True) + "Rim and glass look")
+    note = ns["scored_note"](cut, "GOOD", -2.0, 3.9)
+    assert note["verdict"] == "GOOD" and note["fallback"] is True
+
+
+def test_c12_display_names_the_rung_source_file():
+    src = _cell("m1-d14-contract-011")
+    assert '(evidence/m1_dev_ladder.json)' not in src
+    assert "R5_RUNG: R5_PATH" in src and "R4_RUNG: R4_PATH" in src
