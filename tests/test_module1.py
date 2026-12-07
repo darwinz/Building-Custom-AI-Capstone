@@ -351,6 +351,11 @@ def test_select_rung_tiebreaks():
     assert sel({"z": e(0.9), "a": e(0.9)}) == "a"
     with pytest.raises(ValueError):
         sel({})
+    # A fitted rung (r4_scored) is ranked by its leave-one-out selection_metrics, not its in-sample metrics.
+    fitted = {**e(0.95), "selection_metrics": {"defect_f1": 0.6}}
+    assert sel({"r2": e(0.667), "r4": fitted}) == "r2"
+    fitted = {**e(0.95), "selection_metrics": {"defect_f1": 0.8}}
+    assert sel({"r2": e(0.667), "r4": fitted}) == "r4"
 
 
 # ---- Task 5: GPU cells (structure only; nothing here touches a GPU) ----------
@@ -406,7 +411,7 @@ def test_lock_cell_payload_keys():
     assert len(payloads) == 1
     keys = {k.value for k in payloads[0].keys}
     assert keys == {"rung", "prompt", "exemplar_ids", "exemplar_answers", "max_new_tokens", "size",
-                    "processor_kwargs", "vlm_id", "vlm_revision", "fallback_policy", "split_sha256"}
+                    "processor_kwargs", "vlm_id", "vlm_revision", "fallback_policy", "split_sha256", "threshold"}
 
 
 def test_lock_cell_reads_saved_evidence():
@@ -443,3 +448,145 @@ def test_setup_cell_forces_fp16_on_pre_ampere():
     assert "DTYPE = torch.float16" in src and 'environment["dtype"] = str(DTYPE)' in src
     assert "revision=VLM_REVISION, dtype=DTYPE" in src
     ast.parse(src)
+
+
+# ---- Spec addendum 2026-12-06: r4_scored (score-based verdict) --------------
+def _scoring():
+    return pure_namespace("parser", "scoring")
+
+
+G, D = "good", "defective"
+
+
+def test_threshold_candidates_cover_both_extremes():
+    cands = _scoring()["threshold_candidates"]([2.0, -1.0, 2.0, 0.5])
+    assert cands == [-2.0, -0.25, 1.25, 3.0]
+    with pytest.raises(ValueError):
+        _scoring()["threshold_candidates"]([])
+
+
+def test_fit_threshold_separable():
+    ns = _scoring()
+    scores, truths = [-3.0, -2.0, 1.0, 4.0], [G, G, D, D]
+    th = ns["fit_threshold"](scores, truths)
+    assert th == -0.5
+    m = ns["scored_metrics"](scores, truths, th)
+    assert m["defect_f1"] == 1.0 and m["accuracy"] == 1.0
+
+
+def test_fit_threshold_constant_scores_is_always_defective():
+    ns = _scoring()
+    th = ns["fit_threshold"]([5.0] * 4, [G, D, G, D])
+    assert th == 4.0  # below every score: always DEFECTIVE beats always GOOD (F1 0.667 vs 0)
+    assert ns["verdict_from_score"](5.0, th) == "DEFECTIVE"
+
+
+def test_fit_threshold_picks_separating_midpoint_and_rejects_bad_input():
+    ns = _scoring()
+    # Distinct candidates always differ in their confusion counts, so a full F1+accuracy tie cannot occur;
+    # the "closest to 0" key only makes the choice deterministic.
+    th = ns["fit_threshold"]([-1.0, 1.0, 3.0], [G, D, D])
+    assert th == 0.0
+    with pytest.raises(ValueError):
+        ns["fit_threshold"]([1.0], [G, D])
+
+
+def test_verdict_from_score_boundary():
+    v = _scoring()["verdict_from_score"]
+    assert v(0.5, 0.5) == "DEFECTIVE" and v(0.49, 0.5) == "GOOD"
+
+
+def test_loo_metrics_pooled():
+    ns = _scoring()
+    scores = [-3.0, -2.5, -2.0, 1.0, 2.0, 3.0]
+    truths = [G, G, G, D, D, D]
+    m = ns["loo_metrics"](scores, truths)
+    assert m["n"] == 6 and m["defect_f1"] == 1.0
+    m = ns["loo_metrics"]([1.0] * 6, truths)  # no signal: every held-out image is called DEFECTIVE
+    assert m["defect_recall"] == 1.0 and m["defect_precision"] == 0.5
+    with pytest.raises(ValueError):
+        ns["loo_metrics"]([1.0], [G])
+
+
+def test_loo_is_not_in_sample():
+    ns = _scoring()
+    # One defective image sits among the good ones: in-sample fitting can still be perfect-ish,
+    # but leave-one-out must lose at least that point.
+    scores = [-2.0, -1.0, 0.0, 0.5, 1.0, 2.0]
+    truths = [G, G, D, G, D, D]
+    fit = ns["scored_metrics"](scores, truths, ns["fit_threshold"](scores, truths))
+    loo = ns["loo_metrics"](scores, truths)
+    assert loo["defect_f1"] <= fit["defect_f1"]
+
+
+def test_auroc():
+    a = _scoring()["auroc"]
+    assert a([-1.0, -2.0, 1.0, 2.0], [G, G, D, D]) == 1.0
+    assert a([1.0, 2.0, -1.0, -2.0], [G, G, D, D]) == 0.0
+    assert a([0.0, 0.0], [G, D]) == 0.5
+    with pytest.raises(ValueError):
+        a([1.0, 2.0], [D, D])
+
+
+def test_scored_note_keeps_scored_verdict_on_malformed_continuation():
+    ns = _scoring()
+    parsed = ns["parse_inspection"]('{"verdict": "GOOD", garbage')
+    assert parsed["fallback"] and parsed["verdict"] == "DEFECTIVE"
+    note = ns["scored_note"](parsed, "GOOD", -1.5, 0.25)
+    assert note["verdict"] == "GOOD" and note["defect_type"] is None and note["fallback"] is True
+    assert note["description"] == ns["FALLBACK_DESCRIPTION"] and note["raw_reply"] == '{"verdict": "GOOD", garbage'
+    assert note["score"] == -1.5 and note["threshold"] == 0.25 and note["verdict_text_conflict"] is False
+    note = ns["scored_note"](parsed, "DEFECTIVE", 2.0, 0.25)
+    assert note["verdict"] == "DEFECTIVE" and note["defect_type"] == ns["FALLBACK_DEFECT_TYPE"]
+    with pytest.raises(ValueError):
+        ns["scored_note"](parsed, "MAYBE", 0.0, 0.0)
+
+
+def test_scored_note_valid_and_conflicting_continuations():
+    ns = _scoring()
+    ok = ns["parse_inspection"]('{"verdict": "DEFECTIVE", "defect_type": "broken_small", "description": "Chip."}')
+    note = ns["scored_note"](ok, "DEFECTIVE", 1.0, 0.0)
+    assert note["defect_type"] == "broken_small" and note["fallback"] is False and not note["verdict_text_conflict"]
+    # Duplicate "verdict" key: json keeps the last one. The score still decides; the conflict is recorded.
+    dup = ns["parse_inspection"]('{"verdict": "GOOD", "verdict": "DEFECTIVE", "defect_type": "x", "description": "d"}')
+    note = ns["scored_note"](dup, "GOOD", -1.0, 0.0)
+    assert note["verdict"] == "GOOD" and note["defect_type"] is None and note["verdict_text_conflict"] is True
+
+
+def test_scored_rung_cells_structure():
+    d13, d14, d17, lock = _cell("a5ce4da7"), _cell("17c84f64"), _cell("b5f63c19"), _lock_cell()
+    for name in ["verdict_score", "ask_vlm_prefilled", "make_scored_inspector", "measure_scored"]:
+        assert name in _top_level_names(d13), name
+    assert d13.count("continue_final_message=True") == 1
+    assert "make_scored_inspector(" in d13.split("def build_final_inspector")[1]
+    assert '"load" if os.path.exists(R4_PATH) else M1_EVIDENCE_MODE' in d14
+    assert 'R4_PATH = "evidence/m1_dev_ladder_r4.json"' in d14
+    assert "measure_scored(" in d14 and 'ladder_v1["r2_checklist"]["prompt"]' in d14
+    assert "measure_scored(" in d17
+    assert '"evidence/m1_dev_ladder_r4.json"' in lock and "score_mismatch" in lock
+    names = {n.id for n in ast.walk(ast.parse(lock)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+    assert not names & {"ladder", "ladder_v1", "ladder_r4", "R4_PATH"}
+    [policy] = [ast.literal_eval(n.value) for n in ast.parse(d13).body
+                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "FALLBACK_POLICY"]
+    assert "never GOOD" in policy and "r4_scored" in policy and "keeps the scored verdict" in policy
+
+
+@pytest.mark.skipif(not __import__("os").environ.get("M1_HF_TESTS"),
+                    reason="needs transformers + the SmolVLM2 processor download; set M1_HF_TESTS=1")
+def test_prefill_tokenization_with_real_processor():
+    from transformers import AutoProcessor
+    ns = _scoring()
+    proc = AutoProcessor.from_pretrained("HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+                                         revision="be92141c8d0ceb98596a923c308ac2bbb4a7c466")
+    msgs = pure_namespace("messages")["build_messages"](Image.new("RGB", (900, 900), (90, 90, 90)), "Is it GOOD?")
+
+    def ids(prefill):
+        turn = {"role": "assistant", "content": [{"type": "text", "text": prefill}]}
+        return proc.apply_chat_template(msgs + [turn], continue_final_message=True, tokenize=True,
+                                        return_dict=True, return_tensors="pt")["input_ids"][0].tolist()
+    base = ids(ns["VERDICT_PREFILL"])
+    assert proc.tokenizer.decode(base[-6:]).endswith(ns["VERDICT_PREFILL"])
+    for cand in ns["VERDICT_CANDIDATES"].values():
+        full = ids(ns["VERDICT_PREFILL"] + cand)
+        assert full[:len(base)] == base and len(full) > len(base)
+        assert proc.tokenizer.decode(full[len(base):]) == cand
