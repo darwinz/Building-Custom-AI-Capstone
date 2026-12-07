@@ -1,0 +1,1287 @@
+{
+  "created_utc": "2026-12-01T00:30:38.229668+00:00",
+  "sha256": "b2aad43ad578bcf1fff2d725254c47bf742296cd2a7fc26ce7df5fefbb8d85cd",
+  "payload": [
+    {
+      "image_id": "b4598c3088eff1a637c09753dd4d915ce92522b2d3cbc666ba757e6dd14587c2",
+      "source_path": "train/good/110.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "5e06aefd75cbdeb75fd3db7961efd6ca06badaf580a8b8607c69d8de08765364",
+      "source_path": "train/good/096.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "f4c312fd9375deff4de9ba3a0025b91a12c6e48bde19accdf2d40ef5c5906c8a",
+      "source_path": "train/good/016.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "cc6e234ceee22cc2a2dc6fb0bc1a19763ed3c9860bda761f43345793a3a28c11",
+      "source_path": "train/good/072.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "12b36e10f3e452f14b8def1388a684e72e04973b45522223af85ecab45d1ab1a",
+      "source_path": "train/good/005.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "491047019fb50e18a44587ec873d0190010609980c046328e9b75fc54aff46ca",
+      "source_path": "train/good/107.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "f103caab784b4a0a38297abd1f55586b6eebd7b1a1a74e460fe4b3f2bbefc4a4",
+      "source_path": "train/good/059.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "b094ffeda4a4146b0d6d8f7dfb8dd7ef4a13af5d0e927265b36aedbba580b90b",
+      "source_path": "train/good/109.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "c04ba4650cbead5238909b1d9b9553c80f11663f4c18e6c247edb9e9ef267899",
+      "source_path": "train/good/066.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "4fe46779d6309e7dd6a9c4f6522a7dceaf47f56fd30ce84f038f4622aad127d3",
+      "source_path": "train/good/020.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "d21e50aaff35221637a0d90c46dde89d6c68fabf9b9a0721b4b69db4c613bb2e",
+      "source_path": "train/good/000.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "9dc00aa9610dca2275ed2e25ee35584a785f1afe6dee5f57fae2f6e008101bad",
+      "source_path": "train/good/090.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "66c7b7471371d2e2bf6858972de33695c70e5692e8f91b786eea3a05a5327245",
+      "source_path": "train/good/068.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "dd4daf619729151be956a77a64bd4cf020211dc1844de40622228b8cbf8f44fb",
+      "source_path": "train/good/051.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "6cc54120faffcbed575334058b96298e71f16b030db893c195999c7df2e3f188",
+      "source_path": "train/good/023.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "4dbe790cb82470cd657399aef870b92c1fac55f583fa785d2d4467bf037fb832",
+      "source_path": "train/good/031.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "9be523a4ee63df7bd509673dee99d292da4779b58abfb4ae279a99ad9039ce8c",
+      "source_path": "train/good/116.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "a13c9eb144bb6072fdc0a01728e5e61fa829f984215a5d4652bb3f7fcaac0a77",
+      "source_path": "train/good/006.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "fc403d016d500a28eb7837607d9191d4ac3aaee2c658c0eac9ecbf266bca3441",
+      "source_path": "train/good/019.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "a8378f6498a09de6e58d9e42843ca14453bb7272c236f5e80383efab41c233f6",
+      "source_path": "train/good/014.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "96664cff5274332d4924bcb7251e5bbe8bd61f77db8e824973284a16ebcf487b",
+      "source_path": "train/good/033.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "ea81c61da2e87a344a8da6647adfcf2d5021367227c75dd6607ed77055f3bbb2",
+      "source_path": "train/good/098.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "f1fd93b859f968122d1175a716ef497a0f908d1d83a7f25656d064d587698346",
+      "source_path": "train/good/065.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "5279ef18989ce994346dbe4a0856ca9125721a2e20ceba0e4621700e2fc53b75",
+      "source_path": "train/good/093.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "51bfc24c68a8928e0d1f940a40ed228aaa531c0738805515a1ac8e50c610db32",
+      "source_path": "train/good/069.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "49fcf980919e9e762158fa11292bb5c167a1adf48ab7ad3347c185241f6bdb13",
+      "source_path": "train/good/024.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "553787e8f71e2240b80541cdcad6fc46cba79467affc9dec6b8db81110c53d85",
+      "source_path": "train/good/043.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "0d10c0d28d833ebb16f0dfe9d7d9f7dd02ae57faa4a7972eee0088f3717f6466",
+      "source_path": "train/good/028.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "42f7616a6f6bd20e1b3992281dfa66ffafa8aa56e87cb34fe0380a754869660e",
+      "source_path": "train/good/013.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "3b9f48dc46b5821cb722773d237ab6565558de4492bf04bb9c4352c558e0f9c7",
+      "source_path": "train/good/037.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "test"
+    },
+    {
+      "image_id": "c38845a9fbddcf6a1b97a5a62de8c67147b15472d8377e1e2c4e4d5a258e2f7e",
+      "source_path": "test/broken_large/017.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "c288820e8777f9c2b81b8d0258f8d915307ac0985ec1a0d378135fa234a9fd1a",
+      "source_path": "test/broken_large/003.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "16720c8ec39317d20cb84e597ead3356e0093bcac350f5c62903bf1bad9660d9",
+      "source_path": "test/broken_large/004.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "a7d12a4b44226dab4a57d0e7a07930b2bbd5eb41ea3c8130626db2468eedfcc0",
+      "source_path": "test/broken_large/010.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "0de93334ec67eb21b5358dbf5edc8a38d933e1aeab5fd0309ae0bf6b09bafa65",
+      "source_path": "test/broken_large/014.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "f2261093a5b38027c21b97161f18a2cb0077701c99329e6c783d637999daecba",
+      "source_path": "test/broken_large/006.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "9ac8efe50f3a90fa40a5547447cd03ebcc14a1b136a63d45a4a6a91bf40310cb",
+      "source_path": "test/broken_large/001.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "f4323120282af77f693c469ccb928ae661952d9d14ae0b696d9c36826f9fb99e",
+      "source_path": "test/broken_large/015.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "a75c75ba4129133e9d778ce8fce1de17071009f993c0ead3c978f24199111765",
+      "source_path": "test/broken_large/011.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "a2186e410ee1f6a2d36c7d046ef01ff69a04ccd9093a2253cb5dd9b06a3d56f7",
+      "source_path": "test/broken_large/012.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "test"
+    },
+    {
+      "image_id": "c28d537ac7d6f0285b716a98ec849990e8ecc400bebee9911649efdd1aa0f429",
+      "source_path": "test/broken_small/004.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "9cc9f5ef3035233a392efed04da21ca98a2b8140b661d64bf43805a794354043",
+      "source_path": "test/broken_small/015.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "3e13a32383fc911d84d378fc396bc0e3fdca1b2aef0dc04d5e698852824c5200",
+      "source_path": "test/broken_small/000.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "9e9a77737b6e2cb27e9bd0aee9fc3995d1b4d1f5c09502a3f4415c891917c8e7",
+      "source_path": "test/broken_small/006.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "1ddeca4ac3bc55715708bca26ddc3fdd61873d8452da0d69e9ea94ad0d99baec",
+      "source_path": "test/broken_small/001.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "ef6c1a3df58b4be2aa5762d7369aced8c5b163d697a30b6d362e58907d1b3c5e",
+      "source_path": "test/broken_small/019.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "2c6827e07ee6d30c2e56294e05948b18b43bce9ae860370a96bbf57e93af4ffa",
+      "source_path": "test/broken_small/007.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "f079ef800de429b61c4fcd3e9a9e16bc979c2e35797f037abb93f751543ecffb",
+      "source_path": "test/broken_small/018.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "cb1b6aeab74d516331a45f10ded4e4d00e6a7ad3ddf67fc76b42ffad87e4ca1d",
+      "source_path": "test/broken_small/021.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "9796543ebcd894bbfec27be777cb0a8378c1b25c42d2a75cbe567afaa38de7b1",
+      "source_path": "test/broken_small/002.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "test"
+    },
+    {
+      "image_id": "3654d062282b30b6edeffd696fa92078e6ba913010f6aafc1aed4a3bd2d74c83",
+      "source_path": "test/contamination/003.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "11633c57b374203e058fc4f3ef8c529b6eb7f2d91bc87bbb561275e69b400354",
+      "source_path": "test/contamination/019.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "6d8ba181dadf68150545e20c5d192c8ff4af8d31fa0154e345231657129d809d",
+      "source_path": "test/contamination/016.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "3c3f029c3b9ca3f623b4e38a5ebc5301c992d5981e33af56cbb78c0c1021e90c",
+      "source_path": "test/contamination/007.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "41b203f7bc0f744c5bd039b690466121b7e75c2f700f4f09499e3ad887db2de0",
+      "source_path": "test/contamination/010.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "53b2d9e583ede14ae59be14caaf1c51c4b62cc9ce6b6c10ea16e5310bde6321d",
+      "source_path": "test/contamination/011.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "8b637e8ee9d4ccfac1f98c9d0c21c1af216d5a7eb0ed30d6d07f04944ecc6606",
+      "source_path": "test/contamination/015.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "fdb968b8e9cc0f2db5490f1826e27dec18db8f4d5bb4969756d417dcbe52d2ef",
+      "source_path": "test/contamination/018.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "6ec3e274df0b39aa2d09a63c46bf57d6a2d733f48206f481ef9d1c495a5e162c",
+      "source_path": "test/contamination/001.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "cb3cc2327370485f3d90429c62afdb2253a3d15b29bd180529dfdfffc633ef0d",
+      "source_path": "test/contamination/020.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "test"
+    },
+    {
+      "image_id": "8162e766aad527bd510f6f758a11d8648004a9b4fa517c2110db8091c54d705c",
+      "source_path": "train/good/001.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "41859f743b4348d3a6eabb8c39e7de3648bc6fae804d5e2f097c213073ccc412",
+      "source_path": "train/good/114.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "b601071d1c7525d7d2aef9705e365a5f9c05681ec93b8bfd5ea275f1d3df6b32",
+      "source_path": "train/good/060.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "3ccf269a54e5ab167e2717fa3587ce4a41d3067007640910281a0f17e0c1553f",
+      "source_path": "train/good/078.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "f216072773d37d447f90a18e8cc5bf6615dc5bf8b8afdcae0401defbbbca48d4",
+      "source_path": "train/good/036.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "0a4b456d8efb09814e57db8f99bc48413bde0c044c997bd421fe199b59c4378e",
+      "source_path": "train/good/011.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "b7c9852d350ad6499f173b09e054869040e475ad9b1126cbcba404926aa5b0dd",
+      "source_path": "train/good/074.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "73a6c30f11bfe8a0c446ad138c74f63f3d899d210c5d25da2608daa2beb1456b",
+      "source_path": "train/good/053.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "4496f1c8141099dfcf9616d295db94b6dc007f3c599fc1222bb464bcdbe89e74",
+      "source_path": "train/good/111.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "46803642bb65ad45b5a852923e801caadcfae1cf5525c29f2233c5b29d9bf416",
+      "source_path": "train/good/092.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "fa4e637a556e6cb557aa32e9189ed7f35969fe1dfdb7c08995d2bd35938ee71e",
+      "source_path": "train/good/100.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "6444377561429912c1df16176345804b13d643c4c53666425af465365ff3733c",
+      "source_path": "train/good/026.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "7ca814536a7607c9f1bc820e8573c696c4456f11741ef446bf930f6588d4b92e",
+      "source_path": "train/good/118.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "55ddfe31e7a8c4731e167ae7c53d9f39e1fd1447234ec5838072e45d43cd969c",
+      "source_path": "train/good/115.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "3eb82b6e07e9e40105d41da7ef9dbad33793a54df0c335105e84043908b81847",
+      "source_path": "train/good/119.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "fe2e0ad008a989ca17b86c20f118f71d7c4cf8270bb3b0abfd4d0b431abe5d3d",
+      "source_path": "train/good/097.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "67c1de8d7d7b5938d962653f46a8996aa250b7aebf8d0c2bb2f4d7b130acdb32",
+      "source_path": "train/good/008.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "b059879bdd07565742986bc8e33521f6e3435930932b7547042a8ae1507f8461",
+      "source_path": "train/good/045.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "5b2b742007739e0f8386f9d875946fa0ebffed03515f55a91f64748d74fb1fed",
+      "source_path": "train/good/084.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "70dacb94cd7a8e26e4866eb8a37ae650db6684b4e0d94bbfc1df93fc88179353",
+      "source_path": "train/good/015.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "ae90ce4284fece82646d5813b59a88c765467a203bdef857c53882eb586a5bca",
+      "source_path": "train/good/047.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "b18b219068643c96cc4361ea97809a0bf1bb352e616e496e91f5d25505fef9fe",
+      "source_path": "test/broken_large/009.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "05bb2a6ce97f0bc98eb883f6d395b721897f4226bdf57a1df46a06452c6e824a",
+      "source_path": "test/broken_large/000.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "8123d91026367e008ea584ffcafdb9a75218b2aaa5e533adee1b7ff63bec4354",
+      "source_path": "test/broken_large/013.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "edb512d1b5edfc120a4610a7654bc416c3003ea315c7ea40826ec94c36125999",
+      "source_path": "test/broken_large/019.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "ed51869ea0f347ae79c5acf24c64044eb8914b8322b1740e9709d4fa95832035",
+      "source_path": "test/broken_large/016.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "62b6bd034b0c9e737c15c7efa1f5edc9ec9fc2b5bd29584d7632ea3f877e91d7",
+      "source_path": "test/broken_large/018.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "1f5d8ded9d0ebf05e56712705772a2f847258c177d4aca4b5b6a36d2b6c23924",
+      "source_path": "test/broken_large/005.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "534958831d7226ea29f26b9210077c5cd974c3c2fe271c3fcc4ddad388738943",
+      "source_path": "test/broken_small/017.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "8a44a63e53f613149f9a672ea4bfcd6b0af46ab6a6084c98695c9b43d6c2cf10",
+      "source_path": "test/broken_small/013.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "e81faf912ce6b8025f2f8c051827ba7b1cfdd98385b5434c36c5a59d1ba257f2",
+      "source_path": "test/broken_small/011.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "676c8460f64def878d077ac9f3f58dc691ffff1aab0d298140ca391107a93ac6",
+      "source_path": "test/broken_small/010.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "a2fb78f516588064b253e74854ed46bc3d1863889e120c82859226de47cf76db",
+      "source_path": "test/broken_small/005.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "73cc0bb1f66dafbb31949934336940fa14857158c01ea6dfeb0b05c590b20d4e",
+      "source_path": "test/broken_small/008.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "ad881b6303ca354fa8ade5bad7a0bc1d21309e8bdc7fa42df5f612d84662d099",
+      "source_path": "test/broken_small/014.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "d4f809fda428d5eb6c80ddabe920ec040e84ef033fa2bdceaf2addd6a13703e6",
+      "source_path": "test/contamination/000.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "ab7896e173f0157bbd07872713b332fd54eb0a8c949527fef06af03f1394f8ea",
+      "source_path": "test/contamination/014.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "8551986b50abfcd70640864bd7b086d79527d3d1e5e0945043e702009930388d",
+      "source_path": "test/contamination/013.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "71da68453c5ab921bc399fc4b67c415230946495145aeaad6bf5f98ab8a32b96",
+      "source_path": "test/contamination/009.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "312deec361334f9664dd2fa762501681ed7ca9da1cef5fa3e74209477a381bcf",
+      "source_path": "test/contamination/004.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "64a0f3193b94eab06f18e2ca4f203dad4f5936e6b87396b25d10f5abf2bca152",
+      "source_path": "test/contamination/008.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "fb80bc1189561c8a6c42c5600b8a1603a593fd86387a3e6350560ba315742506",
+      "source_path": "test/contamination/017.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_scoring"
+    },
+    {
+      "image_id": "533d314bc393ed866d1cf968deb2314a573362c774fa489fc612299941b51f5f",
+      "source_path": "train/good/079.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "dev_exemplars"
+    },
+    {
+      "image_id": "bc39165ec7405d6fcf29d4eb7f62164653dd478f3383ebb34e2fef966755a6af",
+      "source_path": "test/broken_large/007.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "dev_exemplars"
+    },
+    {
+      "image_id": "9307d4ab789cfc66c729c5e12f2c818bc1ffbe1e71c4da5953b9eb62b680f420",
+      "source_path": "test/broken_small/016.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "dev_exemplars"
+    },
+    {
+      "image_id": "aa997bd432e03b848f42f4b718b2b3c796757fdcb7629c271ae8ca703c4fa5f4",
+      "source_path": "test/contamination/006.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "dev_exemplars"
+    },
+    {
+      "image_id": "f0f50491b48c9b634534ceb3aae927704e4956baeafe1717613b02b46c49b8ff",
+      "source_path": "train/good/007.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "5b3e08e272435d565a937da09c48d82793e0f496bb147461466825005b3b9883",
+      "source_path": "train/good/044.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "319c235c1d3c9d3e27098732bac981896941a24ef3b3ff9fab889067b31fcca1",
+      "source_path": "train/good/038.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "7e01480654552ac79a2b8afbce8e312596888d595046472ab4a444813d36469f",
+      "source_path": "train/good/101.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "e29f15d63b29190dab3a41c2178af592a7eb79d78f3c07381cb0b7bfe94eb69d",
+      "source_path": "train/good/104.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "c0844f157d25c6c1dcf2e296fdda070872b2105f390ccc423a60e14c00ddc053",
+      "source_path": "train/good/062.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "5fdbb8abae4cfa08d8810a33ec2deded22aebd32d0fa9c9f2803ee31cbe44cce",
+      "source_path": "train/good/058.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "3156db5896e0c3138470ce26543c8a72c633c3b2245f9bafe7af05eefb29e139",
+      "source_path": "train/good/088.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "001d81145d2274dd16b96c25c01605adeb277f9a4842d773e92c672fd265ef48",
+      "source_path": "train/good/039.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "02ebab8b943688e692d7e8c1b20cd15d575ef78a562a36537968e701fdba98a1",
+      "source_path": "test/broken_large/008.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "fb54aea18693376d74be4b70b7e08dbfcd4d673422d1559cae9d505b22dcbcad",
+      "source_path": "test/broken_large/002.png",
+      "label": "defective",
+      "defect_type": "broken_large",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "b296a3ffa2be2b160aa687b16d60dbf26cba429fbc38a3c29deb358334ece680",
+      "source_path": "test/broken_small/020.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "b58793ed2536de7de71af20965dd0926c48f2cc3b50fe2f2a695806300675027",
+      "source_path": "test/broken_small/003.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "dc64b7909aad9b8302c3452f2db4aec15018398a8bb139d3a52e0940f200fed4",
+      "source_path": "test/broken_small/012.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "4f1bc843e1bc072bc5fa3dade92b8d20e40275177879d8967ba8cc73fb3b19ee",
+      "source_path": "test/broken_small/009.png",
+      "label": "defective",
+      "defect_type": "broken_small",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "fb11e289f3080d896a0aff962492cc721f5bba1193d1cc6e5133ddc6b6e0256f",
+      "source_path": "test/contamination/002.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "591195e564740b52b64f14d93920e76106d7eb1158ae11eee81578a6d5ef77f9",
+      "source_path": "test/contamination/005.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "26bd77f96002bd946cbe99782ae3da81dfee48dc743dbc42f667433e119a0490",
+      "source_path": "test/contamination/012.png",
+      "label": "defective",
+      "defect_type": "contamination",
+      "pool": "reserve"
+    },
+    {
+      "image_id": "e7e45e08fff17414f8c6877034db3f078334d5e153d1c7f6032e71aa981bf23b",
+      "source_path": "train/good/025.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "fc36834e43498f1de7865c56784a0577e4be4e5ff2044c99070983fb544a95a4",
+      "source_path": "train/good/010.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "d1490aa801dcb5fd1a4e1fa93d4a2c420c756a39b9d8d97c26fe2e8b3ec87183",
+      "source_path": "train/good/052.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a1887d9a689a858bf2b77e9d4e9524cd5fbee9b7da4be9f2181653149a811b2e",
+      "source_path": "train/good/029.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "e54802f23c081740175fce3459eac6cb609e588f25a09cf5864ca2a940e8defe",
+      "source_path": "train/good/021.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "0d7975bc632ddf862580b715a2dab9f0dc423cd4bca5f989780891ee5c040231",
+      "source_path": "train/good/113.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "1928ca841dd9d734412405c7627efe2ee528d49082f22b1153fca92b67118d1c",
+      "source_path": "train/good/108.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a1ee71a1f6ba191306d396b81809ecc14dbce8ecb8383443109661b747b1bb3e",
+      "source_path": "train/good/035.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "43966b634fee81449abaa99045c12449ec319bbe6c42c4fee2c5fe72913a3335",
+      "source_path": "train/good/103.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a58f7933b3b8168dabd389278edf7ea8e7d2855f63fac18e33c2057945ef1652",
+      "source_path": "train/good/012.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "c9b6204b48d8c7ae4238caee69a66fcf223841ee631a230f31789912fb9e595f",
+      "source_path": "train/good/034.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "675ff7bf3e0759013eacae1ccbd6125224c61f81a79f4c7707a7571c33c09eef",
+      "source_path": "train/good/064.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "4793ebf9fa6eaa79cf03154787c89eda7ce2d52d68fa148f43142e186733f6b4",
+      "source_path": "train/good/063.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "4dc840a3c0072b87872ef338467597565ee3bdb25083755ccbc16beb8ae61e95",
+      "source_path": "train/good/083.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "46c4eb69437fd6a8befe118b26be0f0e16b70f1e3eb05e564bb01cb8c91910dd",
+      "source_path": "train/good/089.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "83f7a9708212e22cd2a7602840de18d7f791d5046800dcf8751942574787c8df",
+      "source_path": "train/good/117.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "c9529419462516fb74c2894ab6e2765ba29c12c3a32950b8ca85ca017c58ea42",
+      "source_path": "train/good/022.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "ededd1d917f8fdb5c62c3c81734c35f1c8ce64a8bb283529b6c2f628e8b2cf16",
+      "source_path": "train/good/017.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "5f944eed658a8f877efd90903f4c60bc2318ab60c6e89939aa551d6081afaab0",
+      "source_path": "train/good/095.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "7e12f7dc9e10667129a57dea01da5056c30f87c96a66df8c975063dcbd49fbff",
+      "source_path": "train/good/076.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "06e8ccda27aecde627ed58fa2d064a53639c9b91609785d967c144d4a10e93d9",
+      "source_path": "train/good/003.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "c629b88a6f529e6df0cea99c6d97ece6c1d3a598257836a0f2f5e315b05f98c9",
+      "source_path": "train/good/106.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "fcb61192924ddbbd8f0032125044a9b52d62346d604f43361df01d8a09d178b9",
+      "source_path": "train/good/077.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "15774d4f60bb87c8e4d4c6a48e019ddaaa53e72d563a3d0e72dc16f5eced6734",
+      "source_path": "train/good/049.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a2120c2ec60dca482e4251cb4f1a057bc852e9fbae7a1ff6fc14438cc6678070",
+      "source_path": "train/good/091.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "5b26f191a2b997be3233c62ec4638b5c7d176d7bb61dda79c72aacb059e36007",
+      "source_path": "train/good/040.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "341685117ad9372c8e8adf9d484753447e6628de9543a6fc4c6c19716b558038",
+      "source_path": "train/good/046.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "28a3bbd32ca17515b0806a5e141eea59d24bf320192c8799cd1ff0c02e49004c",
+      "source_path": "train/good/004.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a3e4494b75d897ff0b93c961c4943a3466f65deb48c642d2f701b0d9f1317c55",
+      "source_path": "train/good/105.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "6a1dc44cb15f9be4bfadcb5976d899d65a88433e938d0f32a9b551ec4c0bfa0d",
+      "source_path": "train/good/112.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "35e31bc4553f576652d216ece483535593790409795e9066558d59fd27fd2892",
+      "source_path": "train/good/027.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "c4b4b4ede60639b67ba20931ff5939ad277d2f470ee2df67811183206cfd5fda",
+      "source_path": "train/good/081.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "8f2246f8d7bd2ee44998a552c9ecfd01784d0e7653c107901c7d1edc22707274",
+      "source_path": "train/good/070.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "36d10a7b6ca090f2c87280c373955a20b2fba13f63090b2123ba6c8d7ab1e8e6",
+      "source_path": "train/good/057.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "4c540df15206a9f2dd643a912009a0d16c40764479eb5074afd72d28abdb0cc5",
+      "source_path": "train/good/041.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "cb732ed6b4b95861e1d1501ac6dde5b7850b305a46df3256dbf9f2f24fd932e7",
+      "source_path": "train/good/099.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "7cf0addec84615c859999eebb7b7bb42c19d381913e191055693a49a0fb27220",
+      "source_path": "train/good/075.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "644456374f51ca51c8d7fc1d2c16bef03feb0fdc75e16cdf7cfd5bf8e458d835",
+      "source_path": "train/good/061.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "cd539d05a8240f012cee5f8571832a9fcd42b0581518cc53ee1dbc4910628eeb",
+      "source_path": "train/good/082.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "a8e42a0a55a33e8bcf4a627e4b3e206c6d2d35810c5e27537d4707c528e76022",
+      "source_path": "train/good/087.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "f63c4e5c331b53439a7acbf83b371871ef1123d8f555f8ab2c97aa3997d933ad",
+      "source_path": "train/good/032.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "d746bf0a3f1f64ce13015a0180c0bbc9a71456bf2676c9417aa81a90d31b49a1",
+      "source_path": "train/good/048.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "f242c758eb1027c631afcfe671d8db1be80ff8293dc115faef51d9e6c6c01667",
+      "source_path": "train/good/009.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "491b6dc89e57433953aea82c3d256007e7d95a0fa9b01f39ffc9015ea04fd95f",
+      "source_path": "train/good/071.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "b162b229d0fbecf1077d215f7449e82feaf003f46192062d391b2d95ad9c5a9a",
+      "source_path": "train/good/067.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "8d578aa5ae2a3ab52f6e82de4142b3a8018d0886780af72d63f84df6a81a2ea1",
+      "source_path": "train/good/085.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "3c1dd18609f31c7024f21b8a88d7c154d3e31de14db3050987abc0b648b44cbc",
+      "source_path": "train/good/002.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "2a9512f894430937f5bcf14be4f63bfc6d554b6e572e36f447d987433439ea68",
+      "source_path": "train/good/086.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "8d0bd860c1b1c220c3444b831aa9df3da2d188c8eb0ca584ab8cf7ab0c9fe8da",
+      "source_path": "train/good/055.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "fef0c1df04a25d519d429d4b3f0033ff1777de4ffe3d3ce8a3783d510d05d60e",
+      "source_path": "train/good/050.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "89f76fe966f9369a81f2cc4efc81dc52bb212b4c6bcbc77cdaab261e51804430",
+      "source_path": "train/good/054.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "f6952f226ae63ec0dc034515b1ea53ce8a6c7ea38476714acda5d58230ae1736",
+      "source_path": "train/good/042.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "27e09474c45fda3640fd0ffbcbf23b2581f35a3c3345395bada9ae4da0e33509",
+      "source_path": "train/good/080.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "329fc7811370b5bc963c3ec2f524e6bdfc49705feaabc08ab54821e46ffb455f",
+      "source_path": "train/good/056.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "64ffb52be4a152f852a5c5a25b135824278970239d4d993fa3b2943ea0daa285",
+      "source_path": "train/good/073.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "d0d6c130abb1315e9a82162494fb5af9656febad066433943932648c6805739a",
+      "source_path": "train/good/030.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "0c52bcebf93a9240e82aa23959150bb6797a871cc51ef25ee2d259f5833e7ee8",
+      "source_path": "train/good/094.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "8db03ed9719fda1bf5edce83902d71fa0822adf0273bfdcee946307929e1609b",
+      "source_path": "train/good/018.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    },
+    {
+      "image_id": "de329ed5226ffcc413a84b2d80cfab345ffed4899b85c6990b063c3c86dad56d",
+      "source_path": "train/good/102.png",
+      "label": "good",
+      "defect_type": "good",
+      "pool": "unused"
+    }
+  ]
+}

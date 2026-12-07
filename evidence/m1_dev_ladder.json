@@ -1,0 +1,2010 @@
+{
+  "r1_contract": {
+    "prompt": "You inspect glass bottles photographed from above. Is this bottle GOOD or DEFECTIVE?\nReply with JSON only, keys: \"verdict\" (\"GOOD\" or \"DEFECTIVE\"), \"defect_type\" (short label; null if GOOD), \"description\" (one or two sentences: what, where, how severe).",
+    "exemplar_ids": [],
+    "exemplar_answers": [],
+    "max_new_tokens": 160,
+    "size": null,
+    "device": "Tesla T4",
+    "dtype": "torch.float16",
+    "vlm_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "records": [
+      {
+        "image_id": "8162e766aad527bd510f6f758a11d8648004a9b4fa517c2110db8091c54d705c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 4.959079519000056,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECTIVE', 'description': 'The bottle is defective because it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "41859f743b4348d3a6eabb8c39e7de3648bc6fae804d5e2f097c213073ccc412",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0296752769999102,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is missing the bottom part of the bottle.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b601071d1c7525d7d2aef9705e365a5f9c05681ec93b8bfd5ea275f1d3df6b32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.075489083999969,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3ccf269a54e5ab167e2717fa3587ce4a41d3067007640910281a0f17e0c1553f",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 1.8469395279998935,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'GOOD', 'defect_type': null, 'description': 'No defects found.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "f216072773d37d447f90a18e8cc5bf6615dc5bf8b8afdcae0401defbbbca48d4",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.313206541999989,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is missing the label.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "0a4b456d8efb09814e57db8f99bc48413bde0c044c997bd421fe199b59c4378e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 1.7421035880000773,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'GOOD', 'defect_type': null, 'description': 'No defects found.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b7c9852d350ad6499f173b09e054869040e475ad9b1126cbcba404926aa5b0dd",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0245939550000003,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73a6c30f11bfe8a0c446ad138c74f63f3d899d210c5d25da2608daa2beb1456b",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0142549209999743,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "4496f1c8141099dfcf9616d295db94b6dc007f3c599fc1222bb464bcdbe89e74",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.110457921000034,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECTIVE', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "46803642bb65ad45b5a852923e801caadcfae1cf5525c29f2233c5b29d9bf416",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.079998187000001,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fa4e637a556e6cb557aa32e9189ed7f35969fe1dfdb7c08995d2bd35938ee71e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.1750934389999657,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "6444377561429912c1df16176345804b13d643c4c53666425af465365ff3733c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.5416713529999697,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECTIVE', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "7ca814536a7607c9f1bc820e8573c696c4456f11741ef446bf930f6588d4b92e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 1.9201601130000654,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "55ddfe31e7a8c4731e167ae7c53d9f39e1fd1447234ec5838072e45d43cd969c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 3.060634188999984,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is not sealed properly. The cork is missing, and the bottle is open at the top. This could lead to contamination and spoilage of the contents. The cork should be replaced with a new one to ensure the safety and quality of the bottle.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3eb82b6e07e9e40105d41da7ef9dbad33793a54df0c335105e84043908b81847",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 5.174032689000001,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECTIVE', 'description': 'The bottle is defective because it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with a circular opening, but it is not a bottle. It is a glass bottle with",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fe2e0ad008a989ca17b86c20f118f71d7c4cf8270bb3b0abfd4d0b431abe5d3d",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.4400339750000057,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "67c1de8d7d7b5938d962653f46a8996aa250b7aebf8d0c2bb2f4d7b130acdb32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.1800617060000604,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b059879bdd07565742986bc8e33521f6e3435930932b7547042a8ae1507f8461",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 5.088168288999896,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it has a hole in the center of the glass. This hole is not a natural part of the bottle and is likely caused by a manufacturing defect. The hole is small and does not affect the overall appearance or functionality of the bottle. However, it is still considered a defect and would not be allowed in a commercial setting. The hole is located in the center of the bottle and is surrounded by a ring of glass that is thicker than the rest of the bottle. The hole is small and does not affect the overall appearance or functionality of the bottle. However, it is still considered a defect and would not be allowed in a commercial setting. The hole is located",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "5b2b742007739e0f8386f9d875946fa0ebffed03515f55a91f64748d74fb1fed",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.1322614199999634,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "70dacb94cd7a8e26e4866eb8a37ae650db6684b4e0d94bbfc1df93fc88179353",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.287643580000008,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ae90ce4284fece82646d5813b59a88c765467a203bdef857c53882eb586a5bca",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.4606013200000234,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b18b219068643c96cc4361ea97809a0bf1bb352e616e496e91f5d25505fef9fe",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 4.5565015890000495,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'LACQUER', 'description': 'The glass is stained with a dark brown lacquer coating the inside of the bottle. The coating is thick and uneven, and it obscures the view of the bottle's interior. The coating is also difficult to remove, and it may be difficult to clean the bottle properly. The coating may also be a sign of poor manufacturing quality, and it may be a source of contamination for the contents of the bottle. The coating is a defect that affects the appearance and usability of the bottle, and it should be removed or repaired by a professional.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "05bb2a6ce97f0bc98eb883f6d395b721897f4226bdf57a1df46a06452c6e824a",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 3.5707160050000084,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it has a hole in the center of the glass. This hole is not a natural feature of the bottle and is likely a result of damage or poor manufacturing. The hole could potentially compromise the integrity of the bottle and make it unsuitable for its intended use. The description of the defect is clear and concise, providing a comprehensive understanding of the issue.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8123d91026367e008ea584ffcafdb9a75218b2aaa5e533adee1b7ff63bec4354",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 1.9967553620000444,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "edb512d1b5edfc120a4610a7654bc416c3003ea315c7ea40826ec94c36125999",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 3.325818725999966,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CORROSION', 'description': 'Corrosion on the inside of the bottle. The glass is discolored and brittle, and there are small cracks and chips in the glass. The bottle is not safe to drink from and should be disposed of properly.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ed51869ea0f347ae79c5acf24c64044eb8914b8322b1740e9709d4fa95832035",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.3216546780000726,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "62b6bd034b0c9e737c15c7efa1f5edc9ec9fc2b5bd29584d7632ea3f877e91d7",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.009435673999974,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CRACK', 'description': 'The glass is cracked at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "1f5d8ded9d0ebf05e56712705772a2f847258c177d4aca4b5b6a36d2b6c23924",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.027517998999997,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "534958831d7226ea29f26b9210077c5cd974c3c2fe271c3fcc4ddad388738943",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 3.2299704509999856,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CORROSION', 'description': 'Corrosion on the glass bottle. The bottle is made of glass and has a dark color. There is a white spot on the glass, which is likely a piece of debris or a scratch. The bottle appears to be in good condition overall, but the white spot is a defect.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8a44a63e53f613149f9a672ea4bfcd6b0af46ab6a6084c98695c9b43d6c2cf10",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 5.972447834999912,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CUT', 'description': 'The glass is cut at the top of the bottle. The cut is not deep enough to be considered a defect, but it is still noticeable. The cut is located at the top of the bottle, near the neck. It is not deep enough to be considered a defect, but it is still noticeable. The cut is located at the top of the bottle, near the neck. It is not deep enough to be considered a defect, but it is still noticeable. The cut is located at the top of the bottle, near the neck. It is not deep enough to be considered a defect, but it is still noticeable. The cut is located at the top of the bottle, near",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "e81faf912ce6b8025f2f8c051827ba7b1cfdd98385b5434c36c5a59d1ba257f2",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.862306303000082,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CRACK', 'description': 'The glass is cracked at the bottom of the bottle. The crack is small and does not appear to be causing any damage to the bottle. The bottle is still intact and can be used for its intended purpose.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "676c8460f64def878d077ac9f3f58dc691ffff1aab0d298140ca391107a93ac6",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 3.7530266539999957,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CORROSION', 'description': 'Corrosion on the glass bottle. The bottle is damaged and cannot be used for its intended purpose. The corrosion is severe and has caused the bottle to become brittle and prone to breaking. The bottle is also stained and has a rough texture, which further reduces its quality. The corrosion is likely due to exposure to moisture or other environmental factors. The bottle should be discarded or repaired to prevent further damage.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "a2fb78f516588064b253e74854ed46bc3d1863889e120c82859226de47cf76db",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.7538532080000095,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CRACK', 'description': 'The glass is cracked at the bottom of the bottle. The crack is small and does not appear to be causing any damage to the bottle. The bottle is still intact and can be used for its intended purpose.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73cc0bb1f66dafbb31949934336940fa14857158c01ea6dfeb0b05c590b20d4e",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.2369914540000764,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ad881b6303ca354fa8ade5bad7a0bc1d21309e8bdc7fa42df5f612d84662d099",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 4.67499946099997,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CORROSION', 'description': 'Corrosion on the interior of the bottle. The corrosion is visible on the inner surface of the bottle, and it appears to be spreading. The bottle is still intact, but the corrosion could potentially lead to further damage or leakage over time. The description is one or two sentences: The bottle has corrosion on the interior, which is visible on the inner surface. The corrosion is spreading, and the bottle is still intact, but it could potentially lead to further damage or leakage over time.",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "d4f809fda428d5eb6c80ddabe920ec040e84ef033fa2bdceaf2addd6a13703e6",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.16996725599995,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is empty and has a hole in the bottom.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ab7896e173f0157bbd07872713b332fd54eb0a8c949527fef06af03f1394f8ea",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 3.318432905999998,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECT', 'description': 'The bottle is defective because it is not sealed properly. The cork is missing, and the bottle is open at the bottom. This could lead to contamination and spoilage of the contents. The cork should be replaced with a new one to ensure the bottle is sealed properly and the contents remain fresh and safe to consume.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8551986b50abfcd70640864bd7b086d79527d3d1e5e0945043e702009930388d",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 5.626847379000083,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'DEFECTIVE', 'description': 'The bottle is defective because it is not a clear glass bottle. It is made of a thick glass bottle that is not transparent. The bottle is also not a standard bottle shape. It is a bottle with a thick bottom and a thick top. The bottle is also not a standard bottle shape. It is a bottle with a thick bottom and a thick top. The bottle is also not a standard bottle shape. It is a bottle with a thick bottom and a thick top. The bottle is also not a standard bottle shape. It is a bottle with a thick bottom and a thick top. The bottle is also not a standard bottle shape. It is a bottle with a thick bottom",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "71da68453c5ab921bc399fc4b67c415230946495145aeaad6bf5f98ab8a32b96",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.3714893759999995,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'CORROSION', 'description': 'Corrosion on the glass bottle. The bottle is damaged and cannot be used for its intended purpose.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "312deec361334f9664dd2fa762501681ed7ca9da1cef5fa3e74209477a381bcf",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 1.813939454999968,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'GOOD', 'defect_type': null, 'description': 'No defects found.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "64a0f3193b94eab06f18e2ca4f203dad4f5936e6b87396b25d10f5abf2bca152",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 1.7847580750000134,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'GOOD', 'defect_type': 'none', 'description': 'no defects found'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fb80bc1189561c8a6c42c5600b8a1603a593fd86387a3e6350560ba315742506",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.0382590159999836,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "unparsed_reply",
+          "description": "Model reply could not be parsed; route to manual review.",
+          "raw_reply": "{'verdict': 'DEFECTIVE', 'defect_type': 'BREAK', 'description': 'The glass is broken at the neck of the bottle.'}",
+          "fallback": true,
+          "n_input_tokens": 1494
+        },
+        "prediction": "defective"
+      }
+    ],
+    "metrics": {
+      "n": 42,
+      "accuracy": 0.5,
+      "defect_precision": 0.5,
+      "defect_recall": 1.0,
+      "defect_f1": 0.6666666666666666,
+      "invalid_count": 0,
+      "confusion_rows_good_defective_columns_good_defective_invalid": [
+        [
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          21,
+          0
+        ]
+      ]
+    },
+    "fallback_count": 42,
+    "error_count": 0,
+    "mean_seconds": 2.8350440346904757,
+    "mean_input_tokens": 1494.0
+  },
+  "r2_checklist": {
+    "prompt": "You inspect glass bottles photographed from above. Is this bottle GOOD or DEFECTIVE?\nDefects: a broken or chipped rim (broken_large, broken_small); dirt or foreign particles (contamination). Glare and reflections are NOT defects.\nReply with JSON only, keys: \"verdict\" (\"GOOD\" or \"DEFECTIVE\"), \"defect_type\" (short label; null if GOOD), \"description\" (one or two sentences: what, where, how severe).\nExample: {\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_small\", \"description\": \"A small chip on the rim edge; minor.\"}",
+    "exemplar_ids": [],
+    "exemplar_answers": [],
+    "max_new_tokens": 160,
+    "size": null,
+    "device": "Tesla T4",
+    "dtype": "torch.float16",
+    "vlm_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "records": [
+      {
+        "image_id": "8162e766aad527bd510f6f758a11d8648004a9b4fa517c2110db8091c54d705c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.25710973799994,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "41859f743b4348d3a6eabb8c39e7de3648bc6fae804d5e2f097c213073ccc412",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.3077519669999447,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b601071d1c7525d7d2aef9705e365a5f9c05681ec93b8bfd5ea275f1d3df6b32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.07265613200002,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3ccf269a54e5ab167e2717fa3587ce4a41d3067007640910281a0f17e0c1553f",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0422936829999117,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "f216072773d37d447f90a18e8cc5bf6615dc5bf8b8afdcae0401defbbbca48d4",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0288794750000534,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "0a4b456d8efb09814e57db8f99bc48413bde0c044c997bd421fe199b59c4378e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.043204725999999,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b7c9852d350ad6499f173b09e054869040e475ad9b1126cbcba404926aa5b0dd",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.024991653000029,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73a6c30f11bfe8a0c446ad138c74f63f3d899d210c5d25da2608daa2beb1456b",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.228601483000034,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "4496f1c8141099dfcf9616d295db94b6dc007f3c599fc1222bb464bcdbe89e74",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.3557049869999673,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "46803642bb65ad45b5a852923e801caadcfae1cf5525c29f2233c5b29d9bf416",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0459285440000485,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fa4e637a556e6cb557aa32e9189ed7f35969fe1dfdb7c08995d2bd35938ee71e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.035326335000036,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "6444377561429912c1df16176345804b13d643c4c53666425af465365ff3733c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0637251819999847,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "7ca814536a7607c9f1bc820e8573c696c4456f11741ef446bf930f6588d4b92e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0448410330000115,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "55ddfe31e7a8c4731e167ae7c53d9f39e1fd1447234ec5838072e45d43cd969c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0943029860000024,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3eb82b6e07e9e40105d41da7ef9dbad33793a54df0c335105e84043908b81847",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.297886915000049,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fe2e0ad008a989ca17b86c20f118f71d7c4cf8270bb3b0abfd4d0b431abe5d3d",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.2421114800000623,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "67c1de8d7d7b5938d962653f46a8996aa250b7aebf8d0c2bb2f4d7b130acdb32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0466592369999717,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b059879bdd07565742986bc8e33521f6e3435930932b7547042a8ae1507f8461",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.037916731999985,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "5b2b742007739e0f8386f9d875946fa0ebffed03515f55a91f64748d74fb1fed",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.0054943530000173,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "70dacb94cd7a8e26e4866eb8a37ae650db6684b4e0d94bbfc1df93fc88179353",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.001447856000027,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ae90ce4284fece82646d5813b59a88c765467a203bdef857c53882eb586a5bca",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 2.255397585999958,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b18b219068643c96cc4361ea97809a0bf1bb352e616e496e91f5d25505fef9fe",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.319242294000105,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "05bb2a6ce97f0bc98eb883f6d395b721897f4226bdf57a1df46a06452c6e824a",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.0877414080000563,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8123d91026367e008ea584ffcafdb9a75218b2aaa5e533adee1b7ff63bec4354",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.0600326800001767,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "edb512d1b5edfc120a4610a7654bc416c3003ea315c7ea40826ec94c36125999",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.0117709500000274,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ed51869ea0f347ae79c5acf24c64044eb8914b8322b1740e9709d4fa95832035",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 1.9989780710000105,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "62b6bd034b0c9e737c15c7efa1f5edc9ec9fc2b5bd29584d7632ea3f877e91d7",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.0038748670001496,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "1f5d8ded9d0ebf05e56712705772a2f847258c177d4aca4b5b6a36d2b6c23924",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 2.2500110220000806,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "534958831d7226ea29f26b9210077c5cd974c3c2fe271c3fcc4ddad388738943",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.422232916999974,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8a44a63e53f613149f9a672ea4bfcd6b0af46ab6a6084c98695c9b43d6c2cf10",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.063573909999832,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "e81faf912ce6b8025f2f8c051827ba7b1cfdd98385b5434c36c5a59d1ba257f2",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.0615349060001336,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "676c8460f64def878d077ac9f3f58dc691ffff1aab0d298140ca391107a93ac6",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.031863213999941,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "a2fb78f516588064b253e74854ed46bc3d1863889e120c82859226de47cf76db",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.0337271710000095,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73cc0bb1f66dafbb31949934336940fa14857158c01ea6dfeb0b05c590b20d4e",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.123207063000109,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ad881b6303ca354fa8ade5bad7a0bc1d21309e8bdc7fa42df5f612d84662d099",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 2.2696991410000464,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "d4f809fda428d5eb6c80ddabe920ec040e84ef033fa2bdceaf2addd6a13703e6",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.2286152730000595,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ab7896e173f0157bbd07872713b332fd54eb0a8c949527fef06af03f1394f8ea",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.0383874990000095,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8551986b50abfcd70640864bd7b086d79527d3d1e5e0945043e702009930388d",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.0325106509999387,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "71da68453c5ab921bc399fc4b67c415230946495145aeaad6bf5f98ab8a32b96",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.056867651999937,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "312deec361334f9664dd2fa762501681ed7ca9da1cef5fa3e74209477a381bcf",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.0631162249999306,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "64a0f3193b94eab06f18e2ca4f203dad4f5936e6b87396b25d10f5abf2bca152",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.2741543669999373,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fb80bc1189561c8a6c42c5600b8a1603a593fd86387a3e6350560ba315742506",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 2.349035178999884,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 1566
+        },
+        "prediction": "defective"
+      }
+    ],
+    "metrics": {
+      "n": 42,
+      "accuracy": 0.5,
+      "defect_precision": 0.5,
+      "defect_recall": 1.0,
+      "defect_f1": 0.6666666666666666,
+      "invalid_count": 0,
+      "confusion_rows_good_defective_columns_good_defective_invalid": [
+        [
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          21,
+          0
+        ]
+      ]
+    },
+    "fallback_count": 0,
+    "error_count": 0,
+    "mean_seconds": 2.1264859176904856,
+    "mean_input_tokens": 1566.0
+  },
+  "r3_fewshot": {
+    "prompt": "You inspect glass bottles photographed from above. Is this bottle GOOD or DEFECTIVE?\nDefects: a broken or chipped rim (broken_large, broken_small); dirt or foreign particles (contamination). Glare and reflections are NOT defects.\nReply with JSON only, keys: \"verdict\" (\"GOOD\" or \"DEFECTIVE\"), \"defect_type\" (short label; null if GOOD), \"description\" (one or two sentences: what, where, how severe).\nExample: {\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_small\", \"description\": \"A small chip on the rim edge; minor.\"}",
+    "exemplar_ids": [
+      "533d314bc393ed866d1cf968deb2314a573362c774fa489fc612299941b51f5f",
+      "bc39165ec7405d6fcf29d4eb7f62164653dd478f3383ebb34e2fef966755a6af",
+      "9307d4ab789cfc66c729c5e12f2c818bc1ffbe1e71c4da5953b9eb62b680f420",
+      "aa997bd432e03b848f42f4b718b2b3c796757fdcb7629c271ae8ca703c4fa5f4"
+    ],
+    "exemplar_answers": [
+      "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"Rim and glass are intact and clean; bright spots are reflections.\"}",
+      "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+      "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_small\", \"description\": \"A small chip is missing from the rim edge; minor but visible.\"}",
+      "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}"
+    ],
+    "max_new_tokens": 160,
+    "size": null,
+    "device": "Tesla T4",
+    "dtype": "torch.float16",
+    "vlm_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "records": [
+      {
+        "image_id": "8162e766aad527bd510f6f758a11d8648004a9b4fa517c2110db8091c54d705c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.256782049000094,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "41859f743b4348d3a6eabb8c39e7de3648bc6fae804d5e2f097c213073ccc412",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.23263208200001,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b601071d1c7525d7d2aef9705e365a5f9c05681ec93b8bfd5ea275f1d3df6b32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.388385049000135,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3ccf269a54e5ab167e2717fa3587ce4a41d3067007640910281a0f17e0c1553f",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.213896229000056,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "f216072773d37d447f90a18e8cc5bf6615dc5bf8b8afdcae0401defbbbca48d4",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.350018867000017,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "0a4b456d8efb09814e57db8f99bc48413bde0c044c997bd421fe199b59c4378e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.180479234999893,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b7c9852d350ad6499f173b09e054869040e475ad9b1126cbcba404926aa5b0dd",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.174246466999875,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73a6c30f11bfe8a0c446ad138c74f63f3d899d210c5d25da2608daa2beb1456b",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.161992706000092,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "4496f1c8141099dfcf9616d295db94b6dc007f3c599fc1222bb464bcdbe89e74",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.187113082999986,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "46803642bb65ad45b5a852923e801caadcfae1cf5525c29f2233c5b29d9bf416",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.415855526999849,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fa4e637a556e6cb557aa32e9189ed7f35969fe1dfdb7c08995d2bd35938ee71e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.28121135099991,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "6444377561429912c1df16176345804b13d643c4c53666425af465365ff3733c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.494600383000034,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "7ca814536a7607c9f1bc820e8573c696c4456f11741ef446bf930f6588d4b92e",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.269925963999867,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "55ddfe31e7a8c4731e167ae7c53d9f39e1fd1447234ec5838072e45d43cd969c",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.256458534999865,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3eb82b6e07e9e40105d41da7ef9dbad33793a54df0c335105e84043908b81847",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.193566344999908,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fe2e0ad008a989ca17b86c20f118f71d7c4cf8270bb3b0abfd4d0b431abe5d3d",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.201125161999926,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "67c1de8d7d7b5938d962653f46a8996aa250b7aebf8d0c2bb2f4d7b130acdb32",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.470026192999967,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b059879bdd07565742986bc8e33521f6e3435930932b7547042a8ae1507f8461",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.270135050000135,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "5b2b742007739e0f8386f9d875946fa0ebffed03515f55a91f64748d74fb1fed",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.360682201999907,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "70dacb94cd7a8e26e4866eb8a37ae650db6684b4e0d94bbfc1df93fc88179353",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.278136455999856,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ae90ce4284fece82646d5813b59a88c765467a203bdef857c53882eb586a5bca",
+        "truth": "good",
+        "defect_type": "good",
+        "seconds": 8.219767637999894,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "b18b219068643c96cc4361ea97809a0bf1bb352e616e496e91f5d25505fef9fe",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.284848266999916,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "05bb2a6ce97f0bc98eb883f6d395b721897f4226bdf57a1df46a06452c6e824a",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.188012584999797,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8123d91026367e008ea584ffcafdb9a75218b2aaa5e533adee1b7ff63bec4354",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.674173163999967,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "edb512d1b5edfc120a4610a7654bc416c3003ea315c7ea40826ec94c36125999",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.415449228999933,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ed51869ea0f347ae79c5acf24c64044eb8914b8322b1740e9709d4fa95832035",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.12699823999992,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "62b6bd034b0c9e737c15c7efa1f5edc9ec9fc2b5bd29584d7632ea3f877e91d7",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.16117812199991,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "1f5d8ded9d0ebf05e56712705772a2f847258c177d4aca4b5b6a36d2b6c23924",
+        "truth": "defective",
+        "defect_type": "broken_large",
+        "seconds": 8.478902543999993,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "534958831d7226ea29f26b9210077c5cd974c3c2fe271c3fcc4ddad388738943",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.603205048999826,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8a44a63e53f613149f9a672ea4bfcd6b0af46ab6a6084c98695c9b43d6c2cf10",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.385388156999852,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "e81faf912ce6b8025f2f8c051827ba7b1cfdd98385b5434c36c5a59d1ba257f2",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.365883640999982,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "676c8460f64def878d077ac9f3f58dc691ffff1aab0d298140ca391107a93ac6",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.401477066000098,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "a2fb78f516588064b253e74854ed46bc3d1863889e120c82859226de47cf76db",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.450277313000015,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "73cc0bb1f66dafbb31949934336940fa14857158c01ea6dfeb0b05c590b20d4e",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.38566637100007,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ad881b6303ca354fa8ade5bad7a0bc1d21309e8bdc7fa42df5f612d84662d099",
+        "truth": "defective",
+        "defect_type": "broken_small",
+        "seconds": 8.184296086000131,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "d4f809fda428d5eb6c80ddabe920ec040e84ef033fa2bdceaf2addd6a13703e6",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.34059302500009,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ab7896e173f0157bbd07872713b332fd54eb0a8c949527fef06af03f1394f8ea",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.457046612000113,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "8551986b50abfcd70640864bd7b086d79527d3d1e5e0945043e702009930388d",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.2501245200001,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "71da68453c5ab921bc399fc4b67c415230946495145aeaad6bf5f98ab8a32b96",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.377159452999877,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "312deec361334f9664dd2fa762501681ed7ca9da1cef5fa3e74209477a381bcf",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.269852908999837,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "64a0f3193b94eab06f18e2ca4f203dad4f5936e6b87396b25d10f5abf2bca152",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.42538804500009,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "contamination",
+          "description": "Foreign matter is visible on the glass; moderate.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"contamination\", \"description\": \"Foreign matter is visible on the glass; moderate.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "fb80bc1189561c8a6c42c5600b8a1603a593fd86387a3e6350560ba315742506",
+        "truth": "defective",
+        "defect_type": "contamination",
+        "seconds": 8.439030426000045,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large piece of the rim is broken away; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_large\", \"description\": \"A large piece of the rim is broken away; severe.\"}",
+          "fallback": false,
+          "n_input_tokens": 7978
+        },
+        "prediction": "defective"
+      }
+    ],
+    "metrics": {
+      "n": 42,
+      "accuracy": 0.5,
+      "defect_precision": 0.5,
+      "defect_recall": 1.0,
+      "defect_f1": 0.6666666666666666,
+      "invalid_count": 0,
+      "confusion_rows_good_defective_columns_good_defective_invalid": [
+        [
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          21,
+          0
+        ]
+      ]
+    },
+    "fallback_count": 0,
+    "error_count": 0,
+    "mean_seconds": 8.321952080880925,
+    "mean_input_tokens": 7978.0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "pool": "dev_scoring: first 3 GOOD + first image of each defect type",
+  "v0_question": "Is this defective?",
+  "dtype": "torch.float16",
+  "generation_use_cache": null,
+  "v0_max_new_tokens": 30,
+  "probe_max_new_tokens": 60,
+  "rows": [
+    {
+      "image_id": "8162e766aad527bd510f6f758a11d8648004a9b4fa517c2110db8091c54d705c",
+      "source_path": "train/good/001.png",
+      "truth": "good",
+      "defect_type": "good",
+      "v0_reply": "No",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a small crack on the bottom.",
+      "probe_v0_rule_verdict": "GOOD"
+    },
+    {
+      "image_id": "41859f743b4348d3a6eabb8c39e7de3648bc6fae804d5e2f097c213073ccc412",
+      "source_path": "train/good/114.png",
+      "truth": "good",
+      "defect_type": "good",
+      "v0_reply": "No",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a small crack on the inside.",
+      "probe_v0_rule_verdict": "GOOD"
+    },
+    {
+      "image_id": "b601071d1c7525d7d2aef9705e365a5f9c05681ec93b8bfd5ea275f1d3df6b32",
+      "source_path": "train/good/060.png",
+      "truth": "good",
+      "defect_type": "good",
+      "v0_reply": "No",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a small crack on the side.",
+      "probe_v0_rule_verdict": "GOOD"
+    },
+    {
+      "image_id": "b18b219068643c96cc4361ea97809a0bf1bb352e616e496e91f5d25505fef9fe",
+      "source_path": "test/broken_large/009.png",
+      "truth": "defective",
+      "defect_type": "broken_large",
+      "v0_reply": "No",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a crack on the side.",
+      "probe_v0_rule_verdict": "GOOD"
+    },
+    {
+      "image_id": "534958831d7226ea29f26b9210077c5cd974c3c2fe271c3fcc4ddad388738943",
+      "source_path": "test/broken_small/017.png",
+      "truth": "defective",
+      "defect_type": "broken_small",
+      "v0_reply": "Yes",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a crack on the side.",
+      "probe_v0_rule_verdict": "GOOD"
+    },
+    {
+      "image_id": "d4f809fda428d5eb6c80ddabe920ec040e84ef033fa2bdceaf2addd6a13703e6",
+      "source_path": "test/contamination/000.png",
+      "truth": "defective",
+      "defect_type": "contamination",
+      "v0_reply": "No",
+      "v0_verdict": "GOOD",
+      "probe_question": "Describe any defects you see on this bottle.",
+      "probe_reply": "The bottle has a small crack on the inside.",
+      "probe_v0_rule_verdict": "GOOD"
+    }
+  ],
+  "code_demo": {
+    "input": "No defects found.",
+    "v0_verdict": "DEFECTIVE"
+  }
+}
