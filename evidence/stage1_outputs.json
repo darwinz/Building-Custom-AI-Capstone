@@ -1,0 +1,1744 @@
+{
+  "baseline": {
+    "records": [
+      {
+        "image_id": "b4598c3088eff1a637c09753dd4d915ce92522b2d3cbc666ba757e6dd14587c2",
+        "truth": "good",
+        "seconds": 3.259511787000065,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "5e06aefd75cbdeb75fd3db7961efd6ca06badaf580a8b8607c69d8de08765364",
+        "truth": "good",
+        "seconds": 1.2832956880000665,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f4c312fd9375deff4de9ba3a0025b91a12c6e48bde19accdf2d40ef5c5906c8a",
+        "truth": "good",
+        "seconds": 1.2767403529999228,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "cc6e234ceee22cc2a2dc6fb0bc1a19763ed3c9860bda761f43345793a3a28c11",
+        "truth": "good",
+        "seconds": 1.2855871840000646,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "12b36e10f3e452f14b8def1388a684e72e04973b45522223af85ecab45d1ab1a",
+        "truth": "good",
+        "seconds": 1.2388548420000234,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "491047019fb50e18a44587ec873d0190010609980c046328e9b75fc54aff46ca",
+        "truth": "good",
+        "seconds": 1.2340275539999084,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f103caab784b4a0a38297abd1f55586b6eebd7b1a1a74e460fe4b3f2bbefc4a4",
+        "truth": "good",
+        "seconds": 1.2335892300000069,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "b094ffeda4a4146b0d6d8f7dfb8dd7ef4a13af5d0e927265b36aedbba580b90b",
+        "truth": "good",
+        "seconds": 1.2476770260000194,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c04ba4650cbead5238909b1d9b9553c80f11663f4c18e6c247edb9e9ef267899",
+        "truth": "good",
+        "seconds": 1.2559689870000739,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "4fe46779d6309e7dd6a9c4f6522a7dceaf47f56fd30ce84f038f4622aad127d3",
+        "truth": "good",
+        "seconds": 1.2606906220000837,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "d21e50aaff35221637a0d90c46dde89d6c68fabf9b9a0721b4b69db4c613bb2e",
+        "truth": "good",
+        "seconds": 1.2525324399999818,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9dc00aa9610dca2275ed2e25ee35584a785f1afe6dee5f57fae2f6e008101bad",
+        "truth": "good",
+        "seconds": 1.2671590390000347,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "66c7b7471371d2e2bf6858972de33695c70e5692e8f91b786eea3a05a5327245",
+        "truth": "good",
+        "seconds": 1.2706459669999504,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "dd4daf619729151be956a77a64bd4cf020211dc1844de40622228b8cbf8f44fb",
+        "truth": "good",
+        "seconds": 1.2905300700000453,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "6cc54120faffcbed575334058b96298e71f16b030db893c195999c7df2e3f188",
+        "truth": "good",
+        "seconds": 1.3402579849999938,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "4dbe790cb82470cd657399aef870b92c1fac55f583fa785d2d4467bf037fb832",
+        "truth": "good",
+        "seconds": 1.2931382449999091,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9be523a4ee63df7bd509673dee99d292da4779b58abfb4ae279a99ad9039ce8c",
+        "truth": "good",
+        "seconds": 1.2833400800000163,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a13c9eb144bb6072fdc0a01728e5e61fa829f984215a5d4652bb3f7fcaac0a77",
+        "truth": "good",
+        "seconds": 1.2618824209999957,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "fc403d016d500a28eb7837607d9191d4ac3aaee2c658c0eac9ecbf266bca3441",
+        "truth": "good",
+        "seconds": 1.3127926390000084,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a8378f6498a09de6e58d9e42843ca14453bb7272c236f5e80383efab41c233f6",
+        "truth": "good",
+        "seconds": 1.31368945600002,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "96664cff5274332d4924bcb7251e5bbe8bd61f77db8e824973284a16ebcf487b",
+        "truth": "good",
+        "seconds": 1.3097992230000273,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "ea81c61da2e87a344a8da6647adfcf2d5021367227c75dd6607ed77055f3bbb2",
+        "truth": "good",
+        "seconds": 1.2786945840000499,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f1fd93b859f968122d1175a716ef497a0f908d1d83a7f25656d064d587698346",
+        "truth": "good",
+        "seconds": 1.2876547029999301,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "5279ef18989ce994346dbe4a0856ca9125721a2e20ceba0e4621700e2fc53b75",
+        "truth": "good",
+        "seconds": 1.3029473729999381,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "51bfc24c68a8928e0d1f940a40ed228aaa531c0738805515a1ac8e50c610db32",
+        "truth": "good",
+        "seconds": 1.3583415360000117,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "49fcf980919e9e762158fa11292bb5c167a1adf48ab7ad3347c185241f6bdb13",
+        "truth": "good",
+        "seconds": 1.3307657759999074,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "553787e8f71e2240b80541cdcad6fc46cba79467affc9dec6b8db81110c53d85",
+        "truth": "good",
+        "seconds": 1.351342331000069,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "0d10c0d28d833ebb16f0dfe9d7d9f7dd02ae57faa4a7972eee0088f3717f6466",
+        "truth": "good",
+        "seconds": 1.3005429759999743,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "42f7616a6f6bd20e1b3992281dfa66ffafa8aa56e87cb34fe0380a754869660e",
+        "truth": "good",
+        "seconds": 1.327803628999959,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3b9f48dc46b5821cb722773d237ab6565558de4492bf04bb9c4352c558e0f9c7",
+        "truth": "good",
+        "seconds": 1.304572860999997,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c38845a9fbddcf6a1b97a5a62de8c67147b15472d8377e1e2c4e4d5a258e2f7e",
+        "truth": "defective",
+        "seconds": 1.343314603000067,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c288820e8777f9c2b81b8d0258f8d915307ac0985ec1a0d378135fa234a9fd1a",
+        "truth": "defective",
+        "seconds": 1.3407979610000211,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "16720c8ec39317d20cb84e597ead3356e0093bcac350f5c62903bf1bad9660d9",
+        "truth": "defective",
+        "seconds": 1.3543286919999673,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a7d12a4b44226dab4a57d0e7a07930b2bbd5eb41ea3c8130626db2468eedfcc0",
+        "truth": "defective",
+        "seconds": 1.345510169000022,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "0de93334ec67eb21b5358dbf5edc8a38d933e1aeab5fd0309ae0bf6b09bafa65",
+        "truth": "defective",
+        "seconds": 1.378364771000065,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f2261093a5b38027c21b97161f18a2cb0077701c99329e6c783d637999daecba",
+        "truth": "defective",
+        "seconds": 1.4291658519999828,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9ac8efe50f3a90fa40a5547447cd03ebcc14a1b136a63d45a4a6a91bf40310cb",
+        "truth": "defective",
+        "seconds": 1.4117232839998906,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f4323120282af77f693c469ccb928ae661952d9d14ae0b696d9c36826f9fb99e",
+        "truth": "defective",
+        "seconds": 1.4582407220000277,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a75c75ba4129133e9d778ce8fce1de17071009f993c0ead3c978f24199111765",
+        "truth": "defective",
+        "seconds": 1.4086172280000255,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a2186e410ee1f6a2d36c7d046ef01ff69a04ccd9093a2253cb5dd9b06a3d56f7",
+        "truth": "defective",
+        "seconds": 1.4016362340000796,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c28d537ac7d6f0285b716a98ec849990e8ecc400bebee9911649efdd1aa0f429",
+        "truth": "defective",
+        "seconds": 1.4201576049999858,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9cc9f5ef3035233a392efed04da21ca98a2b8140b661d64bf43805a794354043",
+        "truth": "defective",
+        "seconds": 1.4308864530000847,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3e13a32383fc911d84d378fc396bc0e3fdca1b2aef0dc04d5e698852824c5200",
+        "truth": "defective",
+        "seconds": 1.430558796000014,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9e9a77737b6e2cb27e9bd0aee9fc3995d1b4d1f5c09502a3f4415c891917c8e7",
+        "truth": "defective",
+        "seconds": 1.4481938259999652,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "1ddeca4ac3bc55715708bca26ddc3fdd61873d8452da0d69e9ea94ad0d99baec",
+        "truth": "defective",
+        "seconds": 1.433400450000022,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "ef6c1a3df58b4be2aa5762d7369aced8c5b163d697a30b6d362e58907d1b3c5e",
+        "truth": "defective",
+        "seconds": 1.4956762150000031,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "2c6827e07ee6d30c2e56294e05948b18b43bce9ae860370a96bbf57e93af4ffa",
+        "truth": "defective",
+        "seconds": 1.4684086180000122,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f079ef800de429b61c4fcd3e9a9e16bc979c2e35797f037abb93f751543ecffb",
+        "truth": "defective",
+        "seconds": 1.5048177879999685,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "cb1b6aeab74d516331a45f10ded4e4d00e6a7ad3ddf67fc76b42ffad87e4ca1d",
+        "truth": "defective",
+        "seconds": 1.4632682380000688,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9796543ebcd894bbfec27be777cb0a8378c1b25c42d2a75cbe567afaa38de7b1",
+        "truth": "defective",
+        "seconds": 1.4904461510000147,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3654d062282b30b6edeffd696fa92078e6ba913010f6aafc1aed4a3bd2d74c83",
+        "truth": "defective",
+        "seconds": 1.5023047299999917,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "11633c57b374203e058fc4f3ef8c529b6eb7f2d91bc87bbb561275e69b400354",
+        "truth": "defective",
+        "seconds": 1.5242555410000023,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "6d8ba181dadf68150545e20c5d192c8ff4af8d31fa0154e345231657129d809d",
+        "truth": "defective",
+        "seconds": 1.5114051839999547,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3c3f029c3b9ca3f623b4e38a5ebc5301c992d5981e33af56cbb78c0c1021e90c",
+        "truth": "defective",
+        "seconds": 1.5135298679999778,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "41b203f7bc0f744c5bd039b690466121b7e75c2f700f4f09499e3ad887db2de0",
+        "truth": "defective",
+        "seconds": 1.5246250179999379,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "53b2d9e583ede14ae59be14caaf1c51c4b62cc9ce6b6c10ea16e5310bde6321d",
+        "truth": "defective",
+        "seconds": 1.5412604749999446,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "8b637e8ee9d4ccfac1f98c9d0c21c1af216d5a7eb0ed30d6d07f04944ecc6606",
+        "truth": "defective",
+        "seconds": 1.5000153260000388,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "fdb968b8e9cc0f2db5490f1826e27dec18db8f4d5bb4969756d417dcbe52d2ef",
+        "truth": "defective",
+        "seconds": 1.4961231120000775,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "6ec3e274df0b39aa2d09a63c46bf57d6a2d733f48206f481ef9d1c495a5e162c",
+        "truth": "defective",
+        "seconds": 1.4886941159999196,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "cb3cc2327370485f3d90429c62afdb2253a3d15b29bd180529dfdfffc633ef0d",
+        "truth": "defective",
+        "seconds": 1.4571093329999485,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": ""
+        },
+        "prediction": "good"
+      }
+    ],
+    "metrics": {
+      "n": 60,
+      "accuracy": 0.5,
+      "defect_precision": 0.0,
+      "defect_recall": 0.0,
+      "defect_f1": 0.0,
+      "invalid_count": 0,
+      "confusion_rows_good_defective_columns_good_defective_invalid": [
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "final": {
+    "records": [
+      {
+        "image_id": "b4598c3088eff1a637c09753dd4d915ce92522b2d3cbc666ba757e6dd14587c2",
+        "truth": "good",
+        "seconds": 4.604861395000057,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.61199951171875,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "5e06aefd75cbdeb75fd3db7961efd6ca06badaf580a8b8607c69d8de08765364",
+        "truth": "good",
+        "seconds": 4.590204647000064,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.440013885498047,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f4c312fd9375deff4de9ba3a0025b91a12c6e48bde19accdf2d40ef5c5906c8a",
+        "truth": "good",
+        "seconds": 4.633753223999975,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.4561939239501953,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "cc6e234ceee22cc2a2dc6fb0bc1a19763ed3c9860bda761f43345793a3a28c11",
+        "truth": "good",
+        "seconds": 4.349628675999952,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.705441474914551,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "12b36e10f3e452f14b8def1388a684e72e04973b45522223af85ecab45d1ab1a",
+        "truth": "good",
+        "seconds": 4.416220801999998,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.854005813598633,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "491047019fb50e18a44587ec873d0190010609980c046328e9b75fc54aff46ca",
+        "truth": "good",
+        "seconds": 4.420491385999981,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.4239301681518555,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f103caab784b4a0a38297abd1f55586b6eebd7b1a1a74e460fe4b3f2bbefc4a4",
+        "truth": "good",
+        "seconds": 4.361809953000034,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.751871109008789,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "b094ffeda4a4146b0d6d8f7dfb8dd7ef4a13af5d0e927265b36aedbba580b90b",
+        "truth": "good",
+        "seconds": 4.565444478000018,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.6429576873779297,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c04ba4650cbead5238909b1d9b9553c80f11663f4c18e6c247edb9e9ef267899",
+        "truth": "good",
+        "seconds": 4.451514266000004,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.877255439758301,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "4fe46779d6309e7dd6a9c4f6522a7dceaf47f56fd30ce84f038f4622aad127d3",
+        "truth": "good",
+        "seconds": 4.897666450999964,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.9476804733276367,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "d21e50aaff35221637a0d90c46dde89d6c68fabf9b9a0721b4b69db4c613bb2e",
+        "truth": "good",
+        "seconds": 4.414772177999907,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.555996894836426,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9dc00aa9610dca2275ed2e25ee35584a785f1afe6dee5f57fae2f6e008101bad",
+        "truth": "good",
+        "seconds": 4.527207297000018,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.782923698425293,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "66c7b7471371d2e2bf6858972de33695c70e5692e8f91b786eea3a05a5327245",
+        "truth": "good",
+        "seconds": 4.46265310199999,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.806631088256836,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "dd4daf619729151be956a77a64bd4cf020211dc1844de40622228b8cbf8f44fb",
+        "truth": "good",
+        "seconds": 4.489677768000092,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.7914857864379883,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "6cc54120faffcbed575334058b96298e71f16b030db893c195999c7df2e3f188",
+        "truth": "good",
+        "seconds": 4.7656967670000085,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.6664505004882812,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "4dbe790cb82470cd657399aef870b92c1fac55f583fa785d2d4467bf037fb832",
+        "truth": "good",
+        "seconds": 4.537497486999996,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.784170150756836,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9be523a4ee63df7bd509673dee99d292da4779b58abfb4ae279a99ad9039ce8c",
+        "truth": "good",
+        "seconds": 4.55224431299996,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.7210874557495117,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a13c9eb144bb6072fdc0a01728e5e61fa829f984215a5d4652bb3f7fcaac0a77",
+        "truth": "good",
+        "seconds": 4.574586777000036,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.721217155456543,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "fc403d016d500a28eb7837607d9191d4ac3aaee2c658c0eac9ecbf266bca3441",
+        "truth": "good",
+        "seconds": 4.560547783999937,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.6197052001953125,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a8378f6498a09de6e58d9e42843ca14453bb7272c236f5e80383efab41c233f6",
+        "truth": "good",
+        "seconds": 4.47608986399996,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.667327880859375,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "96664cff5274332d4924bcb7251e5bbe8bd61f77db8e824973284a16ebcf487b",
+        "truth": "good",
+        "seconds": 4.642572589999986,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.448110580444336,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "ea81c61da2e87a344a8da6647adfcf2d5021367227c75dd6607ed77055f3bbb2",
+        "truth": "good",
+        "seconds": 4.502892565000025,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.8777599334716797,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f1fd93b859f968122d1175a716ef497a0f908d1d83a7f25656d064d587698346",
+        "truth": "good",
+        "seconds": 4.611799920000067,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.447476387023926,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "5279ef18989ce994346dbe4a0856ca9125721a2e20ceba0e4621700e2fc53b75",
+        "truth": "good",
+        "seconds": 4.4901512669999875,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.705571174621582,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "51bfc24c68a8928e0d1f940a40ed228aaa531c0738805515a1ac8e50c610db32",
+        "truth": "good",
+        "seconds": 4.699851185999933,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.892974853515625,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "49fcf980919e9e762158fa11292bb5c167a1adf48ab7ad3347c185241f6bdb13",
+        "truth": "good",
+        "seconds": 4.446222129000034,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.5882568359375,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "553787e8f71e2240b80541cdcad6fc46cba79467affc9dec6b8db81110c53d85",
+        "truth": "good",
+        "seconds": 4.50329834899992,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.64316463470459,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "0d10c0d28d833ebb16f0dfe9d7d9f7dd02ae57faa4a7972eee0088f3717f6466",
+        "truth": "good",
+        "seconds": 4.559073997999917,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.681929588317871,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "42f7616a6f6bd20e1b3992281dfa66ffafa8aa56e87cb34fe0380a754869660e",
+        "truth": "good",
+        "seconds": 4.443105484000057,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.4711666107177734,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3b9f48dc46b5821cb722773d237ab6565558de4492bf04bb9c4352c558e0f9c7",
+        "truth": "good",
+        "seconds": 4.494348603999924,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.658578872680664,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "c38845a9fbddcf6a1b97a5a62de8c67147b15472d8377e1e2c4e4d5a258e2f7e",
+        "truth": "defective",
+        "seconds": 5.069839236000007,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.392879486083984,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "c288820e8777f9c2b81b8d0258f8d915307ac0985ec1a0d378135fa234a9fd1a",
+        "truth": "defective",
+        "seconds": 4.960558278999997,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.9407806396484375,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "16720c8ec39317d20cb84e597ead3356e0093bcac350f5c62903bf1bad9660d9",
+        "truth": "defective",
+        "seconds": 5.148374679999961,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.438926696777344,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "a7d12a4b44226dab4a57d0e7a07930b2bbd5eb41ea3c8130626db2468eedfcc0",
+        "truth": "defective",
+        "seconds": 5.116682824000009,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.370094299316406,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "0de93334ec67eb21b5358dbf5edc8a38d933e1aeab5fd0309ae0bf6b09bafa65",
+        "truth": "defective",
+        "seconds": 4.994141883999987,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.682684898376465,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "f2261093a5b38027c21b97161f18a2cb0077701c99329e6c783d637999daecba",
+        "truth": "defective",
+        "seconds": 5.114379355999972,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.791730880737305,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "9ac8efe50f3a90fa40a5547447cd03ebcc14a1b136a63d45a4a6a91bf40310cb",
+        "truth": "defective",
+        "seconds": 4.641457635000052,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.869420051574707,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "f4323120282af77f693c469ccb928ae661952d9d14ae0b696d9c36826f9fb99e",
+        "truth": "defective",
+        "seconds": 4.994211831999905,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.767877578735352,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "a75c75ba4129133e9d778ce8fce1de17071009f993c0ead3c978f24199111765",
+        "truth": "defective",
+        "seconds": 4.673513908000018,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.502422332763672,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "a2186e410ee1f6a2d36c7d046ef01ff69a04ccd9093a2253cb5dd9b06a3d56f7",
+        "truth": "defective",
+        "seconds": 5.066583691000005,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.642918586730957,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "c28d537ac7d6f0285b716a98ec849990e8ecc400bebee9911649efdd1aa0f429",
+        "truth": "defective",
+        "seconds": 5.013160090000042,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack in the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack in the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.673671722412109,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "9cc9f5ef3035233a392efed04da21ca98a2b8140b661d64bf43805a794354043",
+        "truth": "defective",
+        "seconds": 5.155884098000001,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.353726387023926,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3e13a32383fc911d84d378fc396bc0e3fdca1b2aef0dc04d5e698852824c5200",
+        "truth": "defective",
+        "seconds": 4.559914482999943,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.8929128646850586,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9e9a77737b6e2cb27e9bd0aee9fc3995d1b4d1f5c09502a3f4415c891917c8e7",
+        "truth": "defective",
+        "seconds": 4.975488759999962,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.3773698806762695,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "1ddeca4ac3bc55715708bca26ddc3fdd61873d8452da0d69e9ea94ad0d99baec",
+        "truth": "defective",
+        "seconds": 5.104109870000002,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.243782997131348,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "ef6c1a3df58b4be2aa5762d7369aced8c5b163d697a30b6d362e58907d1b3c5e",
+        "truth": "defective",
+        "seconds": 5.0608470450000596,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.611482620239258,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "2c6827e07ee6d30c2e56294e05948b18b43bce9ae860370a96bbf57e93af4ffa",
+        "truth": "defective",
+        "seconds": 5.012105230999964,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.259891510009766,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "f079ef800de429b61c4fcd3e9a9e16bc979c2e35797f037abb93f751543ecffb",
+        "truth": "defective",
+        "seconds": 5.321082572000023,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.720690727233887,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "cb1b6aeab74d516331a45f10ded4e4d00e6a7ad3ddf67fc76b42ffad87e4ca1d",
+        "truth": "defective",
+        "seconds": 4.64929140400011,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.884641647338867,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "9796543ebcd894bbfec27be777cb0a8378c1b25c42d2a75cbe567afaa38de7b1",
+        "truth": "defective",
+        "seconds": 5.019140467999932,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 4.04887580871582,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "3654d062282b30b6edeffd696fa92078e6ba913010f6aafc1aed4a3bd2d74c83",
+        "truth": "defective",
+        "seconds": 4.725490866999962,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.517763137817383,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "11633c57b374203e058fc4f3ef8c529b6eb7f2d91bc87bbb561275e69b400354",
+        "truth": "defective",
+        "seconds": 4.696140671999956,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.697524070739746,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "6d8ba181dadf68150545e20c5d192c8ff4af8d31fa0154e345231657129d809d",
+        "truth": "defective",
+        "seconds": 4.5231739549999475,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.5252246856689453,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "3c3f029c3b9ca3f623b4e38a5ebc5301c992d5981e33af56cbb78c0c1021e90c",
+        "truth": "defective",
+        "seconds": 4.804332853999995,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; clear and sharp image.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; clear and sharp image.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.6355552673339844,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "41b203f7bc0f744c5bd039b690466121b7e75c2f700f4f09499e3ad887db2de0",
+        "truth": "defective",
+        "seconds": 4.6671938120000505,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.4006223678588867,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "53b2d9e583ede14ae59be14caaf1c51c4b62cc9ce6b6c10ea16e5310bde6321d",
+        "truth": "defective",
+        "seconds": 4.477556850000042,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.5178041458129883,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "8b637e8ee9d4ccfac1f98c9d0c21c1af216d5a7eb0ed30d6d07f04944ecc6606",
+        "truth": "defective",
+        "seconds": 4.734174198999995,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact and clean.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact and clean.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.815524101257324,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      },
+      {
+        "image_id": "fdb968b8e9cc0f2db5490f1826e27dec18db8f4d5bb4969756d417dcbe52d2ef",
+        "truth": "defective",
+        "seconds": 5.056141685000057,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.9405651092529297,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "6ec3e274df0b39aa2d09a63c46bf57d6a2d733f48206f481ef9d1c495a5e162c",
+        "truth": "defective",
+        "seconds": 4.980749467999999,
+        "note": {
+          "verdict": "DEFECTIVE",
+          "defect_type": "broken_large",
+          "description": "A large crack on the rim; severe.",
+          "raw_reply": "{\"verdict\": \"DEFECTIVE\",  \"defect_type\": \"broken_large\", \"description\": \"A large crack on the rim; severe.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.9399518966674805,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1576
+        },
+        "prediction": "defective"
+      },
+      {
+        "image_id": "cb3cc2327370485f3d90429c62afdb2253a3d15b29bd180529dfdfffc633ef0d",
+        "truth": "defective",
+        "seconds": 4.685924792000037,
+        "note": {
+          "verdict": "GOOD",
+          "defect_type": null,
+          "description": "No visible defects; rim is intact.",
+          "raw_reply": "{\"verdict\": \"GOOD\", \"defect_type\": null, \"description\": \"No visible defects; rim is intact.\"}",
+          "fallback": false,
+          "verdict_text_conflict": false,
+          "score": 3.697154998779297,
+          "threshold": 3.908919334411621,
+          "n_input_tokens": 1586
+        },
+        "prediction": "good"
+      }
+    ],
+    "metrics": {
+      "n": 60,
+      "accuracy": 0.7833333333333333,
+      "defect_precision": 0.9473684210526315,
+      "defect_recall": 0.6,
+      "defect_f1": 0.7346938775510204,
+      "invalid_count": 0,
+      "confusion_rows_good_defective_columns_good_defective_invalid": [
+        [
+          29,
+          1,
+          0
+        ],
+        [
+          12,
+          18,
+          0
+        ]
+      ]
+    }
+  },
+  "environment": {
+    "device": "Tesla T4",
+    "dtype": "torch.float16",
+    "seed": 42,
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.22.0",
+      "peft": "0.21.2",
+      "trl": "1.17.0",
+      "bitsandbytes": "0.50.2"
+    }
+  },
+  "split_sha256": "9c2e9583aba3225f08339d0550c2da8946868f5d92658c512c58f4e8cedc0804"
+}
