@@ -358,6 +358,41 @@ def test_select_rung_tiebreaks():
     assert sel({"r2": e(0.667), "r4": fitted}) == "r4"
 
 
+def _rec(truth_type, named, predicted="defective"):
+    truth = "good" if truth_type == "good" else "defective"
+    return {"truth": truth, "defect_type": truth_type, "prediction": predicted,
+            "note": {"verdict": predicted.upper(), "defect_type": named}}
+
+
+def test_type_accuracy_counts_only_caught_defects():
+    ta = pure_namespace("evidence")["type_accuracy"]
+    recs = [_rec("broken_large", "broken_large"), _rec("broken_small", "broken_large"),
+            _rec("contamination", "contamination"), _rec("contamination", None, predicted="good"),
+            _rec("good", None, predicted="good"), _rec("good", "broken_large")]
+    out = ta(recs)
+    # Missed defects and false alarms are verdict errors, not type errors: only the 3 caught defects count.
+    assert (out["n"], out["correct"]) == (3, 2) and out["accuracy"] == pytest.approx(2 / 3)
+    assert out["confusion"] == {"broken_large": {"broken_large": 1}, "broken_small": {"broken_large": 1},
+                                "contamination": {"contamination": 1}}
+    assert ta([_rec("good", None, predicted="good")]) == {"n": 0, "correct": 0, "accuracy": None, "confusion": {}}
+
+
+def test_select_rung_breaks_f1_ties_by_type_accuracy_before_fallbacks():
+    sel = pure_namespace("evidence")["select_rung"]
+    collapsed = [_rec("broken_large", "broken_large"), _rec("broken_small", "broken_large")]
+    typed = [_rec("broken_large", "broken_large"), _rec("broken_small", "broken_small")]
+
+    def e(records, fb=0, sec=1.0, f1=0.9):
+        return {"metrics": {"defect_f1": f1}, "fallback_count": fb, "mean_seconds": sec, "records": records}
+
+    # Same F1: the rung whose notes name the right defect wins, even if it is slower or has a fallback.
+    assert sel({"r5": e(collapsed, sec=4.0), "r6": e(typed, fb=1, sec=5.0)}) == "r6"
+    # Equal type accuracy: the old tie-breaks (fallbacks, then speed) decide.
+    assert sel({"r5": e(collapsed, sec=4.0), "r6": e(collapsed, sec=5.0)}) == "r5"
+    # F1 still comes first.
+    assert sel({"r5": e(collapsed, f1=0.95), "r6": e(typed)}) == "r5"
+
+
 # ---- Task 5: GPU cells (structure only; nothing here touches a GPU) ----------
 import ast
 
@@ -561,16 +596,25 @@ def test_scored_rung_cells_structure():
     assert "make_scored_inspector(" in d13.split("def build_final_inspector")[1]
     assert '"load" if os.path.exists(_path) else M1_EVIDENCE_MODE' in d14
     assert 'R4_PATH = "evidence/m1_dev_ladder_r4.json"' in d14 and 'R5_PATH = "evidence/m1_dev_ladder_r5.json"' in d14
-    assert "fields=_rung == R5_RUNG" in d14 and 'ladder_v1["r2_checklist"]["prompt"]' in d14
+    assert 'R6_PATH = "evidence/m1_dev_ladder_r6.json"' in d14 and "(R6_RUNG, R6_PATH)" in d14
+    assert "**SCORED_RUNG_OPTIONS[_rung]" in d14 and 'ladder_v1["r2_checklist"]["prompt"]' in d14
     assert "measure_scored(" in d17 and "CHOSEN_RUNG in SCORED_RUNGS" in d17
-    assert '"evidence/m1_dev_ladder_r4.json"' in lock and '"evidence/m1_dev_ladder_r5.json"' in lock
+    assert "**SCORED_RUNG_OPTIONS[CHOSEN_RUNG]" in d17
+    for path in ("r4", "r5", "r6"):
+        assert f'"evidence/m1_dev_ladder_{path}.json"' in lock
     assert "score_mismatch" in lock and "CHOSEN_RUNG in SCORED_RUNGS" in lock
-    assert "fields=cfg[\"rung\"] == R5_RUNG" in d13
+    assert '**SCORED_RUNG_OPTIONS[cfg["rung"]]' in d13
+    assert "R5_RUNG" not in d13 + d14.split("R5_PATH =")[0] + d17  # options come from the one table
+    for name in ["candidate_logprobs"]:
+        assert name in _top_level_names(d13), name
+    assert "candidate_logprobs(messages, TYPE_PREFILL, TYPE_CANDIDATES, proc)" in d13
     names = {n.id for n in ast.walk(ast.parse(lock)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-    assert not names & {"ladder", "ladder_v1", "R4_PATH", "R5_PATH"}
+    assert not names & {"ladder", "ladder_v1", "R4_PATH", "R5_PATH", "R6_PATH"}
     [policy] = [ast.literal_eval(n.value) for n in ast.parse(d13).body
                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "FALLBACK_POLICY"]
-    assert "never GOOD" in policy and "r4_scored" in policy and "keeps the scored verdict" in policy
+    assert "never GOOD" in policy and "keeps the scored verdict" in policy
+    assert all(r in policy for r in ("r4_scored", "r5_scored_fields", "r6_scored_type"))
+    assert "scored defect type" in policy
 
 
 @pytest.mark.skipif(not __import__("os").environ.get("M1_HF_TESTS"),
@@ -588,10 +632,14 @@ def test_prefill_tokenization_with_real_processor():
                                         return_dict=True, return_tensors="pt")["input_ids"][0].tolist()
     base = ids(ns["VERDICT_PREFILL"])
     assert proc.tokenizer.decode(base[-6:]).endswith(ns["VERDICT_PREFILL"])
-    for cand in ns["VERDICT_CANDIDATES"].values():
-        full = ids(ns["VERDICT_PREFILL"] + cand)
-        assert full[:len(base)] == base and len(full) > len(base)
-        assert proc.tokenizer.decode(full[len(base):]) == cand
+    for prefill, cands in ((ns["VERDICT_PREFILL"], ns["VERDICT_CANDIDATES"]),
+                           (ns["TYPE_PREFILL"], ns["TYPE_CANDIDATES"])):
+        base = ids(prefill)
+        assert proc.tokenizer.decode(base[-12:]).endswith(prefill[-12:])
+        for cand in cands.values():
+            full = ids(prefill + cand)
+            assert full[:len(base)] == base and len(full) > len(base)
+            assert proc.tokenizer.decode(full[len(base):]) == cand
 
 
 def test_continuation_prefill_r4_and_r5():
@@ -602,7 +650,7 @@ def test_continuation_prefill_r4_and_r5():
     # r5 starts a GOOD reply's text fields so the model must write the description as a string.
     assert cp("GOOD", fields=True) == '{"verdict": "GOOD", "defect_type": null, "description": "'
     assert cp("DEFECTIVE", fields=True) == '{"verdict": "DEFECTIVE", '
-    assert ns["SCORED_RUNGS"] == ("r4_scored", "r5_scored_fields")
+    assert ns["SCORED_RUNGS"] == ("r4_scored", "r5_scored_fields", "r6_scored_type")
     # A completed r5 GOOD reply parses without fallback; an unfinished one keeps GOOD with the text fallback.
     done = ns["parse_inspection"](cp("GOOD", fields=True) + 'Rim and glass look intact."}')
     note = ns["scored_note"](done, "GOOD", -2.0, 3.9)
@@ -615,4 +663,63 @@ def test_continuation_prefill_r4_and_r5():
 def test_c12_display_names_the_rung_source_file():
     src = _cell("m1-d14-contract-011")
     assert '(evidence/m1_dev_ladder.json)' not in src
-    assert "R5_RUNG: R5_PATH" in src and "R4_RUNG: R4_PATH" in src
+    assert "R5_RUNG: R5_PATH" in src and "R4_RUNG: R4_PATH" in src and "R6_RUNG: R6_PATH" in src
+
+
+# ---- Spec amendment 2026-12-07 (2): r6_scored_type -------------------------------
+def test_scored_rung_options_table():
+    ns = _scoring()
+    assert ns["SCORED_RUNG_OPTIONS"] == {"r4_scored": {"fields": False, "types": False},
+                                         "r5_scored_fields": {"fields": True, "types": False},
+                                         "r6_scored_type": {"fields": True, "types": True}}
+    assert ns["R6_RUNG"] == "r6_scored_type"
+    assert ns["DEFECT_TYPES"] == ("broken_large", "broken_small", "contamination")
+    assert ns["TYPE_PREFILL"] == '{"verdict": "DEFECTIVE", "defect_type": "'
+    assert ns["TYPE_CANDIDATES"] == {t: t + '"' for t in ns["DEFECT_TYPES"]}
+
+
+def test_type_from_logprobs_argmax_with_ordered_ties():
+    ns = _scoring()
+    tf = ns["type_from_logprobs"]
+    assert tf({"broken_large": -3.0, "broken_small": -1.0, "contamination": -2.0}) == "broken_small"
+    assert tf({"broken_large": -1.0, "broken_small": -1.0, "contamination": -1.0}) == "broken_large"
+    assert tf({"broken_large": -5.0, "broken_small": -1.0, "contamination": -1.0}) == "broken_small"
+    with pytest.raises(ValueError):
+        tf({"broken_large": -1.0, "broken_small": -1.0})
+
+
+def test_continuation_prefill_r6_starts_description_after_the_scored_type():
+    ns = _scoring()
+    cp = ns["continuation_prefill"]
+    assert cp("DEFECTIVE", fields=True, defect_type="contamination") == \
+        '{"verdict": "DEFECTIVE", "defect_type": "contamination", "description": "'
+    assert cp("GOOD", fields=True, defect_type=None) == '{"verdict": "GOOD", "defect_type": null, "description": "'
+    with pytest.raises(ValueError):
+        cp("DEFECTIVE", fields=True, defect_type="scratch")
+    with pytest.raises(ValueError):
+        cp("GOOD", fields=True, defect_type="contamination")
+
+
+def test_scored_note_keeps_scored_type_on_malformed_description():
+    ns = _scoring()
+    lp = {"broken_large": -2.0, "broken_small": -0.5, "contamination": -3.0}
+    prefill = ns["continuation_prefill"]("DEFECTIVE", fields=True, defect_type="broken_small")
+    cut = ns["parse_inspection"](prefill + "A small chip on")
+    assert cut["fallback"]
+    note = ns["scored_note"](cut, "DEFECTIVE", 5.0, 3.9, defect_type="broken_small", type_logprobs=lp)
+    assert note["verdict"] == "DEFECTIVE" and note["defect_type"] == "broken_small" and note["fallback"] is True
+    assert note["description"] == ns["FALLBACK_DESCRIPTION"] and note["type_logprobs"] == lp
+    done = ns["parse_inspection"](prefill + 'A small chip on the rim edge; minor."}')
+    note = ns["scored_note"](done, "DEFECTIVE", 5.0, 3.9, defect_type="broken_small", type_logprobs=lp)
+    assert note["fallback"] is False and note["defect_type"] == "broken_small"
+    assert note["description"] == "A small chip on the rim edge; minor."
+    # r4/r5 notes carry no type_logprobs.
+    assert "type_logprobs" not in ns["scored_note"](done, "DEFECTIVE", 5.0, 3.9)
+    with pytest.raises(ValueError):
+        ns["scored_note"](done, "GOOD", -1.0, 3.9, defect_type="broken_small")
+
+
+def test_ladder_and_resolution_tables_show_type_accuracy():
+    d14, d17 = _cell("17c84f64"), _cell("b5f63c19")
+    assert "type_accuracy(e[\"records\"])" in d14 and "type_accuracy(e[\"records\"])" in d17
+    assert "leave-one-out for r4_scored" not in d14  # header names every scored rung, not just r4
