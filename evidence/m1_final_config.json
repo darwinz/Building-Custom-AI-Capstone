@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-07T20:23:18.382333+00:00",
+  "sha256": "77b07534c089d4e9fa8bbe5599fdcdabe1db3ff9d9d9aba652cf137002c6847d",
+  "payload": {
+    "rung": "r5_scored_fields",
+    "prompt": "You inspect glass bottles photographed from above. Is this bottle GOOD or DEFECTIVE?\nDefects: a broken or chipped rim (broken_large, broken_small); dirt or foreign particles (contamination). Glare and reflections are NOT defects.\nReply with JSON only, keys: \"verdict\" (\"GOOD\" or \"DEFECTIVE\"), \"defect_type\" (short label; null if GOOD), \"description\" (one or two sentences: what, where, how severe).\nExample: {\"verdict\": \"DEFECTIVE\", \"defect_type\": \"broken_small\", \"description\": \"A small chip on the rim edge; minor.\"}",
+    "exemplar_ids": [],
+    "exemplar_answers": [],
+    "max_new_tokens": 160,
+    "size": 900,
+    "processor_kwargs": {},
+    "vlm_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "vlm_revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "fallback_policy": "Unparseable or off-contract reply -> verdict DEFECTIVE, defect_type 'unparsed_reply', fallback=True, raw_reply kept; never GOOD (a false alarm costs a manual check, a miss ships a defect). For the scored rungs (r4_scored, r5_scored_fields, r6_scored_type) the verdict always comes from the calibrated score, and for r6_scored_type the defect type from the scored defect type: a malformed continuation keeps the scored verdict (and r6's type) and falls back only in the remaining text fields (fallback=True, raw_reply kept).",
+    "split_sha256": "9c2e9583aba3225f08339d0550c2da8946868f5d92658c512c58f4e8cedc0804",
+    "threshold": 3.908919334411621
+  }
+}
