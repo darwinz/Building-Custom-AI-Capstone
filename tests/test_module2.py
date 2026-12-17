@@ -285,3 +285,93 @@ def test_freeze_script_uses_notebook_cells():
     for marker in ["# M2-PURE: setup", "# M2-PURE: corpus", "# M2-PURE: questions", "# M2-PURE: freeze",
                    "def load_reviews(", "# ⚙️ GIVEN · CAPSTONE_DOCS", 'ns["stage2_summary"](']:
         assert marker in src, marker
+
+
+# ---- Task 6: retriever ---------------------------------------------------------
+import numpy as np
+
+
+def _retrieval_ns():
+    return pure_namespace("bm25", "fusion", "retriever", "decision")
+
+
+def test_tokenize_keeps_codes():
+    assert _retrieval_ns()["tokenize"]("Lid PP-114, seal LS-22!") == ["lid", "pp-114", "seal", "ls-22"]
+
+
+def test_bm25_prefers_exact_code():
+    scores = _retrieval_ns()["BM25"](["kit LK-114 lid", "lid seal", "toaster"]).scores("LK-114")
+    assert scores[0] == max(scores) and scores[0] > 0 and scores[1] == scores[2] == 0
+
+
+def test_rank_hybrid_rrf_and_ties():
+    rank = _retrieval_ns()["rank_hybrid"]
+    # dense ranks a1 b2 c3; keyword ranks (positive scores only) b1 c2; a gets no keyword term
+    order = rank([0.9, 0.8, 0.1], [0.0, 2.0, 1.0], ["a", "b", "c"])
+    assert [i for i, _ in order] == [1, 2, 0]
+    assert order[0][1] == pytest.approx(1 / 62 + 1 / 61)
+    # a zero keyword score adds nothing: b gets both terms, a only its dense term
+    assert [i for i, _ in rank([0.9, 0.8], [0.0, 1.0], ["a", "b"])] == [1, 0]
+    # equal fused score: higher dense score first
+    assert [i for i, _ in rank([0.9, 0.8], [1.0, 2.0], ["a", "b"])] == [0, 1]
+    # everything equal: source id decides
+    assert [i for i, _ in rank([0.5, 0.5], [1.0, 1.0], ["b", "a"])] == [1, 0]
+
+
+def test_hybrid_without_keyword_overlap_follows_dense():
+    rank = _retrieval_ns()["rank_hybrid"]
+    dense = [0.1, 0.5, 0.9, 0.3]
+    assert [i for i, _ in rank(dense, [0.0] * 4, ["a", "b", "c", "d"])] == [2, 1, 3, 0]
+
+
+def _fake_setup():
+    corpus = [{"source": s, "text": t, "kind": "doc"} for s, t in
+              [("a", "kettle lid PP-114"), ("b", "toaster lever"), ("c", "blender seal LS-22"), ("d", "return policy")]]
+    vecs = np.array([[1, 0], [0, 1], [0.6, 0.8], [0.8, 0.6]], dtype=np.float32)
+    encode = lambda q: np.array([1.0, 0.0], dtype=np.float32)
+    return corpus, vecs, encode
+
+
+def test_retriever_contract():
+    ns = _retrieval_ns()
+    corpus, vecs, encode = _fake_setup()
+    for arm in ["dense_prefix", "hybrid_rrf"]:
+        r = ns["make_retriever"](corpus, encode, vecs, arm)
+        hits = r("kettle lid", 2)
+        assert len(hits) == 2 and all({"source", "text", "kind", "score"} <= set(h) for h in hits)
+        assert len(r("kettle", 10)) == 4
+        for bad in [("", 2), ("   ", 2), ("kettle", 0), ("kettle", 1.5)]:
+            with pytest.raises(ValueError):
+                r(*bad)
+    dense = ns["make_retriever"](corpus, encode, vecs, "dense_prefix")
+    assert [h["source"] for h in dense("x", 4)] == ["a", "d", "c", "b"]
+    assert dense("x", 1)[0]["score"] == pytest.approx(1.0)
+    hybrid = ns["make_retriever"](corpus, encode, vecs, "hybrid_rrf")
+    # dense ranks a1 d2 c3 b4; only c matches "ls-22", so c gets 1/63 + 1/61 and leads
+    assert [h["source"] for h in hybrid("LS-22", 2)] == ["c", "a"]
+
+
+def test_retriever_unknown_arm_raises():
+    ns = _retrieval_ns()
+    corpus, vecs, encode = _fake_setup()
+    with pytest.raises(ValueError):
+        ns["make_retriever"](corpus, encode, vecs, "reranker")
+
+
+def test_decide_upgrade():
+    decide = _retrieval_ns()["decide_upgrade"]
+    a1 = {"recall@4": 20 / 24}
+    adopt = decide(a1, {"recall@4": 21 / 24}, 0.02, 0.3, 24)
+    assert adopt["verdict"] == "adopt" and adopt["arm"] == "hybrid_rrf"
+    slow = decide(a1, {"recall@4": 21 / 24}, 0.02, 0.6, 24)
+    assert slow["verdict"] == "reject" and slow["arm"] == "dense_prefix"
+    same = decide(a1, {"recall@4": 20 / 24}, 0.02, 0.03, 24)
+    assert same["verdict"] == "reject" and same["arm"] == "dense_prefix"
+    for d in (adopt, slow, same):
+        assert "recall@4" in d["reason"] and "0.5 s" in d["reason"]
+
+
+def test_recall_definition_text():
+    assert _retrieval_ns()["RECALL_DEFINITION"] == (
+        "recall@k = share of questions whose required source IDs are ALL in the top k hits "
+        "(RiskLens all-required-sources rule; duplicates never count twice)")
