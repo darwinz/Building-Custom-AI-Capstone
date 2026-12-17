@@ -232,3 +232,56 @@ def test_real_corpus_validates():
     ns["check_question_sets"](corpus, ns["GOLD"], ns["DEV"], ns["ADVERSARIAL_V1"])
     assert sum("cleaned" in r.get("provenance", {}) for r in corpus) == 69
     assert {r["provenance"]["revision"] for r in raw} == {REVISION}
+
+
+# ---- Task 4: run setup, D2.1 run cell, local freeze script -------------------
+
+def _cell_after(marker):
+    idx = next(i for i, c in enumerate(nb.cells) if c.cell_type == "code" and c.source.startswith(marker))
+    return nb.cells[idx + 1]
+
+
+def test_m2_guard_modes(tmp_path):
+    guard = pure_namespace("setup")["m2_guard"]
+    p = tmp_path / "x.json"
+    assert guard(str(p), "run") is True
+    p.write_text("{}")
+    with pytest.raises(FileExistsError, match="M2_EVIDENCE_MODE"):
+        guard(str(p), "run")
+    assert guard(str(p), "load") is False
+    with pytest.raises(FileNotFoundError):
+        guard(str(tmp_path / "missing.json"), "load")
+    with pytest.raises(ValueError):
+        guard(str(p), "maybe")
+
+
+def test_setup_pins_revision_and_defaults_to_run():
+    ns = pure_namespace("setup")
+    assert ns["M2_REVIEW_REVISION"] == REVISION and ns["M2_EVIDENCE_MODE"] == "run"
+
+
+def test_d21_run_cell_shape():
+    cell = _cell_after("# M2-PURE: freeze")
+    assert cell.cell_type == "code"
+    assert "load_reviews()" in cell.source
+    assert 'freeze_stage2_inputs("evidence", raw_reviews, CAPSTONE_DOCS)' in cell.source
+    assert "M2_REVIEW_REVISION" in cell.source and "stage2_summary(" in cell.source
+
+
+def test_stage2_summary(tmp_path):
+    ns = _questions_ns()
+    raw = _synthetic_reviews(ns)
+    frozen = ns["freeze_stage2_inputs"](str(tmp_path), raw, ns["CAPSTONE_DOCS"])
+    text = ns["stage2_summary"](frozen, raw, str(tmp_path))
+    for part in ["126 corpus rows", "120 reviews", "6 docs", "24 gold", "5 multi-hop", "12 dev",
+                 "source rows 3-122", REVISION, "rag_gold_v1.json created"]:
+        assert part in text, part
+
+
+def test_freeze_script_uses_notebook_cells():
+    src = (ROOT / "scripts" / "m2_freeze.py").read_text()
+    for name in ["def build_corpus", "GOLD =", "def freeze_stage2_inputs", "def load_reviews(n"]:
+        assert name not in src, name
+    for marker in ["# M2-PURE: setup", "# M2-PURE: corpus", "# M2-PURE: questions", "# M2-PURE: freeze",
+                   "def load_reviews(", "# ⚙️ GIVEN · CAPSTONE_DOCS", 'ns["stage2_summary"](']:
+        assert marker in src, marker
