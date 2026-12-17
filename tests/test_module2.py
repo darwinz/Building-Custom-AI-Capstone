@@ -63,3 +63,65 @@ def test_runall_guard_precedes_stage1_eval():
     assert 'if M1_EVIDENCE_MODE == "load"' in guard.source
     assert "raise RuntimeError" in guard.source
     assert eval_cell.source.startswith("# D1.6 · Evidence generation")
+
+
+# ---- Task 2: corpus ----------------------------------------------------------
+import copy
+
+REVISION = "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e"
+
+
+def _review(i, text):
+    return {"source": f"review_{i:03d}", "text": text, "kind": "review",
+            "provenance": {"dataset": "McAuley-Lab/Amazon-Reviews-2023", "revision": REVISION,
+                           "source_row": i + 3, "parent_asin": f"B{i:09d}"}}
+
+
+def test_clean_review_text_rules():
+    ns = pure_namespace("corpus")
+    clean = ns["clean_review_text"]
+    assert clean('a &#34;b&#34;<br /><br />c') == ('a "b" c', ["html_unescape", "br_to_space", "collapse_whitespace"])
+    assert clean("[[VIDEOID:abc123]] Works  great") == ("Works great", ["strip_video_marker", "collapse_whitespace"])
+    assert clean("Plain text.") == ("Plain text.", [])
+
+
+def test_authored_docs_labeled_and_verbatim():
+    docs = pure_namespace("corpus")["AUTHORED_DOCS"]
+    assert [d["source"] for d in docs] == ["auth_parts_catalog", "auth_service_bulletin_sb07"]
+    assert [len(d["text"].split()) for d in docs] == [99, 93]
+    for d in docs:
+        assert d["kind"] == "doc"
+        assert d["text"].startswith("AUTHORED TEACHING DOCUMENT")
+        assert d["provenance"] == {"origin": "authored",
+                                   "note": "fictional teaching document written for this capstone"}
+    assert "sold as lever kit LV-77C" in docs[0]["text"]
+    assert "Owners request the kit with form RL-7." in docs[1]["text"]
+
+
+def test_build_corpus_order_and_official_unchanged():
+    ns = pure_namespace("corpus")
+    raw = [_review(i, f"Review number {i}.") for i in range(100)]
+    corpus = ns["build_corpus"](raw, ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+    assert len(corpus) == 106
+    assert [r["kind"] for r in corpus[:100]] == ["review"] * 100
+    assert corpus[100:104] == ns["CAPSTONE_DOCS"]
+    assert [r["source"] for r in corpus[104:]] == ["auth_parts_catalog", "auth_service_bulletin_sb07"]
+
+
+def test_build_corpus_does_not_mutate_inputs():
+    ns = pure_namespace("corpus")
+    raw = [_review(0, "Good<br />kettle"), _review(1, "Fine.")]
+    official, authored = ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"]
+    before = copy.deepcopy((raw, official, authored))
+    ns["build_corpus"](raw, official, authored)
+    assert (raw, official, authored) == before
+
+
+def test_build_corpus_records_cleaning():
+    ns = pure_namespace("corpus")
+    raw = [_review(0, "Good <br />kettle"), _review(1, "Fine.")]
+    corpus = ns["build_corpus"](raw, ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+    assert corpus[0]["text"] == "Good kettle"
+    assert corpus[0]["provenance"]["cleaned"] == ["br_to_space", "collapse_whitespace"]
+    assert corpus[0]["provenance"]["source_row"] == 3
+    assert "cleaned" not in corpus[1]["provenance"]
