@@ -507,3 +507,87 @@ def test_config_lock_cell():
     src = _code_starting("# D2.4 · Lock")
     assert "LOCK_PROMPT_VERSION = None" in src or "LOCK_PROMPT_VERSION = \"p" in src
     assert 'freeze_record("evidence/m2_config.json"' in src and "NotImplementedError" in src
+
+
+# ---- Task 8: judge ---------------------------------------------------------------
+
+def _judge_ns():
+    return pure_namespace("judge")
+
+
+GOOD_JUDGMENT = {"claims": [{"claim": "Capacity is 1.7 L", "label": "supported", "source_ids": ["spec_kettle"]}],
+                 "relevance": "yes", "relevance_reason": "Answers the capacity question."}
+
+
+def test_judge_schema_shape():
+    ns = _judge_ns()
+    s = ns["JUDGE_SCHEMA"]
+    assert set(s["required"]) == {"claims", "relevance", "relevance_reason"} and s["additionalProperties"] is False
+    item = s["properties"]["claims"]["items"]
+    assert item["additionalProperties"] is False and set(item["required"]) == {"claim", "label", "source_ids"}
+    assert item["properties"]["label"]["enum"] == ["supported", "unsupported", "contradicted"]
+    assert s["properties"]["relevance"]["enum"] == ["yes", "partial", "no"]
+    assert ns["JUDGE_MODEL"] == "claude-sonnet-5-5" and ns["JUDGE_PROTOCOL"] == "judge_v1"
+
+
+def test_build_judge_prompt_contents():
+    p = _judge_ns()["build_judge_prompt"]("What is the capacity?", "It holds 1.7 L [spec_kettle].", HITS)
+    for part in ["[spec_kettle] KT-2000 electric kettle. Capacity 1.7 L.", "[review_003] Would not close in my K50.",
+                 "What is the capacity?", "It holds 1.7 L [spec_kettle].", "only", "passages",
+                 "regardless of whether the answer is correct"]:
+        assert part in p, part
+
+
+def test_judge_request_settings():
+    ns = _judge_ns()
+    req = ns["judge_request"]("q", "a", HITS)
+    assert req["model"] == "claude-sonnet-5-5" and req["max_tokens"] == 16000
+    assert req["betas"] == ["server-side-fallback-2026-07-01"] and req["fallbacks"] == "default"
+    assert req["output_config"] == {"effort": "medium",
+                                    "format": {"type": "json_schema", "schema": ns["JUDGE_SCHEMA"]}}
+    assert req["messages"] == [{"role": "user", "content": ns["build_judge_prompt"]("q", "a", HITS)}]
+    assert not {"temperature", "top_p", "top_k", "thinking"} & set(req)
+
+
+def test_parse_judgment_valid():
+    assert _judge_ns()["parse_judgment"](json.dumps(GOOD_JUDGMENT)) == GOOD_JUDGMENT
+
+
+def test_parse_judgment_rejects_bad_output():
+    parse = _judge_ns()["parse_judgment"]
+    bad_label = {**GOOD_JUDGMENT, "claims": [{**GOOD_JUDGMENT["claims"][0], "label": "maybe"}]}
+    no_relevance = {k: v for k, v in GOOD_JUDGMENT.items() if k != "relevance"}
+    for text in ["not json", json.dumps(no_relevance), json.dumps(bad_label), json.dumps({**GOOD_JUDGMENT, "claims": []}),
+                 json.dumps({**GOOD_JUDGMENT, "relevance": "sometimes"}), json.dumps([GOOD_JUDGMENT]),
+                 json.dumps({**GOOD_JUDGMENT, "extra": 1})]:
+        assert parse(text) is None, text
+
+
+def test_score_judgments():
+    ns = _judge_ns()
+    def judged(labels, relevance, model="claude-sonnet-5-5"):
+        return {"id": "g", "status": "judged", "served_model": model,
+                "judgment": {"claims": [{"claim": "c", "label": l, "source_ids": []} for l in labels],
+                             "relevance": relevance, "relevance_reason": "r"}}
+    records = [judged(["supported"], "yes"), judged(["supported", "unsupported"], "partial"),
+               judged(["contradicted"], "yes", model="claude-sonnet-5"),
+               {"id": "i", "status": "invalid", "served_model": "claude-sonnet-5-5", "judgment": None},
+               {"id": "r", "status": "unnecessary_refusal", "served_model": None, "judgment": None}]
+    s = ns["score_judgments"](records)
+    assert s["n_gold"] == 5 and s["n_judged"] == 3 and s["n_invalid"] == 1 and s["n_unnecessary_refusals"] == 1
+    assert s["mean_faithfulness"] == pytest.approx(0.5)
+    assert s["relevance"] == {"yes": 2, "partial": 1, "no": 0} and s["relevance_yes_share"] == pytest.approx(2 / 3)
+    assert s["served_by"] == {"claude-sonnet-5-5": 3, "claude-sonnet-5": 1}
+    assert ns["score_judgments"]([records[-1]])["mean_faithfulness"] is None
+
+
+def test_judge_run_cell_settings():
+    src = _code_starting("# D2.5 (continued)")
+    for part in ["judge_request(", 'userdata.get("ANTHROPIC_API_KEY")', 'm2_guard("evidence/m2_judge_v1.json")',
+                 '"evidence/stage2_outputs.json"', "anthropic==2.22.0", "RateLimitError", "APIStatusError",
+                 "APIConnectionError", "response.model", "stop_reason", "_request_id", "exact_refusal"]:
+        assert part in src, part
+    assert "temperature" not in src and "print(_key" not in src
+    order = [i for i, c in enumerate(nb.cells) if c.cell_type == "code" and
+             (c.source.startswith("# D2.6 · Keep full hits") or c.source.startswith("# D2.5 (continued)"))]
+    assert nb.cells[order[0]].source.startswith("# D2.6") and order[1] > order[0]
