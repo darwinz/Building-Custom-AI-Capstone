@@ -125,3 +125,110 @@ def test_build_corpus_records_cleaning():
     assert corpus[0]["provenance"]["cleaned"] == ["br_to_space", "collapse_whitespace"]
     assert corpus[0]["provenance"]["source_row"] == 3
     assert "cleaned" not in corpus[1]["provenance"]
+
+
+# ---- Task 3: question sets and freeze ---------------------------------------
+import json
+
+
+def _questions_ns():
+    return pure_namespace("corpus", "questions", "freeze")
+
+
+def _synthetic_reviews(ns):
+    """120 reviews; the ones a gold or dev question needs carry that question's ref."""
+    needed = {}
+    for row in ns["GOLD"] + ns["DEV"]:
+        for s in row["sources"]:
+            if s.startswith("review_"):
+                needed.setdefault(s, []).append(row["ref"])
+    return [_review(i, " ".join(["Synthetic review."] + needed.get(f"review_{i:03d}", [])))
+            for i in range(120)]
+
+
+def test_question_counts():
+    ns = _questions_ns()
+    gold, dev = ns["GOLD"], ns["DEV"]
+    assert [g["id"] for g in gold] == [f"G{i:02d}" for i in range(1, 25)]
+    assert [g["id"] for g in gold if g["multihop"]] == ["G09", "G10", "G11", "G12", "G13"]
+    assert all(g["why"] for g in gold if g["multihop"]) and not any(g["why"] for g in gold if not g["multihop"])
+    assert [d["id"] for d in dev] == [f"D{i:02d}" for i in range(1, 13)]
+    assert [d["id"] for d in dev if d["multihop"]] == ["D06", "D07"]
+    assert len(ns["DEV_UNSUPPORTED"]) == 4
+    assert len(ns["ADVERSARIAL_V1"]) == 5 and set(ns["ADVERSARIAL_REASONS"]) == set(ns["ADVERSARIAL_V1"])
+    assert sorted(e["kind"] for e in ns["EXTRA_ADVERSARIAL"]) == ["false_premise", "injection", "out_of_scope"]
+
+
+def test_gold_ids_and_text_match_spec():
+    ns = _questions_ns()
+    g10 = ns["GOLD"][9]
+    assert g10["id"] == "G10"
+    assert g10["q"] == ("What replacement part does RiskLens send for a TS-400 toaster built before the "
+                        "2023-06 lever revision, and what does the owner pay?")
+    assert g10["sources"] == ["auth_service_bulletin_sb07", "auth_parts_catalog"] and g10["ref"] == "LV-77C"
+    assert ns["ADVERSARIAL_V1"][0] == "What is the wattage of the KT-2000 kettle's heating element?"
+    assert ns["DEV"][9]["ref"] == "9030"
+
+
+def test_question_sets_pass_on_synthetic_corpus():
+    ns = _questions_ns()
+    corpus = ns["build_corpus"](_synthetic_reviews(ns), ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+    ns["validate_corpus_gold"](corpus, ns["GOLD"], ns["CAPSTONE_DOCS"])
+    ns["check_question_sets"](corpus, ns["GOLD"], ns["DEV"], ns["ADVERSARIAL_V1"])
+
+
+def test_check_question_sets_catches_errors():
+    ns = _questions_ns()
+    corpus = ns["build_corpus"](_synthetic_reviews(ns), ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+    check, gold, dev, adv = ns["check_question_sets"], ns["GOLD"], ns["DEV"], ns["ADVERSARIAL_V1"]
+    bad_ref = [dict(gold[0], ref="not in the kettle spec")] + gold[1:]
+    leaky = [dict(gold[0], q="What does spec_kettle say about capacity?")] + gold[1:]
+    overlap = dev + [dict(dev[0], id="D99", q=gold[0]["q"])]
+    one_source_multihop = [dict(gold[8], sources=["spec_blender"])] + gold[:8] + gold[9:]
+    for args in [(bad_ref, dev, adv), (leaky, dev, adv), (gold, overlap, adv),
+                 (gold, dev, adv[:4]), (gold, dev, adv[:4] + adv[:1]), (one_source_multihop, dev, adv)]:
+        with pytest.raises(ValueError):
+            check(corpus, *args)
+
+
+def test_freeze_writes_five_files(tmp_path):
+    ns = _questions_ns()
+    out = ns["freeze_stage2_inputs"](str(tmp_path), _synthetic_reviews(ns), ns["CAPSTONE_DOCS"])
+    names = sorted(p.name for p in tmp_path.iterdir())
+    assert names == ["m2_dev_v1.json", "m2_refusal_reasons_v1.json", "m2_reviews_v1.json",
+                     "rag_gold_v1.json", "refusal_cases_v1.json"]
+    gold_file = json.loads((tmp_path / "rag_gold_v1.json").read_text())
+    assert set(gold_file["payload"]) == {"corpus", "gold"}
+    assert json.loads((tmp_path / "refusal_cases_v1.json").read_text())["payload"] == ns["ADVERSARIAL_V1"]
+    assert set(out) == {"corpus", "gold", "dev", "dev_unsupported", "adversarial"}
+    assert out["gold"] == ns["GOLD"] and len(out["corpus"]) == 126
+
+
+def test_freeze_is_idempotent(tmp_path):
+    ns = _questions_ns()
+    raw = _synthetic_reviews(ns)
+    ns["freeze_stage2_inputs"](str(tmp_path), raw, ns["CAPSTONE_DOCS"])
+    ns["freeze_stage2_inputs"](str(tmp_path), raw, ns["CAPSTONE_DOCS"])
+
+
+def test_freeze_detects_changed_reviews(tmp_path):
+    ns = _questions_ns()
+    raw = _synthetic_reviews(ns)
+    ns["freeze_stage2_inputs"](str(tmp_path), raw, ns["CAPSTONE_DOCS"])
+    changed = copy.deepcopy(raw)
+    changed[5]["text"] += " Edited later."
+    with pytest.raises(ValueError, match="Frozen record differs"):
+        ns["freeze_stage2_inputs"](str(tmp_path), changed, ns["CAPSTONE_DOCS"])
+
+
+def test_real_corpus_validates():
+    path = ROOT / "evidence" / "m2_reviews_v1.json"
+    if not path.exists():
+        pytest.skip("run 1 freeze not done yet")
+    ns = _questions_ns()
+    raw = json.loads(path.read_text())["payload"]
+    corpus = ns["build_corpus"](raw, ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+    ns["validate_corpus_gold"](corpus, ns["GOLD"], ns["CAPSTONE_DOCS"])
+    ns["check_question_sets"](corpus, ns["GOLD"], ns["DEV"], ns["ADVERSARIAL_V1"])
+    assert sum("cleaned" in r.get("provenance", {}) for r in corpus) == 69
+    assert {r["provenance"]["revision"] for r in raw} == {REVISION}
