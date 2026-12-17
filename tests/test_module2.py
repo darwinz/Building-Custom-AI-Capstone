@@ -591,3 +591,92 @@ def test_judge_run_cell_settings():
     order = [i for i, c in enumerate(nb.cells) if c.cell_type == "code" and
              (c.source.startswith("# D2.6 · Keep full hits") or c.source.startswith("# D2.5 (continued)"))]
     assert nb.cells[order[0]].source.startswith("# D2.6") and order[1] > order[0]
+
+
+# ---- Task 9: D2.7 cell, graph illustration, review and ledger -----------------
+
+def _real_or_synthetic_corpus():
+    ns = pure_namespace("corpus", "questions", "freeze", "graph", "ledger")
+    path = ROOT / "evidence" / "m2_reviews_v1.json"
+    raw = json.loads(path.read_text())["payload"] if path.exists() else _synthetic_reviews(ns)
+    return ns, ns["build_corpus"](raw, ns["CAPSTONE_DOCS"], ns["AUTHORED_DOCS"])
+
+
+def test_part_code_graph_links_blender_to_catalog():
+    ns, corpus = _real_or_synthetic_corpus()
+    g = ns["part_code_graph"](corpus)
+    assert g["LS-22"] == {"spec_blender", "auth_parts_catalog"}
+    assert g["PP-114"] == {"spec_kettle", "auth_parts_catalog"}
+    assert "auth_parts_catalog" in ns["one_hop"](["spec_blender"], g)
+
+
+def test_one_hop_excludes_inputs():
+    one_hop = pure_namespace("graph")["one_hop"]
+    g = {"X-1": {"a", "b"}, "Y-2": {"b", "c"}, "Z-3": {"d"}}
+    assert one_hop(["a"], g) == ["b"]
+    assert one_hop(["b"], g) == ["a", "c"]
+    assert one_hop(["a", "b"], g) == ["c"]
+
+
+def _human_review(n_meaningful=4):
+    return {"reviewer": "Brandon (confirmed)", "date": "2026-12-18",
+            "unsupported": [{"q": f"q{i}", "meaningful_refusal": i < n_meaningful, "reason": "r"} for i in range(5)],
+            "gold_claims": [{"id": "G01", "claims": [{"claim": "c", "source": "spec_kettle", "identity": True,
+                                                      "passage": True, "meaning": True, "applicability": True}]}],
+            "judge_spot_check": [{"id": f"G0{i}", "judge_label": "supported", "human_label": "supported",
+                                  "agree": True} for i in range(1, 6)]}
+
+
+def test_check_human_review():
+    check = pure_namespace("ledger")["check_review"]
+    assert check(_human_review()) == 4
+    for broken in [{**_human_review(), "unsupported": _human_review()["unsupported"][:4]},
+                   {**_human_review(), "judge_spot_check": []},
+                   {**_human_review(), "reviewer": ""}]:
+        with pytest.raises(ValueError):
+            check(broken)
+
+
+def test_ledger_metrics():
+    ledger = pure_namespace("ledger")["ledger_metrics"]
+    outputs = {"baseline": {"recall@4": 0.8}, "final": {"recall@4": 0.9},
+               "answers": [{"group": "unsupported", "phrase_match": True}] * 3 + [{"group": "gold", "phrase_match": True}]}
+    judge = {"protocol": "judge_v1", "judge_model": "claude-sonnet-5-5",
+             "summary": {"n_judged": 22, "n_invalid": 1, "mean_faithfulness": 0.9, "relevance_yes_share": 0.8,
+                         "n_unnecessary_refusals": 1, "served_by": {"claude-sonnet-5-5": 23}}}
+    upgrade = {"decision": {"verdict": "reject", "arm": "dense_prefix", "reason": "r"}}
+    config = {"generator_id": "Qwen/Qwen2.5-1.5B-Instruct", "generator_revision": "abc"}
+    m = ledger(outputs, judge, upgrade, _human_review(), config, n_corpus=126, n_gold=24)
+    assert m["meaningful_refusals"] == 4 and m["refusal_phrase_matches"] == 3
+    assert m["baseline_recall"] == {"recall@4": 0.8} and m["final_recall"] == {"recall@4": 0.9}
+    assert m["generation_review"]["judge_model"] == "claude-sonnet-5-5"
+    assert m["generation_review"]["mean_faithfulness"] == 0.9 and m["generation_review"]["unnecessary_refusals"] == 1
+    assert m["upgrade"]["verdict"] == "reject" and m["retrieval_arm"] == "dense_prefix"
+    assert m["generator_revision"] == "abc" and m["n_corpus"] == 126
+
+
+def _index_of_code(prefix):
+    return next(i for i, c in enumerate(nb.cells) if c.cell_type == "code" and c.source.startswith(prefix))
+
+
+def test_d27_cell_before_eval():
+    src = _code_starting("# D2.7 · One measured upgrade")
+    for part in ['m2_guard("evidence/m2_upgrade.json")', "recall_table(", "gold", "latency_per_query(",
+                 "decide_upgrade(", 'RETRIEVAL_ARM = upgrade["decision"]["arm"]', "RECALL_DEFINITION"]:
+        assert part in src, part
+    assert _index_of_code("# D2.7 · One measured upgrade") < _index_of_code("# D2.6 · Keep full hits")
+    assert _index_of_code("# M2-PURE: graph") < _index_of_code("# D2.6 · Keep full hits")
+    note = next(i for i, c in enumerate(nb.cells) if c.cell_type == "markdown" and "Graph design note" in c.source)
+    assert _index_of_code("# D2.7 · One measured upgrade") < note < _index_of_code("# D2.6 · Keep full hits")
+    assert "not GraphRAG" in nb.cells[note].source and "not KAG" in nb.cells[note].source
+
+
+def test_review_and_ledger_cells_present():
+    review = _code_starting("# D2.6 · Human review")
+    assert "M2_REVIEW = None" in review or "M2_REVIEW = {" in review
+    assert 'freeze_record("evidence/m2_review_v1.json"' in review and "check_review(" in review
+    ledger = _code_starting("# D2.6 · Ledger")
+    assert 'record_metrics("stage2_rag"' in ledger and "ledger_metrics(" in ledger
+    assert 'M2_EVIDENCE_MODE == "run"' in ledger
+    judge = _index_of_code("# D2.5 (continued)")
+    assert judge < _index_of_code("# D2.6 · Human review") < _index_of_code("# D2.6 · Ledger")
