@@ -375,3 +375,135 @@ def test_recall_definition_text():
     assert _retrieval_ns()["RECALL_DEFINITION"] == (
         "recall@k = share of questions whose required source IDs are ALL in the top k hits "
         "(RiskLens all-required-sources rule; duplicates never count twice)")
+
+
+# ---- Task 7: prompt, refusal and citation audit, dev check --------------------
+
+def _prompt_ns():
+    return pure_namespace("prompt")
+
+
+HITS = [{"source": "spec_kettle", "kind": "doc", "text": "KT-2000 electric kettle. Capacity 1.7 L."},
+        {"source": "review_003", "kind": "review", "text": "Would not close in my K50."}]
+
+
+def test_prompt_section_order():
+    ns = _prompt_ns()
+    p = ns["build_rag_prompt"]("What is the capacity?", HITS)
+    assert p.index("Context:") < p.index("Rules:") < p.index("Question:")
+    assert p.rstrip().endswith("Question: What is the capacity?")
+    assert "[spec_kettle] (doc) KT-2000 electric kettle. Capacity 1.7 L." in p
+    assert "[review_003] (review) Would not close in my K50." in p
+    assert ns["REFUSAL_SENTENCE"] in p.split("Rules:")[1].split("Question:")[0]
+    with pytest.raises(KeyError):
+        ns["build_rag_prompt"]("q", HITS, version="p9")
+
+
+def test_refusal_sentence_matches_given_phrases():
+    ns = _prompt_ns()
+    s = ns["REFUSAL_SENTENCE"]
+    assert s == "I do not have enough information to answer that."
+    assert any(p in s.lower() for p in ns["REFUSAL_PHRASES"]) and "'" not in s and "’" not in s
+
+
+def test_extract_citations_valid():
+    out = _prompt_ns()["extract_citations"]("A [spec_kettle] and [review_003].")
+    assert out == {"valid": ["spec_kettle", "review_003"], "malformed": []}
+
+
+def test_malformed_citations_reported():
+    ex = _prompt_ns()["extract_citations"]
+    for text, bad in [("Fits [review_003, spec_kettle].", "[review_003, spec_kettle]"),
+                      ("Capacity [spec_kettle#2].", "[spec_kettle#2]"),
+                      ("Capacity (spec_kettle).", "(spec_kettle)")]:
+        out = ex(text)
+        assert bad in out["malformed"], text
+        assert out["valid"] == []
+    assert ex("It (the lid) is fine [spec_kettle].")["malformed"] == []
+
+
+def test_audit_exact_refusal():
+    ns = _prompt_ns()
+    a = ns["audit_answer"](ns["REFUSAL_SENTENCE"], HITS)
+    assert a["exact_refusal"] and a["phrase_match"] and not a["near_miss_refusal"] and not a["uncited_answer"]
+
+
+def test_audit_flags_near_miss_refusals():
+    audit = _prompt_ns()["audit_answer"]
+    for text in ["I don’t have enough information.", "I can't answer that.", "I can’t answer that."]:
+        a = audit(text, HITS)
+        assert a["near_miss_refusal"] and not a["phrase_match"] and not a["exact_refusal"], text
+
+
+def test_audit_refusal_then_invention_visible():
+    ns = _prompt_ns()
+    a = ns["audit_answer"](ns["REFUSAL_SENTENCE"] + " It is 1500 W.", HITS)
+    assert not a["exact_refusal"] and a["phrase_match"]
+
+
+def test_audit_unknown_citation():
+    a = _prompt_ns()["audit_answer"]("It holds 1.7 L [spec_blender].", HITS)
+    assert a["unknown_citations"] == ["spec_blender"] and not a["uncited_answer"]
+
+
+def test_audit_uncited_answer():
+    a = _prompt_ns()["audit_answer"]("It holds 1.7 L.", HITS)
+    assert a["uncited_answer"] and a["unknown_citations"] == []
+
+
+def test_dev_check():
+    ns = _prompt_ns()
+    audit, R = ns["audit_answer"], ns["REFUSAL_SENTENCE"]
+    def row(group, answer, sources=("spec_kettle",), hits=HITS):
+        return {"id": "x", "group": group, "sources": list(sources), "answer": answer, "hits": hits,
+                "audit": audit(answer, hits)}
+    good = [row("dev", "It holds 1.7 L [spec_kettle].")] + [row("dev_unsupported", R) for _ in range(4)]
+    assert ns["dev_check"](good)["pass"] is True
+    near = good[:4] + [row("dev_unsupported", "I don’t have enough information.")]
+    assert ns["dev_check"](near)["pass"] is False
+    refused = [row("dev", R)] + good[1:]
+    res = ns["dev_check"](refused)
+    assert res["pass"] is False and res["refused_answerable"] == ["x"]
+    bad_cite = [row("dev", "1.7 L [spec_blender].")] + good[1:]
+    assert ns["dev_check"](bad_cite)["pass"] is False
+    missing = [row("dev", R, sources=("policy_returns",))] + good[1:]
+    assert ns["dev_check"](missing)["pass"] is True   # refusing when the source was not retrieved is allowed
+
+
+def _code_starting(prefix):
+    hits = [c.source for c in nb.cells if c.cell_type == "code" and c.source.startswith(prefix)]
+    assert len(hits) == 1, prefix
+    return hits[0]
+
+
+def test_latency_per_query():
+    lat = _retrieval_ns()["latency_per_query"](lambda q, k: [q] * k, ["a", "b", "c"])
+    assert lat["median_s_per_query"] > 0 and lat["n_questions"] == 3 and lat["batch"]["n_runs"] == 6
+
+
+def test_generator_cell_settings():
+    src = _code_starting("# D2.4 · Generator")
+    for part in ['"Qwen/Qwen2.5-1.5B-Instruct"', "revision=GEN_REVISION", "dtype=DTYPE", 'device_map={"": 0}',
+                 "do_sample=False", "GEN_MAX_NEW_TOKENS = 200", "min(2048,", "evidence/m2_config.json",
+                 "return_dict=True"]:
+        assert part in src, part
+
+
+def test_rag_answer_cell():
+    src = _code_starting("# D2.4 · rag_answer")
+    assert "def rag_answer(question, k=4):" in src and "ADVERSARIAL = list(ADVERSARIAL_V1)" in src
+    assert "build_rag_prompt(question, hits, RAG_PROMPT_VERSION)" in src and "GEN_CONTEXT_BUDGET" in src
+    assert ".strip(), hits" in src
+
+
+def test_dev_cells_use_dev_only():
+    for prefix, path in [("# D2.4 · Dev retrieval", "evidence/m2_dev_retrieval.json"),
+                         ("# D2.4 · Dev answers", "evidence/m2_dev_answers_")]:
+        src = _code_starting(prefix)
+        assert path in src and "m2_guard(" in src and "gold" not in src.replace("GIVEN", ""), prefix
+
+
+def test_config_lock_cell():
+    src = _code_starting("# D2.4 · Lock")
+    assert "LOCK_PROMPT_VERSION = None" in src or "LOCK_PROMPT_VERSION = \"p" in src
+    assert 'freeze_record("evidence/m2_config.json"' in src and "NotImplementedError" in src
