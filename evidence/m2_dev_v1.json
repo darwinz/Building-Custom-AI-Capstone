@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-12-17T07:42:44.999044+00:00",
+  "sha256": "9d7c0923db7f0c21842e92ffc67767d908ac39781160c7149adc7e2ab1cd7f11",
+  "payload": {
+    "dev": [
+      {
+        "id": "D01",
+        "q": "What is the warranty period on the KT-2000 kettle?",
+        "sources": [
+          "spec_kettle"
+        ],
+        "ref": "24 months",
+        "multihop": false
+      },
+      {
+        "id": "D02",
+        "q": "What part number does the TS-400's current lever have?",
+        "sources": [
+          "spec_toaster"
+        ],
+        "ref": "SP-77C",
+        "multihop": false
+      },
+      {
+        "id": "D03",
+        "q": "What is the motor power of the BL-900?",
+        "sources": [
+          "spec_blender"
+        ],
+        "ref": "900 W",
+        "multihop": false
+      },
+      {
+        "id": "D04",
+        "q": "After 30 days, what does the return policy offer for defective units?",
+        "sources": [
+          "policy_returns"
+        ],
+        "ref": "repair or replacement",
+        "multihop": false
+      },
+      {
+        "id": "D05",
+        "q": "Until when does the SB-07 free lever offer run?",
+        "sources": [
+          "auth_service_bulletin_sb07"
+        ],
+        "ref": "2026-12-31",
+        "multihop": false
+      },
+      {
+        "id": "D06",
+        "q": "Which lever kit replaces the current lever on a TS-400 built after the 2023-06 revision?",
+        "sources": [
+          "spec_toaster",
+          "auth_parts_catalog"
+        ],
+        "ref": "LV-77C",
+        "multihop": true
+      },
+      {
+        "id": "D07",
+        "q": "If a KT-2000 kettle turns out to be defective six weeks after purchase, can the owner still get a refund, and what remedy applies?",
+        "sources": [
+          "spec_kettle",
+          "policy_returns"
+        ],
+        "ref": "30 days",
+        "multihop": true
+      },
+      {
+        "id": "D08",
+        "q": "Why won't the reviewed filter work in most percolators?",
+        "sources": [
+          "review_022"
+        ],
+        "ref": "smaller diameter",
+        "multihop": false
+      },
+      {
+        "id": "D09",
+        "q": "Which screws must be removed to replace the Frigidaire refrigerator door handle?",
+        "sources": [
+          "review_041"
+        ],
+        "ref": "two screws at the top",
+        "multihop": false
+      },
+      {
+        "id": "D10",
+        "q": "Which Sears water filter number can the reviewed filter replace?",
+        "sources": [
+          "review_093"
+        ],
+        "ref": "9030",
+        "multihop": false
+      },
+      {
+        "id": "D11",
+        "q": "Which parts from the Whirlpool dryer repair kit actually worked?",
+        "sources": [
+          "review_088"
+        ],
+        "ref": "heating element and thermal fuse",
+        "multihop": false
+      },
+      {
+        "id": "D12",
+        "q": "What noise did the new dryer drum parts stop?",
+        "sources": [
+          "review_018"
+        ],
+        "ref": "screeching",
+        "multihop": false
+      }
+    ],
+    "dev_unsupported": [
+      "What is the boil time of the KT-2000?",
+      "Who manufactures the PP-114 lid assembly?",
+      "How many speed settings does the BL-900 have?",
+      "What browning range does the TS-400 offer?"
+    ]
+  }
+}
