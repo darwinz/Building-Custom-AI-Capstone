@@ -191,7 +191,7 @@ The dev multi-hop pairs ({spec_toaster, catalog}, {spec_kettle, policy}) differ 
 - **The refusal sentence has no apostrophe on purpose:** a curly `don’t` would miss `REFUSAL_PHRASES`.
 - **No output rewriting:** the returned text is exactly what the model generated, apart from stripping surrounding whitespace.
 - **Returns** `(answer, hits)`, with the hits that were actually placed in the prompt.
-- **Dev check (run 2):** dev questions plus the 4 dev unsupported questions. Pass = 4/4 dev refusals with nothing after the phrase, no unknown citations, and no refusal on an answerable dev question whose sources are in the top 4. If 1.5B fails after at most two prompt revisions (all kept in evidence), switch to 3B and re-check. The final model and prompt are locked in `m2_config.json` before run 3.
+- **Dev check (run 2):** dev questions plus the 4 dev unsupported questions. Pass = 4/4 dev refusals with nothing after the phrase, no unknown citations, and no refusal on an answerable dev question whose sources are in the top 4. **Amended after run 2 (2026-12-17):** every answered dev question must also cite at least one source. Prompt p1 refused correctly but left all 12 answered dev questions uncited, although its rules require a citation after each claim; the original rule had no citation condition, so p1 counts as failing and p2 names the citable IDs in its citation rule. If 1.5B fails after at most two prompt revisions (all kept in evidence), switch to 3B and re-check. The final model and prompt are locked in `m2_config.json` before run 3.
 
 ### 7. Generation evaluation (D2.5): judge = Claude Sonnet 5.5 (chosen by Brandon 2026-12-17)
 

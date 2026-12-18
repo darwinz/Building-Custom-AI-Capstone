@@ -680,3 +680,40 @@ def test_review_and_ledger_cells_present():
     assert 'M2_EVIDENCE_MODE == "run"' in ledger
     judge = _index_of_code("# D2.5 (continued)")
     assert judge < _index_of_code("# D2.6 · Human review") < _index_of_code("# D2.6 · Ledger")
+
+
+# ---- Task 10: prompt p2 and the citation requirement (run-2 finding: p1 left 12/12 dev answers uncited) ----
+
+def test_dev_check_requires_citations():
+    ns = _prompt_ns()
+    audit, R = ns["audit_answer"], ns["REFUSAL_SENTENCE"]
+    def row(group, answer):
+        return {"id": "x", "group": group, "sources": ["spec_kettle"], "answer": answer, "hits": HITS,
+                "audit": audit(answer, HITS)}
+    unsupported = [row("dev_unsupported", R) for _ in range(4)]
+    res = ns["dev_check"]([row("dev", "It holds 1.7 L.")] + unsupported)
+    assert res["pass"] is False and res["uncited"] == ["x"]
+    assert ns["dev_check"]([row("dev", "It holds 1.7 L [spec_kettle].")] + unsupported)["pass"] is True
+
+
+def test_p1_rules_unchanged():
+    # run-2 evidence (m2_dev_answers_p1_*.json) records these exact rules
+    rules = json.loads((ROOT / "evidence" / "m2_dev_answers_p1_qwen2.5-1.5b-instruct.json").read_text())["prompt_rules"]
+    assert _prompt_ns()["PROMPT_RULES"]["p1"] == rules
+
+
+def test_p2_prompt_names_the_hit_ids():
+    ns = _prompt_ns()
+    p = ns["build_rag_prompt"]("What is the capacity?", HITS, version="p2")
+    rules = p.split("Rules:")[1].split("Question:")[0]
+    assert p.index("Context:") < p.index("Rules:") < p.index("Question:")
+    assert p.rstrip().endswith("Question: What is the capacity?")
+    assert "[spec_kettle]" in rules and "[review_003]" in rules and "{ids}" not in p
+    assert ns["REFUSAL_SENTENCE"] in rules and "Write nothing else." in rules
+    assert "{ids}" in " ".join(ns["PROMPT_RULES"]["p2"])   # the saved rules stay a template
+    assert "{ids}" not in " ".join(ns["PROMPT_RULES"]["p1"])
+
+
+def test_generator_candidate_is_p2():
+    assert 'PROMPT_CANDIDATE = "Qwen/Qwen2.5-1.5B-Instruct", "p2"' in _code_starting("# D2.4 · Generator") \
+        or 'GEN_CANDIDATE, PROMPT_CANDIDATE = "Qwen/Qwen2.5-1.5B-Instruct", "p2"' in _code_starting("# D2.4 · Generator")
