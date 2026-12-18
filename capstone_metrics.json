@@ -22,5 +22,24 @@
     "mean_seconds_per_image": 4.717458853449997,
     "hourly_price": 0.35,
     "estimated_cost_per_1000": 0.4586418329743052
+  },
+  "stage2_rag": {
+    "n_corpus": 126,
+    "n_gold": 24,
+    "baseline_recall": {
+      "recall@1": 0.75,
+      "recall@2": 0.9166666666666666,
+      "recall@4": 0.9583333333333334,
+      "recall@8": 0.9583333333333334
+    },
+    "final_recall": {
+      "recall@1": 0.75,
+      "recall@2": 0.9166666666666666,
+      "recall@4": 1.0,
+      "recall@8": 1.0
+    },
+    "refusal_phrase_matches": 5,
+    "meaningful_refusals": null,
+    "generation_review": "PENDING — record actual D2.5 evidence"
   }
 }
