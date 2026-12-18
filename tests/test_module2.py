@@ -873,3 +873,63 @@ def test_judge_stops_without_evidence_when_the_first_call_fails(tmp_path, monkey
 def test_judge_records_later_api_errors_as_invalid(tmp_path, monkeypatch):
     out = _run_judge_cell(tmp_path, monkeypatch, ["ok", "RateLimitError", "ok"])
     assert [r["status"] for r in out["records"]] == ["judged", "invalid", "judged"]
+
+
+# ---- Task 12: the confirmed human review and the write-ups match the saved evidence ----
+
+def _evidence(name):
+    return json.loads((ROOT / "evidence" / name).read_text(encoding="utf-8"))
+
+
+def _confirmed_review():
+    source = _code_starting("# D2.6 · Human review")
+    literal = source[source.index("M2_REVIEW = {"):source.index("if M2_REVIEW is None")]
+    ns = {}
+    exec(literal, ns)
+    return ns["M2_REVIEW"]
+
+
+def test_confirmed_review_matches_the_saved_answers():
+    review, outputs, judge = _confirmed_review(), _evidence("stage2_outputs.json"), _evidence("m2_judge_v1.json")
+    assert pure_namespace("ledger")["check_review"](review) == 5
+    assert "Brandon" in review["reviewer"] and "drafted by Claude" in review["reviewer"]
+    assert [r["q"] for r in review["unsupported"]] == [
+        a["question"] for a in outputs["answers"] if a["group"] == "unsupported"]
+    records = {r["id"]: r for r in judge["records"]}
+    hits = {a["question"]: {h["source"] for h in a["hits"]} for a in outputs["answers"]}
+    assert [g["id"] for g in review["gold_claims"]] == list(records)
+    for g in review["gold_claims"]:
+        record = records[g["id"]]
+        for c in g["claims"]:
+            assert f"[{c['source']}]" in record["answer"], (g["id"], c["source"])
+            assert c["identity"] is (c["source"] in hits[record["question"]])
+    for spot in review["judge_spot_check"]:
+        j = records[spot["id"]]["judgment"]
+        n = sum(c["label"] == "supported" for c in j["claims"])
+        assert spot["judge_label"] == f"{n}/{len(j['claims'])} claims supported; relevance {j['relevance']}"
+
+
+def _markdown(cell_id):
+    return next(c.source for c in nb.cells if c.cell_type == "markdown" and c.id == cell_id)
+
+
+def test_stage2_writeups_are_filled_in():
+    assert not [c.id for c in nb.cells if c.cell_type == "markdown"
+                and ("Filled in from the" in c.source or "Filled in after run 3" in c.source)]
+
+
+def test_writeup_numbers_come_from_the_evidence():
+    upgrade, judge, review = _evidence("m2_upgrade.json"), _evidence("m2_judge_v1.json"), _confirmed_review()
+    before, after = upgrade["tables"]["A1_dense_prefix"]["recall@4"], upgrade["tables"]["A2_hybrid_rrf"]["recall@4"]
+    assert "Adopted" in _markdown("m2-upgrade-verdict")
+    assert f"{before:.3f}" in _markdown("m2-upgrade-verdict") and f"{after:.3f}" in _markdown("m2-upgrade-verdict")
+    s, results = judge["summary"], _markdown("m2-judge-results")
+    for part in [f"| Judged | {s['n_judged']} of {s['n_gold']} |", f"| Invalid judgments | {s['n_invalid']} |",
+                 f"| Mean faithfulness | {s['mean_faithfulness']:.3f} |",
+                 f"{s['relevance']['yes']} yes, {s['relevance']['partial']} partial, {s['relevance']['no']} no"]:
+        assert part in results, part
+    claims = [c for g in review["gold_claims"] for c in g["claims"]]
+    audits = _markdown("m2-audits")
+    for check in ("identity", "passage", "meaning", "applicability"):
+        assert f"| {check.capitalize()} | {sum(c[check] for c in claims)} of {len(claims)} |" in audits
+    assert f"**{sum(all(c[k] for k in ('identity', 'passage', 'meaning', 'applicability')) for c in claims)} of {len(claims)}**" in audits
