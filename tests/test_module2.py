@@ -558,10 +558,22 @@ def test_parse_judgment_rejects_bad_output():
     parse = _judge_ns()["parse_judgment"]
     bad_label = {**GOOD_JUDGMENT, "claims": [{**GOOD_JUDGMENT["claims"][0], "label": "maybe"}]}
     no_relevance = {k: v for k, v in GOOD_JUDGMENT.items() if k != "relevance"}
-    for text in ["not json", json.dumps(no_relevance), json.dumps(bad_label), json.dumps({**GOOD_JUDGMENT, "claims": []}),
+    for text in ["not json", json.dumps(no_relevance), json.dumps(bad_label), json.dumps({**GOOD_JUDGMENT, "claims": None}),
                  json.dumps({**GOOD_JUDGMENT, "relevance": "sometimes"}), json.dumps([GOOD_JUDGMENT]),
                  json.dumps({**GOOD_JUDGMENT, "extra": 1})]:
         assert parse(text) is None, text
+
+
+def test_answer_without_claims_counts_for_relevance_only():
+    # G14 in run 3 is a bare citation: it states nothing, so faithfulness is n/a, but its relevance must count.
+    ns = _judge_ns()
+    empty = {"claims": [], "relevance": "no", "relevance_reason": "It only cites a passage."}
+    assert ns["parse_judgment"](json.dumps(empty)) == empty
+    records = [{"id": "a", "status": "judged", "served_model": "m", "judgment": GOOD_JUDGMENT},
+               {"id": "b", "status": "judged", "served_model": "m", "judgment": empty}]
+    s = ns["score_judgments"](records)
+    assert s["n_judged"] == 2 and s["n_no_claims"] == 1 and s["n_invalid"] == 0
+    assert s["mean_faithfulness"] == 1.0 and s["relevance"]["no"] == 1 and s["relevance_yes_share"] == 0.5
 
 
 def test_score_judgments():
@@ -643,7 +655,7 @@ def test_ledger_metrics():
     outputs = {"baseline": {"recall@4": 0.8}, "final": {"recall@4": 0.9},
                "answers": [{"group": "unsupported", "phrase_match": True}] * 3 + [{"group": "gold", "phrase_match": True}]}
     judge = {"protocol": "judge_v1", "judge_model": "claude-sonnet-5-5",
-             "summary": {"n_judged": 22, "n_invalid": 1, "mean_faithfulness": 0.9, "relevance_yes_share": 0.8,
+             "summary": {"n_judged": 22, "n_invalid": 1, "n_no_claims": 2, "mean_faithfulness": 0.9, "relevance_yes_share": 0.8,
                          "n_unnecessary_refusals": 1, "served_by": {"claude-sonnet-5-5": 23}}}
     upgrade = {"decision": {"verdict": "reject", "arm": "dense_prefix", "reason": "r"}}
     config = {"generator_id": "Qwen/Qwen2.5-1.5B-Instruct", "generator_revision": "abc"}
@@ -652,6 +664,7 @@ def test_ledger_metrics():
     assert m["baseline_recall"] == {"recall@4": 0.8} and m["final_recall"] == {"recall@4": 0.9}
     assert m["generation_review"]["judge_model"] == "claude-sonnet-5-5"
     assert m["generation_review"]["mean_faithfulness"] == 0.9 and m["generation_review"]["unnecessary_refusals"] == 1
+    assert m["generation_review"]["n_no_claims"] == 2
     assert m["upgrade"]["verdict"] == "reject" and m["retrieval_arm"] == "dense_prefix"
     assert m["generator_revision"] == "abc" and m["n_corpus"] == 126
 

@@ -197,7 +197,7 @@ The dev multi-hop pairs ({spec_toaster, catalog}, {spec_kettle, policy}) differ 
 
 Protocol `judge_v1`, the same whichever judge is chosen:
 - **Input:** the 24 gold answers and their saved hits from `evidence/stage2_outputs.json`, so the judged answers are exactly the graded ones.
-- **Faithfulness:** the judge lists the answer's factual claims and labels each `supported` / `unsupported` / `contradicted` against the saved hit texts only. Per-answer score = supported ÷ claims. An answer with no claims (a refusal) is scored n/a and counted separately as an **unnecessary refusal**.
+- **Faithfulness:** the judge lists the answer's factual claims and labels each `supported` / `unsupported` / `contradicted` against the saved hit texts only. Per-answer score = supported ÷ claims. An answer with no claims (a refusal) is scored n/a and counted separately as an **unnecessary refusal**. **Amended after the run 3 answers, before the judge ran (2026-12-18):** a non-refusal answer in which the judge finds no claims (G14 is a bare citation) is also n/a for faithfulness, but its relevance counts and it is reported as `n_no_claims`; it is not dropped as invalid.
 - **Relevance:** `yes` / `partial` / `no`, judging whether the answer addresses the question, regardless of correctness.
 - **Mechanics:**
   - **Sampling:** default sampling. Sonnet 5.5 rejects a non-default `temperature`, so the judge isn't deterministic. It therefore runs **once**, and its raw responses are the record; a re-run would be a new measurement, not a check.
