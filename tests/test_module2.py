@@ -799,3 +799,64 @@ def test_lock_accepts_only_the_named_exception(tmp_path, monkeypatch, key, value
 def test_lock_requires_the_prompt_the_dev_run_used(tmp_path, monkeypatch):
     with pytest.raises(AssertionError, match="prompt"):
         _run_lock(tmp_path, monkeypatch, lambda dev: dev["prompt_rules"].append("extra"))
+
+
+# ---- Task 11 preparation: a dead key must not burn the single judge run ------------
+
+def _run_judge_cell(tmp_path, monkeypatch, replies):
+    """Run the real judge cell with a stub SDK. `replies`: "ok" or an exception class name, one per call."""
+    import json
+    import subprocess
+    import types
+
+    class APIStatusError(Exception):
+        status_code = 401
+
+        def __init__(self, message):
+            super().__init__(message)
+            self.message = message
+
+    sdk = types.ModuleType("anthropic")
+    sdk.__version__ = "stub"
+    sdk.APIStatusError = APIStatusError
+    sdk.AuthenticationError = type("AuthenticationError", (APIStatusError,), {})
+    sdk.RateLimitError = type("RateLimitError", (APIStatusError,), {})
+    sdk.APIConnectionError = type("APIConnectionError", (Exception,), {})
+    queue = list(replies)
+
+    def create(**_):
+        kind = queue.pop(0)
+        if kind != "ok":
+            raise getattr(sdk, kind)("stub failure")
+        block = types.SimpleNamespace(type="text", text=json.dumps(GOOD_JUDGMENT))
+        return types.SimpleNamespace(model="claude-sonnet-5-5", stop_reason="end_turn", _request_id="r", content=[block])
+
+    sdk.Anthropic = lambda **_: types.SimpleNamespace(
+        beta=types.SimpleNamespace(messages=types.SimpleNamespace(create=create)))
+    colab = types.ModuleType("google.colab")
+    colab.userdata = types.SimpleNamespace(get=lambda name: "stub")
+    monkeypatch.setitem(sys.modules, "anthropic", sdk)
+    monkeypatch.setitem(sys.modules, "google.colab", colab)
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: None)
+    (tmp_path / "evidence").mkdir()
+    hits = [{"source": "spec_kettle", "kind": "doc", "text": "Capacity 1.7 L."}]
+    rows = [{"group": "gold", "question": f"q{i}", "answer": "It is 1.7 L [spec_kettle].", "hits": hits}
+            for i in range(len(replies))]
+    (tmp_path / "evidence/stage2_outputs.json").write_text(json.dumps({"answers": rows}), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    ns = pure_namespace("setup", "prompt", "judge")
+    ns.update(json=json, M2_EVIDENCE_MODE="run", gold=[{"q": f"q{i}", "id": f"G{i}"} for i in range(len(replies))])
+    exec(compile(_code_starting("# D2.5 (continued) · Judge"), "<judge run>", "exec"), ns)
+    return json.loads((tmp_path / "evidence/m2_judge_v1.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("error", ["AuthenticationError", "APIStatusError", "RateLimitError", "APIConnectionError"])
+def test_judge_stops_without_evidence_when_the_first_call_fails(tmp_path, monkeypatch, error):
+    with pytest.raises(Exception, match="stub failure"):
+        _run_judge_cell(tmp_path, monkeypatch, [error, "ok"])
+    assert not (tmp_path / "evidence/m2_judge_v1.json").exists()
+
+
+def test_judge_records_later_api_errors_as_invalid(tmp_path, monkeypatch):
+    out = _run_judge_cell(tmp_path, monkeypatch, ["ok", "RateLimitError", "ok"])
+    assert [r["status"] for r in out["records"]] == ["judged", "invalid", "judged"]
