@@ -483,16 +483,17 @@ def test_latency_per_query():
 
 def test_generator_cell_settings():
     src = _code_starting("# D2.4 · Generator")
-    for part in ['"Qwen/Qwen2.5-1.5B-Instruct"', "revision=GEN_REVISION", "dtype=DTYPE", 'device_map={"": 0}',
+    for part in ['"Qwen/Qwen2.5-7B-Instruct"', "revision=GEN_REVISION", "dtype=DTYPE", 'device_map={"": 0}',
                  "do_sample=False", "GEN_MAX_NEW_TOKENS = 200", "min(2048,", "evidence/m2_config.json",
-                 "return_dict=True"]:
+                 "return_dict=True", "BitsAndBytesConfig(load_in_8bit=True)", 'GEN_QUANT = "8bit"',
+                 "def chat_inputs(messages):", "def generate_chat(messages,", "del vlm"]:
         assert part in src, part
 
 
 def test_rag_answer_cell():
     src = _code_starting("# D2.4 · rag_answer")
     assert "def rag_answer(question, k=4):" in src and "ADVERSARIAL = list(ADVERSARIAL_V1)" in src
-    assert "build_rag_prompt(question, hits, RAG_PROMPT_VERSION)" in src and "GEN_CONTEXT_BUDGET" in src
+    assert "build_chat_messages(question, hits, RAG_PROMPT_VERSION)" in src and "GEN_CONTEXT_BUDGET" in src
     assert ".strip(), hits" in src
 
 
@@ -714,6 +715,41 @@ def test_p2_prompt_names_the_hit_ids():
     assert "{ids}" not in " ".join(ns["PROMPT_RULES"]["p1"])
 
 
-def test_generator_candidate_is_p2():
-    assert 'PROMPT_CANDIDATE = "Qwen/Qwen2.5-1.5B-Instruct", "p2"' in _code_starting("# D2.4 · Generator") \
-        or 'GEN_CANDIDATE, PROMPT_CANDIDATE = "Qwen/Qwen2.5-1.5B-Instruct", "p2"' in _code_starting("# D2.4 · Generator")
+def test_generator_candidate_is_7b_p3():
+    assert 'GEN_CANDIDATE, PROMPT_CANDIDATE = "Qwen/Qwen2.5-7B-Instruct", "p3"' in _code_starting("# D2.4 · Generator")
+
+
+# ---- Task 10: p3 = refusal-first rules + two worked example turns (CPU/MPS screens s6-s9) --------------------
+
+def test_p3_rules_put_refusal_before_citation():
+    rules = _prompt_ns()["PROMPT_RULES"]["p3"]
+    refusal = next(i for i, r in enumerate(rules) if "reply with exactly this sentence" in r)
+    cite = next(i for i, r in enumerate(rules) if "{ids}" in r)
+    assert refusal < cite and rules[cite].startswith("Otherwise,")
+
+
+def test_build_chat_messages_p3_examples():
+    ns = _prompt_ns()
+    msgs = ns["build_chat_messages"]("What is the capacity?", HITS, "p3")
+    assert [m["role"] for m in msgs] == ["user", "assistant", "user", "assistant", "user"]
+    assert msgs[-1]["content"] == ns["build_rag_prompt"]("What is the capacity?", HITS, "p3")
+    assert msgs[3]["content"] == ns["REFUSAL_SENTENCE"]
+    assert msgs[1]["content"].endswith("[spec_fan].")
+    corpus_ids = {r["source"] for r in pure_namespace("corpus")["AUTHORED_DOCS"]} | {"spec_kettle", "spec_toaster"}
+    example_ids = {h["source"] for _, hits, _ in ns["PROMPT_EXAMPLES"]["p3"] for h in hits}
+    assert not example_ids & corpus_ids and all(not i.startswith("review_0") for i in example_ids)
+
+
+def test_build_chat_messages_without_examples():
+    ns = _prompt_ns()
+    for version in ("p1", "p2"):
+        assert ns["build_chat_messages"]("q", HITS, version) == [
+            {"role": "user", "content": ns["build_rag_prompt"]("q", HITS, version)}]
+
+
+def test_dev_answers_and_lock_record_examples_and_quant():
+    dev = _code_starting("# D2.4 · Dev answers")
+    lock = _code_starting("# D2.4 · Lock")
+    assert "PROMPT_EXAMPLES" in dev and '"quantization": GEN_QUANT' in dev
+    # the lock takes the quantization from the dev evidence it locks on, not from the session
+    assert "PROMPT_EXAMPLES" in lock and '"quantization": _dev["quantization"]' in lock
