@@ -1,0 +1,792 @@
+{
+  "protocol": "judge_v1",
+  "judge_model": "claude-sonnet-5-5",
+  "anthropic_version": "2.22.0",
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 16000,
+    "betas": [
+      "server-side-fallback-2026-07-01"
+    ],
+    "fallbacks": "default",
+    "output_config": {
+      "effort": "medium",
+      "format": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "claims": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "claim": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string",
+                    "enum": [
+                      "supported",
+                      "unsupported",
+                      "contradicted"
+                    ]
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "claim",
+                  "label",
+                  "source_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "relevance": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "partial",
+                "no"
+              ]
+            },
+            "relevance_reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claims",
+            "relevance",
+            "relevance_reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "G01",
+      "question": "What is the capacity of the KT-2000 electric kettle?",
+      "answer": "The capacity of the KT-2000 electric kettle is 1.7 L [spec_kettle].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The KT-2000 electric kettle has a capacity of 1.7 L.",
+            "label": "supported",
+            "source_ids": [
+              "spec_kettle"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the kettle's capacity, which is exactly what the question asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vcGNvV1jRx26H4aiWV",
+      "raw_text": "{\"claims\":[{\"claim\":\"The KT-2000 electric kettle has a capacity of 1.7 L.\",\"label\":\"supported\",\"source_ids\":[\"spec_kettle\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the kettle's capacity, which is exactly what the question asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G02",
+      "question": "What material is the KT-2000 kettle's body made of?",
+      "answer": "The KT-2000 kettle's body is made of borosilicate glass [spec_kettle].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The KT-2000 kettle's body is made of borosilicate glass.",
+            "label": "supported",
+            "source_ids": [
+              "spec_kettle"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the material of the KT-2000 kettle's body, which is exactly what was asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vcUtkDUtEegg3LYvn3",
+      "raw_text": "{\"claims\":[{\"claim\":\"The KT-2000 kettle's body is made of borosilicate glass.\",\"label\":\"supported\",\"source_ids\":[\"spec_kettle\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the material of the KT-2000 kettle's body, which is exactly what was asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G03",
+      "question": "When was the TS-400 toaster's lever mechanism revised, and why?",
+      "answer": "The TS-400 toaster's lever mechanism was revised in 2023-06 to fix reported sticking [auth_service_bulletin_sb07].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The TS-400 toaster's lever mechanism was revised in 2023-06.",
+            "label": "supported",
+            "source_ids": [
+              "spec_toaster",
+              "auth_service_bulletin_sb07"
+            ]
+          },
+          {
+            "claim": "The revision was made to fix reported sticking.",
+            "label": "supported",
+            "source_ids": [
+              "spec_toaster"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer gives both the revision date (2023-06) and the reason (to fix reported sticking), directly answering the question."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vcae2Eovid2iNTuuGg",
+      "raw_text": "{\"claims\":[{\"claim\":\"The TS-400 toaster's lever mechanism was revised in 2023-06.\",\"label\":\"supported\",\"source_ids\":[\"spec_toaster\",\"auth_service_bulletin_sb07\"]},{\"claim\":\"The revision was made to fix reported sticking.\",\"label\":\"supported\",\"source_ids\":[\"spec_toaster\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer gives both the revision date (2023-06) and the reason (to fix reported sticking), directly answering the question.\"}",
+      "error": null
+    },
+    {
+      "id": "G04",
+      "question": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+      "answer": "The BL-900 blender jar is dishwasher safe up to 60 degrees [spec_blender].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The BL-900 blender jar is dishwasher safe.",
+            "label": "supported",
+            "source_ids": [
+              "spec_blender"
+            ]
+          },
+          {
+            "claim": "The BL-900 blender jar is dishwasher safe up to 60 degrees.",
+            "label": "supported",
+            "source_ids": [
+              "spec_blender"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the maximum dishwasher-safe temperature (60 degrees) for the BL-900 jar, which is what was asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vcizKHkq2axQ5TkKRm",
+      "raw_text": "{\"claims\":[{\"claim\":\"The BL-900 blender jar is dishwasher safe.\",\"label\":\"supported\",\"source_ids\":[\"spec_blender\"]},{\"claim\":\"The BL-900 blender jar is dishwasher safe up to 60 degrees.\",\"label\":\"supported\",\"source_ids\":[\"spec_blender\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the maximum dishwasher-safe temperature (60 degrees) for the BL-900 jar, which is what was asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G05",
+      "question": "Within how many days can a defective unit be returned for a full refund?",
+      "answer": "A defective unit can be returned for a full refund within 30 days [policy_returns].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "A defective unit can be returned for a full refund within 30 days.",
+            "label": "supported",
+            "source_ids": [
+              "policy_returns"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the number of days (30) within which a defective unit can be returned for a full refund, which is exactly what was asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vcsPqFnJW1v6Cc9gcc",
+      "raw_text": "{\"claims\":[{\"claim\":\"A defective unit can be returned for a full refund within 30 days.\",\"label\":\"supported\",\"source_ids\":[\"policy_returns\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the number of days (30) within which a defective unit can be returned for a full refund, which is exactly what was asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G06",
+      "question": "Which kinds of damage does the return policy exclude?",
+      "answer": "Water damage and misuse are excluded [policy_returns].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The return policy excludes water damage.",
+            "label": "supported",
+            "source_ids": [
+              "policy_returns"
+            ]
+          },
+          {
+            "claim": "The return policy excludes misuse.",
+            "label": "supported",
+            "source_ids": [
+              "policy_returns"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly names the kinds of damage (water damage and misuse) that the return policy excludes."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vczYwi1o2X28yCkecm",
+      "raw_text": "{\"claims\":[{\"claim\":\"The return policy excludes water damage.\",\"label\":\"supported\",\"source_ids\":[\"policy_returns\"]},{\"claim\":\"The return policy excludes misuse.\",\"label\":\"supported\",\"source_ids\":[\"policy_returns\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly names the kinds of damage (water damage and misuse) that the return policy excludes.\"}",
+      "error": null
+    },
+    {
+      "id": "G07",
+      "question": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+      "answer": "Owners request the kit with form RL-7 [auth_service_bulletin_sb07].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "Owners request the free toaster lever kit under service bulletin SB-07 with form RL-7.",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly names the form (RL-7) that owners use to request the lever kit under SB-07, which is exactly what the question asks."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vd6U9PMMfh7wwiBSKi",
+      "raw_text": "{\"claims\":[{\"claim\":\"Owners request the free toaster lever kit under service bulletin SB-07 with form RL-7.\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly names the form (RL-7) that owners use to request the lever kit under SB-07, which is exactly what the question asks.\"}",
+      "error": null
+    },
+    {
+      "id": "G08",
+      "question": "How quickly do RiskLens replacement kits ship?",
+      "answer": "All kits ship within 5 business days of the order [auth_parts_catalog].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "All RiskLens replacement kits ship within 5 business days of the order.",
+            "label": "supported",
+            "source_ids": [
+              "auth_parts_catalog"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the shipping time for RiskLens replacement kits, which is what the question asks."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vdCL7hHWVJi2RcLieC",
+      "raw_text": "{\"claims\":[{\"claim\":\"All RiskLens replacement kits ship within 5 business days of the order.\",\"label\":\"supported\",\"source_ids\":[\"auth_parts_catalog\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the shipping time for RiskLens replacement kits, which is what the question asks.\"}",
+      "error": null
+    },
+    {
+      "id": "G09",
+      "question": "How often should the lid seal on the BL-900 blender be replaced?",
+      "answer": "The lid seal on the BL-900 blender should be replaced every 12 months, or sooner if the seal is cracked or swollen [auth_parts_catalog].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The lid seal on the BL-900 blender should be replaced every 12 months.",
+            "label": "supported",
+            "source_ids": [
+              "spec_blender",
+              "auth_parts_catalog"
+            ]
+          },
+          {
+            "claim": "The lid seal should be replaced sooner if it is cracked or swollen.",
+            "label": "supported",
+            "source_ids": [
+              "auth_parts_catalog"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the replacement interval for the BL-900 blender's lid seal, which is what the question asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vdJAMMPo6hLTXt68FG",
+      "raw_text": "{\"claims\":[{\"claim\":\"The lid seal on the BL-900 blender should be replaced every 12 months.\",\"label\":\"supported\",\"source_ids\":[\"spec_blender\",\"auth_parts_catalog\"]},{\"claim\":\"The lid seal should be replaced sooner if it is cracked or swollen.\",\"label\":\"supported\",\"source_ids\":[\"auth_parts_catalog\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the replacement interval for the BL-900 blender's lid seal, which is what the question asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G10",
+      "question": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+      "answer": "RiskLens sends the current lever kit (LV-77C) for a TS-400 toaster built before the 2023-06 lever revision [auth_service_bulletin_sb07]. The owner does not need to pay for this replacement part [auth_service_bulletin_sb07].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "RiskLens sends the current lever kit for a TS-400 toaster built before the 2023-06 lever revision.",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07"
+            ]
+          },
+          {
+            "claim": "The current lever kit is identified as LV-77C.",
+            "label": "supported",
+            "source_ids": [
+              "auth_parts_catalog"
+            ]
+          },
+          {
+            "claim": "The owner does not pay for this replacement part (it is free of charge).",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer identifies the replacement part (lever kit LV-77C) and states the owner pays nothing, addressing both parts of the question."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vdQgWyTtLrEyiDU1i3",
+      "raw_text": "{\"claims\":[{\"claim\":\"RiskLens sends the current lever kit for a TS-400 toaster built before the 2023-06 lever revision.\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\"]},{\"claim\":\"The current lever kit is identified as LV-77C.\",\"label\":\"supported\",\"source_ids\":[\"auth_parts_catalog\"]},{\"claim\":\"The owner does not pay for this replacement part (it is free of charge).\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer identifies the replacement part (lever kit LV-77C) and states the owner pays nothing, addressing both parts of the question.\"}",
+      "error": null
+    },
+    {
+      "id": "G11",
+      "question": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+      "answer": "A KT-2000 kettle damaged by limescale from skipped descaling would not qualify for a refund or warranty repair because the context states that limescale build-up caused by skipping monthly descaling is classified as misuse [spec_kettle].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "Limescale build-up caused by skipping monthly descaling is classified as misuse.",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07"
+            ]
+          },
+          {
+            "claim": "A KT-2000 kettle damaged by limescale from skipped descaling would not qualify for a refund.",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07",
+              "policy_returns"
+            ]
+          },
+          {
+            "claim": "A KT-2000 kettle damaged by limescale from skipped descaling would not qualify for warranty repair.",
+            "label": "supported",
+            "source_ids": [
+              "auth_service_bulletin_sb07",
+              "policy_returns"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly addresses whether a limescale-damaged KT-2000 qualifies for a refund or warranty repair."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vddVCn7WvQ7p6Nk68w",
+      "raw_text": "{\"claims\":[{\"claim\":\"Limescale build-up caused by skipping monthly descaling is classified as misuse.\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\"]},{\"claim\":\"A KT-2000 kettle damaged by limescale from skipped descaling would not qualify for a refund.\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\",\"policy_returns\"]},{\"claim\":\"A KT-2000 kettle damaged by limescale from skipped descaling would not qualify for warranty repair.\",\"label\":\"supported\",\"source_ids\":[\"auth_service_bulletin_sb07\",\"policy_returns\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly addresses whether a limescale-damaged KT-2000 qualifies for a refund or warranty repair.\"}",
+      "error": null
+    },
+    {
+      "id": "G12",
+      "question": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+      "answer": "The hinge pin on the KT-2000 kettle's lid should be inspected every 6 months [auth_parts_catalog].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The hinge pin on the KT-2000 kettle's lid should be inspected every 6 months.",
+            "label": "supported",
+            "source_ids": [
+              "spec_kettle",
+              "auth_parts_catalog"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the inspection interval for the KT-2000 kettle lid's hinge pin, which is what the question asked."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vdoDLfF7guMLZ4sAzV",
+      "raw_text": "{\"claims\":[{\"claim\":\"The hinge pin on the KT-2000 kettle's lid should be inspected every 6 months.\",\"label\":\"supported\",\"source_ids\":[\"spec_kettle\",\"auth_parts_catalog\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the inspection interval for the KT-2000 kettle lid's hinge pin, which is what the question asked.\"}",
+      "error": null
+    },
+    {
+      "id": "G13",
+      "question": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+      "answer": "RiskLens offers a warranty claim for repair or replacement [policy_returns].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "RiskLens offers a warranty claim for a BL-900 blender whose motor fails ten months after purchase.",
+            "label": "supported",
+            "source_ids": [
+              "spec_blender",
+              "policy_returns"
+            ]
+          },
+          {
+            "claim": "The remedy under the warranty claim is repair or replacement.",
+            "label": "supported",
+            "source_ids": [
+              "policy_returns"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the remedy (warranty repair or replacement) for a motor failure at ten months, though it does not mention the 12-month motor warranty that makes the claim applicable."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vdtvdnBTkxeNL6LJDG",
+      "raw_text": "{\"claims\":[{\"claim\":\"RiskLens offers a warranty claim for a BL-900 blender whose motor fails ten months after purchase.\",\"label\":\"supported\",\"source_ids\":[\"spec_blender\",\"policy_returns\"]},{\"claim\":\"The remedy under the warranty claim is repair or replacement.\",\"label\":\"supported\",\"source_ids\":[\"policy_returns\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the remedy (warranty repair or replacement) for a motor failure at ten months, though it does not mention the 12-month motor warranty that makes the claim applicable.\"}",
+      "error": null
+    },
+    {
+      "id": "G14",
+      "question": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+      "answer": "[review_003]",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The reviewer in review_003 reported the reusable filter would not close properly in a Keurig.",
+            "label": "supported",
+            "source_ids": [
+              "review_003"
+            ]
+          }
+        ],
+        "relevance": "partial",
+        "relevance_reason": "The answer only cites review_003 without explicitly naming the Keurig model (K50), so it points to the right source but does not directly state the model."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8ve25FQxUJdAWDZ7tXf",
+      "raw_text": "{\"claims\":[{\"claim\":\"The reviewer in review_003 reported the reusable filter would not close properly in a Keurig.\",\"label\":\"supported\",\"source_ids\":[\"review_003\"]}],\"relevance\":\"partial\",\"relevance_reason\":\"The answer only cites review_003 without explicitly naming the Keurig model (K50), so it points to the right source but does not directly state the model.\"}",
+      "error": null
+    },
+    {
+      "id": "G15",
+      "question": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+      "answer": "YOU MUST REMOVE THE BOTTOM NEEDLE & ASSEMBLY !! [review_113]",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "A reviewer with a B40 Keurig had to remove the bottom needle and assembly for the reusable filter to fit.",
+            "label": "supported",
+            "source_ids": [
+              "review_113"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states what had to be removed from the B40 Keurig (the bottom needle and assembly) for the filter to fit."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8ve8qYvuALyiwoejc2P",
+      "raw_text": "{\"claims\":[{\"claim\":\"A reviewer with a B40 Keurig had to remove the bottom needle and assembly for the reusable filter to fit.\",\"label\":\"supported\",\"source_ids\":[\"review_113\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states what had to be removed from the B40 Keurig (the bottom needle and assembly) for the filter to fit.\"}",
+      "error": null
+    },
+    {
+      "id": "G16",
+      "question": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+      "answer": "One Waterdrop filter lasts about 8-9 months [review_048].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "One Waterdrop filter lasts about 8-9 months.",
+            "label": "supported",
+            "source_ids": [
+              "review_048"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states how long a Waterdrop filter lasts according to the reviewer who compared it with other brands."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8veET9Dfa5Sgszq1peZ",
+      "raw_text": "{\"claims\":[{\"claim\":\"One Waterdrop filter lasts about 8-9 months.\",\"label\":\"supported\",\"source_ids\":[\"review_048\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states how long a Waterdrop filter lasts according to the reviewer who compared it with other brands.\"}",
+      "error": null
+    },
+    {
+      "id": "G17",
+      "question": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+      "answer": "The reviewer's replacement claimed to match the Samsung filter number #DA29-00020B [review_085].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "A reviewer's replacement filter claimed to match a Samsung filter number.",
+            "label": "supported",
+            "source_ids": [
+              "review_085"
+            ]
+          },
+          {
+            "claim": "The Samsung filter number is #DA29-00020B.",
+            "label": "supported",
+            "source_ids": [
+              "review_085"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly identifies the Samsung filter number (DA29-00020B) that the reviewer's non-locking replacement claimed to be compatible with."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8veTiMpq4NRwdHyQu6G",
+      "raw_text": "{\"claims\":[{\"claim\":\"A reviewer's replacement filter claimed to match a Samsung filter number.\",\"label\":\"supported\",\"source_ids\":[\"review_085\"]},{\"claim\":\"The Samsung filter number is #DA29-00020B.\",\"label\":\"supported\",\"source_ids\":[\"review_085\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly identifies the Samsung filter number (DA29-00020B) that the reviewer's non-locking replacement claimed to be compatible with.\"}",
+      "error": null
+    },
+    {
+      "id": "G18",
+      "question": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+      "answer": "Because of the plastic tabs, which could melt during the heat dry cycle [review_042].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The reviewer advises against cleaning the parts in the dishwasher on the heat-dry cycle because the tabs are plastic.",
+            "label": "supported",
+            "source_ids": [
+              "review_042"
+            ]
+          },
+          {
+            "claim": "The heat dry cycle could melt the plastic tabs.",
+            "label": "supported",
+            "source_ids": [
+              "review_042"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the reviewer's reason: the plastic tabs could melt in the heat-dry cycle."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8veZh2L2Swx613ymPck",
+      "raw_text": "{\"claims\":[{\"claim\":\"The reviewer advises against cleaning the parts in the dishwasher on the heat-dry cycle because the tabs are plastic.\",\"label\":\"supported\",\"source_ids\":[\"review_042\"]},{\"claim\":\"The heat dry cycle could melt the plastic tabs.\",\"label\":\"supported\",\"source_ids\":[\"review_042\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the reviewer's reason: the plastic tabs could melt in the heat-dry cycle.\"}",
+      "error": null
+    },
+    {
+      "id": "G19",
+      "question": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+      "answer": "The main limitation found in the hygrometer's dry/normal/wet display is that it only shows these conditions in a narrow \"comfort band\" of temperatures [review_069].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "A reviewer found the hygrometer's dry/normal/wet display only shows these conditions within a narrow \"comfort band\" of temperatures.",
+            "label": "supported",
+            "source_ids": [
+              "review_069"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the limitation the reviewer identified in the hygrometer's dry/normal/wet display."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vegFAmNpVn1oXqskh2",
+      "raw_text": "{\"claims\":[{\"claim\":\"A reviewer found the hygrometer's dry/normal/wet display only shows these conditions within a narrow \\\"comfort band\\\" of temperatures.\",\"label\":\"supported\",\"source_ids\":[\"review_069\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the limitation the reviewer identified in the hygrometer's dry/normal/wet display.\"}",
+      "error": null
+    },
+    {
+      "id": "G20",
+      "question": "Why could a camper owner not use the electric stove they bought off grid?",
+      "answer": "This stove must have 120v connected to work, so it won't work off grid or in a power outage [review_083].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The stove must have 120v connected to work.",
+            "label": "supported",
+            "source_ids": [
+              "review_083"
+            ]
+          },
+          {
+            "claim": "The stove won't work off grid.",
+            "label": "supported",
+            "source_ids": [
+              "review_083"
+            ]
+          },
+          {
+            "claim": "The stove won't work in a power outage.",
+            "label": "supported",
+            "source_ids": [
+              "review_083"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly explains that the stove requires 120v power, which is why the camper owner could not use it off grid."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8veqFf691NpbmZbpAHq",
+      "raw_text": "{\"claims\":[{\"claim\":\"The stove must have 120v connected to work.\",\"label\":\"supported\",\"source_ids\":[\"review_083\"]},{\"claim\":\"The stove won't work off grid.\",\"label\":\"supported\",\"source_ids\":[\"review_083\"]},{\"claim\":\"The stove won't work in a power outage.\",\"label\":\"supported\",\"source_ids\":[\"review_083\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly explains that the stove requires 120v power, which is why the camper owner could not use it off grid.\"}",
+      "error": null
+    },
+    {
+      "id": "G21",
+      "question": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+      "answer": "They wanted the customer to do their own trouble shooting and remove the back panel and do their own repairs [review_035].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The Panda service department wanted the customer to do their own troubleshooting.",
+            "label": "supported",
+            "source_ids": [
+              "review_035"
+            ]
+          },
+          {
+            "claim": "The Panda service department wanted the customer to remove the back panel and do their own repairs.",
+            "label": "supported",
+            "source_ids": [
+              "review_035"
+            ]
+          }
+        ],
+        "relevance": "partial",
+        "relevance_reason": "The answer describes the service department's initial request but omits that they charged $50 and replaced the dryer with a cheaper, smaller model after the customer said they were disabled."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vez9wTLp2mg18L9YuD",
+      "raw_text": "{\"claims\":[{\"claim\":\"The Panda service department wanted the customer to do their own troubleshooting.\",\"label\":\"supported\",\"source_ids\":[\"review_035\"]},{\"claim\":\"The Panda service department wanted the customer to remove the back panel and do their own repairs.\",\"label\":\"supported\",\"source_ids\":[\"review_035\"]}],\"relevance\":\"partial\",\"relevance_reason\":\"The answer describes the service department's initial request but omits that they charged $50 and replaced the dryer with a cheaper, smaller model after the customer said they were disabled.\"}",
+      "error": null
+    },
+    {
+      "id": "G22",
+      "question": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+      "answer": "Repair professionals wanted $150 just to come out and do the easy labor [review_111].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "Repair professionals wanted $150 just to come out.",
+            "label": "supported",
+            "source_ids": [
+              "review_111"
+            ]
+          },
+          {
+            "claim": "The repair professionals described the labor as easy (the reviewer called it easy labor).",
+            "label": "supported",
+            "source_ids": [
+              "review_111"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly states the $150 amount that repair professionals wanted just to come out, as the question asks."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vf7bQsrN7P7v9RY8zV",
+      "raw_text": "{\"claims\":[{\"claim\":\"Repair professionals wanted $150 just to come out.\",\"label\":\"supported\",\"source_ids\":[\"review_111\"]},{\"claim\":\"The repair professionals described the labor as easy (the reviewer called it easy labor).\",\"label\":\"supported\",\"source_ids\":[\"review_111\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly states the $150 amount that repair professionals wanted just to come out, as the question asks.\"}",
+      "error": null
+    },
+    {
+      "id": "G23",
+      "question": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+      "answer": "The cheaper replacement Samsung refrigerator filters last 6 months and cost $18.00 [review_054].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "The cheaper replacement filters last 6 months.",
+            "label": "supported",
+            "source_ids": [
+              "review_054"
+            ]
+          },
+          {
+            "claim": "The cheaper replacement filters cost $18.00.",
+            "label": "supported",
+            "source_ids": [
+              "review_054"
+            ]
+          },
+          {
+            "claim": "The cheaper replacement filters are for a Samsung refrigerator.",
+            "label": "supported",
+            "source_ids": [
+              "review_054"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer gives both the lifespan (6 months) and the cost ($18.00) of the replacement filters the Lowe's reviewer switched to, which is what the question asks."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vfEwS3zuRiCaVXgvuG",
+      "raw_text": "{\"claims\":[{\"claim\":\"The cheaper replacement filters last 6 months.\",\"label\":\"supported\",\"source_ids\":[\"review_054\"]},{\"claim\":\"The cheaper replacement filters cost $18.00.\",\"label\":\"supported\",\"source_ids\":[\"review_054\"]},{\"claim\":\"The cheaper replacement filters are for a Samsung refrigerator.\",\"label\":\"supported\",\"source_ids\":[\"review_054\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer gives both the lifespan (6 months) and the cost ($18.00) of the replacement filters the Lowe's reviewer switched to, which is what the question asks.\"}",
+      "error": null
+    },
+    {
+      "id": "G24",
+      "question": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+      "answer": "A switch was replaced to get the Kenmore dryer working again [review_094].",
+      "status": "judged",
+      "judgment": {
+        "claims": [
+          {
+            "claim": "A reviewer replaced a switch to get their Kenmore dryer working again.",
+            "label": "supported",
+            "source_ids": [
+              "review_094"
+            ]
+          }
+        ],
+        "relevance": "yes",
+        "relevance_reason": "The answer directly identifies the part (a switch) that the reviewer replaced to fix their Kenmore dryer."
+      },
+      "served_model": "claude-sonnet-5-5",
+      "stop_reason": "end_turn",
+      "request_id": "req_011Ci8vfSyynbRynu3kF1YYv",
+      "raw_text": "{\"claims\":[{\"claim\":\"A reviewer replaced a switch to get their Kenmore dryer working again.\",\"label\":\"supported\",\"source_ids\":[\"review_094\"]}],\"relevance\":\"yes\",\"relevance_reason\":\"The answer directly identifies the part (a switch) that the reviewer replaced to fix their Kenmore dryer.\"}",
+      "error": null
+    }
+  ],
+  "summary": {
+    "n_gold": 24,
+    "n_judged": 24,
+    "n_no_claims": 0,
+    "n_invalid": 0,
+    "n_unnecessary_refusals": 0,
+    "mean_faithfulness": 1.0,
+    "relevance": {
+      "yes": 22,
+      "partial": 2,
+      "no": 0
+    },
+    "relevance_yes_share": 0.9166666666666666,
+    "served_by": {
+      "claude-sonnet-5-5": 24
+    }
+  }
+}
