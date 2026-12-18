@@ -933,3 +933,40 @@ def test_writeup_numbers_come_from_the_evidence():
     for check in ("identity", "passage", "meaning", "applicability"):
         assert f"| {check.capitalize()} | {sum(c[check] for c in claims)} of {len(claims)} |" in audits
     assert f"**{sum(all(c[k] for k in ('identity', 'passage', 'meaning', 'applicability')) for c in claims)} of {len(claims)}**" in audits
+
+
+# ---- Final review fixes ----
+
+def test_single_run_guard_stops_a_second_gold_evaluation(tmp_path, monkeypatch):
+    guard = _code_starting("# Single-run guard")
+    i = _index_of_code("# Single-run guard")
+    assert nb.cells[i + 1].source.startswith("# D2.6 · Keep full hits/answers")
+    monkeypatch.chdir(tmp_path)
+    exec(guard, {})                                            # nothing recorded yet: the evaluation may run
+    (tmp_path / "evidence").mkdir()
+    (tmp_path / "evidence" / "stage2_outputs.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="already been run"):
+        exec(guard, {})
+
+
+def test_extra_adversarial_cases_are_not_claimed_as_reported():
+    extras = [x["q"] for x in _evidence("m2_refusal_reasons_v1.json")["payload"]["extras"]]
+    answered = {a["question"] for a in _evidence("stage2_outputs.json")["answers"]}
+    assert not answered & set(extras)
+    text = next(c.source for c in nb.cells if c.source.startswith("### D2.4 · Grounded answering"))
+    assert "reported separately and never count" not in " ".join(text.split())
+    assert "were not run" in text and "FN-10" in text          # the worked example resembles question 5
+
+
+def test_summary_numbers_and_disclosures():
+    text = " ".join((ROOT / "submissions/module2/SUMMARY.md").read_text(encoding="utf-8").split())
+    up, s, review = _evidence("m2_upgrade.json")["tables"], _evidence("m2_judge_v1.json")["summary"], _confirmed_review()
+    claims = [c for g in review["gold_claims"] for c in g["claims"]]
+    passed = sum(all(c[k] for k in ("identity", "passage", "meaning", "applicability")) for c in claims)
+    for part in [f"**{up['A0_retrieve_v0']['recall@4']:.3f}** (baseline) to **{up['A2_hybrid_rrf']['recall@4']:.3f}**",
+                 f"**{sum(u['meaningful_refusal'] for u in review['unsupported'])} of 5**",
+                 f"mean faithfulness {s['mean_faithfulness']:.3f}; relevance {s['relevance']['yes']} yes, {s['relevance']['partial']} partial",
+                 f"{passed} of {len(claims)} claims", "were not run", "FN-10", "m2-run1-frozen` tag", "copied from"]:
+        assert part in text, part
+    summary = text.split("## Summary")[1].split("## Where")[0]
+    assert len(summary.split()) <= 200
