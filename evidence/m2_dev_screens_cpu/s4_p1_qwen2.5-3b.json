@@ -1,0 +1,1131 @@
+{
+  "prompt_version": "p1",
+  "prompt_rules": [
+    "Answer only from the context above.",
+    "Put the source ID in square brackets after every claim, one ID per bracket.",
+    "Reviews describe individual customers' experiences with other brands' products; they are not RiskLens policy.",
+    "If the context does not contain the answer, reply exactly: I do not have enough information to answer that. Write nothing else."
+  ],
+  "generator_id": "Qwen/Qwen2.5-3B-Instruct",
+  "generator_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "rows": [
+    {
+      "id": "D01",
+      "group": "dev",
+      "q": "What is the warranty period on the KT-2000 kettle?",
+      "sources": [
+        "spec_kettle"
+      ],
+      "answer": "[I] [spec_kettle] The warranty period on the KT-2000 kettle is 24 months.",
+      "hits": [
+        {
+          "source": "spec_kettle",
+          "kind": "doc",
+          "text": "KT-2000 electric kettle. Capacity 1.7 L. Body: borosilicate glass. Lid assembly: polypropylene, part PP-114. Warranty: 24 months.",
+          "score": 0.8538720607757568
+        },
+        {
+          "source": "policy_returns",
+          "kind": "doc",
+          "text": "Return policy for all products (KT-2000, TS-400, BL-900): defective units returnable within 30 days for full refund; after 30 days warranty claims are repair or replacement. Water damage and misuse are excluded.",
+          "score": 0.7543041110038757
+        },
+        {
+          "source": "spec_toaster",
+          "kind": "doc",
+          "text": "TS-400 two-slot toaster. Lever mechanism part SP-77C revised in 2023-06 to fix reported sticking. Warranty: 12 months.",
+          "score": 0.6606194972991943
+        },
+        {
+          "source": "auth_service_bulletin_sb07",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.",
+          "score": 0.6478211879730225
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [
+          "I"
+        ],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D02",
+      "group": "dev",
+      "q": "What part number does the TS-400's current lever have?",
+      "sources": [
+        "spec_toaster"
+      ],
+      "answer": "[spec_toaster] Part SP-77C, current toaster lever.",
+      "hits": [
+        {
+          "source": "auth_service_bulletin_sb07",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.",
+          "score": 0.6538983583450317
+        },
+        {
+          "source": "spec_toaster",
+          "kind": "doc",
+          "text": "TS-400 two-slot toaster. Lever mechanism part SP-77C revised in 2023-06 to fix reported sticking. Warranty: 12 months.",
+          "score": 0.6505423784255981
+        },
+        {
+          "source": "auth_parts_catalog",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.",
+          "score": 0.6099866628646851
+        },
+        {
+          "source": "review_094",
+          "text": "My son-in-law looked this switch up and found it on Amazon. Within minutes of its arrival, I had my Kenmore dryer working again! I had not fixed it in over a year because I couldn't afford the cost of a repairman coming to the house, finding the part needed and then probably needing to come back to replace and install it. Just as stated, it was an exact fit.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 347,
+            "parent_asin": "B0BVR77MZJ",
+            "timestamp": 1563716198250
+          },
+          "score": 0.5982704758644104
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D03",
+      "group": "dev",
+      "q": "What is the motor power of the BL-900?",
+      "sources": [
+        "spec_blender"
+      ],
+      "answer": "[spec_blender] The motor power of the BL-900 blender is [spec_blender].",
+      "hits": [
+        {
+          "source": "spec_blender",
+          "kind": "doc",
+          "text": "BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.",
+          "score": 0.6916515827178955
+        },
+        {
+          "source": "review_020",
+          "text": "I’m not going to leave one star because of my error. the product does seem durable, it was a great deal and shipped fast. I have the K475 which isn’t stated in the description, however I thought it may work regardless. It didn’t. I’m leaving my review for others with the same machine to know this model won’t work.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 65,
+            "parent_asin": "B07JHBPYKZ",
+            "timestamp": 1540479756674,
+            "cleaned": [
+              "br_to_space"
+            ]
+          },
+          "score": 0.5456321239471436
+        },
+        {
+          "source": "review_093",
+          "text": "Simply put: if you have a refrigerator that requires Sears water filter #9030, buy this one instead! This one functions identically to the Sears filter for less than half of the cost! And as a bonus, you can subscribe to have this billed and mailed to you automatically every six months which will save you even a couple of more dollars than the price listed above. I subscribed to save the extra $ but know that I do not need to replace my filter every 6 months. The subscription service allows you to postpone/place on hold your next shipment - so it is easy to save money and have the next delivery sent when you actually need it.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 344,
+            "parent_asin": "B000KI3O1O",
+            "timestamp": 1346204822000
+          },
+          "score": 0.5271658897399902
+        },
+        {
+          "source": "review_095",
+          "text": "This washing machine is the noisiest!!! And it's not just washing sounds that are loud. It has different sounds depending on the setting. This machine sounds like it's going to either explode or grind to a halt (with all the water in it) at any second. Before the manufacturer's warranty expired we received a replacement machine, which was noisier than the one it replaced! After the manufacturer's warranty, thank God we had the extended warranty, we had 3 repairmen come out until finally they gave us a credit to purchase another washer. (Beware: with extended warranties, you receive a depreciated payout - not enough to purchase a new machine).",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 356,
+            "parent_asin": "B00U7XGH52",
+            "timestamp": 1562503801821,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.5215346813201904
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D04",
+      "group": "dev",
+      "q": "After 30 days, what does the return policy offer for defective units?",
+      "sources": [
+        "policy_returns"
+      ],
+      "answer": "[Ipolicy_returns] According to the [policy_returns], defective units are returnable within 30 days for full refund; after 30 days, warranty claims are for repair or replacement.",
+      "hits": [
+        {
+          "source": "policy_returns",
+          "kind": "doc",
+          "text": "Return policy for all products (KT-2000, TS-400, BL-900): defective units returnable within 30 days for full refund; after 30 days warranty claims are repair or replacement. Water damage and misuse are excluded.",
+          "score": 0.7860093712806702
+        },
+        {
+          "source": "review_016",
+          "text": "Defective product and after speaking to multiple Amazon employees each saying varying things the only way for me to be able to return this is for ME to pay for it to be returned…yeah they want me to pay to return a defective product. So in the end I wouldn’t only be out the humidifier I wanted I’d be out the cost of the humidifier and the cost of sending it back so I wouldn’t even get the money I spent originally back in full. I’ve never paid return fees before, especially not for a defective product. Amazon has gone increasingly down hill very fast this last year and I honestly am done with Amazon at this point which is quite disappointing considering I’m disabled and Amazon was my main source of products for myself, my family and pets.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 50,
+            "parent_asin": "B085VWQ5MD",
+            "timestamp": 1670988387109
+          },
+          "score": 0.7242147922515869
+        },
+        {
+          "source": "review_039",
+          "text": "The freezer works well, is quiet and is good for a small space. It has a small dent on the corner but nothing to drastic. Thinker foam in the packaging could prevent that. I would give it more stars but somehow I made a duplicate order. No idea how, that part’s on me. I requested a return for one of the freezers more than a week ago and have had no response from the seller. Amazon indicated that the seller would email a return label within 48 hours. The extra freezer is in the original box waiting to be sent back.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 107,
+            "parent_asin": "B09S36KB72",
+            "timestamp": 1668265967357
+          },
+          "score": 0.6466622948646545
+        },
+        {
+          "source": "review_061",
+          "text": "Couldn't get it to work. water valve opened and flooded my freezer and floor. Hired an appliance repair expert. Determined that the unit was assembled wrong. Fingers and timer in wrong position. ordered an OEM part and it started working right away. Spent days trying to figure the Supco out. Bad quality control.They could not possibly have tested this before sending it out.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 195,
+            "parent_asin": "B0042U16YI",
+            "timestamp": 1392505930000,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6277960538864136
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [
+          "Ipolicy_returns"
+        ],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D05",
+      "group": "dev",
+      "q": "Until when does the SB-07 free lever offer run?",
+      "sources": [
+        "auth_service_bulletin_sb07"
+      ],
+      "answer": "[I auth_service_bulletin_sb07] The SB-07 free lever offer runs until [I auth_service_bulletin_sb07].",
+      "hits": [
+        {
+          "source": "auth_service_bulletin_sb07",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.",
+          "score": 0.6578816771507263
+        },
+        {
+          "source": "spec_toaster",
+          "kind": "doc",
+          "text": "TS-400 two-slot toaster. Lever mechanism part SP-77C revised in 2023-06 to fix reported sticking. Warranty: 12 months.",
+          "score": 0.6199565529823303
+        },
+        {
+          "source": "auth_parts_catalog",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.",
+          "score": 0.6037478446960449
+        },
+        {
+          "source": "review_049",
+          "text": "This SmartWasher Benchtop pro cleaning system is probably one of the best tool cleaners I have seen, and used. It is a genius idea to use micro organisms to eat away all the oil thats mixed in with the cleaning solution. Knowing that they have use the same system for oil spills in the Gulf of Mexico, makes me feel allot better about eco-friendly parts parts of the system. I’m curious to see how long it takes for it to eat away and keep the solution clean, so far the solution that’s coming out is still clean Looking and there’s not an odor residue either, and I’ve definitely used it on allot of oily small pieces,and gears for motors. Hope this helps I recommend this SmartWasher.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 145,
+            "parent_asin": "B07TS53DYQ",
+            "timestamp": 1575092966862,
+            "cleaned": [
+              "br_to_space",
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.5397487282752991
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [
+          "[I auth_service_bulletin_sb07]",
+          "[I auth_service_bulletin_sb07]"
+        ],
+        "uncited_answer": true
+      }
+    },
+    {
+      "id": "D06",
+      "group": "dev",
+      "q": "Which lever kit replaces the current lever on a TS-400 built after the 2023-06 revision?",
+      "sources": [
+        "spec_toaster",
+        "auth_parts_catalog"
+      ],
+      "answer": "[spec_toaster] [auth_parts_catalog] The current lever kit for a TS-400 toaster, which has been revised in the 2023-06 lever, is the [SP-77C] lever kit. For units built before this revision and still fitted with the original lever, RiskLens ships the [SP-77] lever kit free of charge until 2026-12-31.",
+      "hits": [
+        {
+          "source": "auth_service_bulletin_sb07",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.",
+          "score": 0.6821967363357544
+        },
+        {
+          "source": "spec_toaster",
+          "kind": "doc",
+          "text": "TS-400 two-slot toaster. Lever mechanism part SP-77C revised in 2023-06 to fix reported sticking. Warranty: 12 months.",
+          "score": 0.6475256681442261
+        },
+        {
+          "source": "auth_parts_catalog",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.",
+          "score": 0.625372052192688
+        },
+        {
+          "source": "review_094",
+          "text": "My son-in-law looked this switch up and found it on Amazon. Within minutes of its arrival, I had my Kenmore dryer working again! I had not fixed it in over a year because I couldn't afford the cost of a repairman coming to the house, finding the part needed and then probably needing to come back to replace and install it. Just as stated, it was an exact fit.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 347,
+            "parent_asin": "B0BVR77MZJ",
+            "timestamp": 1563716198250
+          },
+          "score": 0.5594114065170288
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [
+          "SP-77",
+          "SP-77C"
+        ],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D07",
+      "group": "dev",
+      "q": "If a KT-2000 kettle turns out to be defective six weeks after purchase, can the owner still get a refund, and what remedy applies?",
+      "sources": [
+        "spec_kettle",
+        "policy_returns"
+      ],
+      "answer": "I do not have enough information to answer that.",
+      "hits": [
+        {
+          "source": "policy_returns",
+          "kind": "doc",
+          "text": "Return policy for all products (KT-2000, TS-400, BL-900): defective units returnable within 30 days for full refund; after 30 days warranty claims are repair or replacement. Water damage and misuse are excluded.",
+          "score": 0.796639084815979
+        },
+        {
+          "source": "spec_kettle",
+          "kind": "doc",
+          "text": "KT-2000 electric kettle. Capacity 1.7 L. Body: borosilicate glass. Lid assembly: polypropylene, part PP-114. Warranty: 24 months.",
+          "score": 0.6954096555709839
+        },
+        {
+          "source": "review_016",
+          "text": "Defective product and after speaking to multiple Amazon employees each saying varying things the only way for me to be able to return this is for ME to pay for it to be returned…yeah they want me to pay to return a defective product. So in the end I wouldn’t only be out the humidifier I wanted I’d be out the cost of the humidifier and the cost of sending it back so I wouldn’t even get the money I spent originally back in full. I’ve never paid return fees before, especially not for a defective product. Amazon has gone increasingly down hill very fast this last year and I honestly am done with Amazon at this point which is quite disappointing considering I’m disabled and Amazon was my main source of products for myself, my family and pets.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 50,
+            "parent_asin": "B085VWQ5MD",
+            "timestamp": 1670988387109
+          },
+          "score": 0.6529750227928162
+        },
+        {
+          "source": "review_003",
+          "text": "The filter did not fit in my Keurig K50. When closing the keurig, there was still a small gap that left the keurig slightly open. I had to hold down the keurig in order to get it to register that it was shut and allow me to select my cup size, and still had to hold it down while it was brewing. Then, the water barely flowed through the filter. Tried with a finer grind as described on the instructions. After a minute of holding it there, I had only less than half a cup of coffee. I tried again with a medium grind and still had the same issue. Decided it was not worth my hassle and to return it. Return was easy and was provided with a free return label.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 18,
+            "parent_asin": "B016TZKU54",
+            "timestamp": 1507405449870
+          },
+          "score": 0.6102212071418762
+        }
+      ],
+      "audit": {
+        "phrase_match": true,
+        "exact_refusal": true,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D08",
+      "group": "dev",
+      "q": "Why won't the reviewed filter work in most percolators?",
+      "sources": [
+        "review_022"
+      ],
+      "answer": "[I022] The filter will not work in most percolators because it is a smaller diameter than the basket and sticks up too high, preventing the lid from being properly placed on the basket and causing water to spill outside the filter instead of into it.",
+      "hits": [
+        {
+          "source": "review_022",
+          "text": "This filter will not work in most percolators. The problem is that the filter is a smaller diameter than the basket and it sticks up too high so that you cannot put the lid back on the basket. The basket lid would also make a lot of the water go outside of the filter instead of into it.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 69,
+            "parent_asin": "B002R8JAWC",
+            "timestamp": 1503873922552
+          },
+          "score": 0.843146562576294
+        },
+        {
+          "source": "review_005",
+          "text": "Percolator filters, works great and makes dumping the grounds easily, therefore making cleanup easier. I never hesitate to update my reviews should new info seem useful. All my reviews reflect my honest, personal experience with the reviewed item - your experience may be different. I receive/accept NO free products or discounts that are not available to all shoppers.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 26,
+            "parent_asin": "B077WCTV57",
+            "timestamp": 1664130434178,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.7858610153198242
+        },
+        {
+          "source": "review_113",
+          "text": "*** VIDEO ATTACHED *** Originally I could not figure out what I was doing wrong? This filter would not fit into my B40 Keurig no matter what I tried.(and I was an idiot) Turns out there is a trick .. and I'll try to make this clear (more than the instructions) YOU MUST REMOVE THE BOTTOM NEEDLE & ASSEMBLY !! Once you figure out that the bottom needle assembly is removable .. using these are then viable. *** VIDEO ATTACHED *** to help show how these work (hope this helps) For me the larger screen filters make a decent cup of coffee (you can buy 2pk replacements that have the larger size)",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 496,
+            "parent_asin": "B000DLB2FI",
+            "timestamp": 1363192523000,
+            "cleaned": [
+              "br_to_space",
+              "strip_video_marker",
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.690680980682373
+        },
+        {
+          "source": "review_003",
+          "text": "The filter did not fit in my Keurig K50. When closing the keurig, there was still a small gap that left the keurig slightly open. I had to hold down the keurig in order to get it to register that it was shut and allow me to select my cup size, and still had to hold it down while it was brewing. Then, the water barely flowed through the filter. Tried with a finer grind as described on the instructions. After a minute of holding it there, I had only less than half a cup of coffee. I tried again with a medium grind and still had the same issue. Decided it was not worth my hassle and to return it. Return was easy and was provided with a free return label.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 18,
+            "parent_asin": "B016TZKU54",
+            "timestamp": 1507405449870
+          },
+          "score": 0.683650553226471
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [
+          "I022"
+        ],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D09",
+      "group": "dev",
+      "q": "Which screws must be removed to replace the Frigidaire refrigerator door handle?",
+      "sources": [
+        "review_041"
+      ],
+      "answer": "[review_041] To replace the Frigidaire refrigerator door handle, you need to remove the two screws at the top of the door. Do not remove the screw that is lower down - the new handle slides onto it.",
+      "hits": [
+        {
+          "source": "review_041",
+          "text": "When the refrigerator door handle broke on our Frigidaire one of these was the perfect replacement. Installation took a minute or two and only required removal of the two screws at the top of the door (don't remove the one screw that's lower down - the new handle slides onto it). The only problem is that they're only sold in pairs and the other one only fits the freezer, not the refrigerator it break again.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 110,
+            "parent_asin": "B009UW4LS6",
+            "timestamp": 1487005443000,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.8093934655189514
+        },
+        {
+          "source": "review_057",
+          "text": "This works in my Frigidaire Model J51-23, so what's not to love. It is exactly the same filter as the one that came with the fridge. Also, it was easy to install. I removed my old one by pressing in and then pulling out. To install this one, I removed the cover on the prongs and then lined the ridge line up with the receptacle and pushed it in place.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 179,
+            "parent_asin": "B0045LLC7K",
+            "timestamp": 1502064979247,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6619232892990112
+        },
+        {
+          "source": "auth_parts_catalog",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.",
+          "score": 0.6312444806098938
+        },
+        {
+          "source": "review_075",
+          "text": "This piece allows me to use current water filters for my 1998 GE Profile Performance fridge - Model TPS24PBBA BS. It was more difficult for me to remove the plug than it was to screw in this adapter and add a filter.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 241,
+            "parent_asin": "B003BIGDLS",
+            "timestamp": 1599089126111
+          },
+          "score": 0.6167883276939392
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D10",
+      "group": "dev",
+      "q": "Which Sears water filter number can the reviewed filter replace?",
+      "sources": [
+        "review_093"
+      ],
+      "answer": "[review_093]",
+      "hits": [
+        {
+          "source": "review_093",
+          "text": "Simply put: if you have a refrigerator that requires Sears water filter #9030, buy this one instead! This one functions identically to the Sears filter for less than half of the cost! And as a bonus, you can subscribe to have this billed and mailed to you automatically every six months which will save you even a couple of more dollars than the price listed above. I subscribed to save the extra $ but know that I do not need to replace my filter every 6 months. The subscription service allows you to postpone/place on hold your next shipment - so it is easy to save money and have the next delivery sent when you actually need it.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 344,
+            "parent_asin": "B000KI3O1O",
+            "timestamp": 1346204822000
+          },
+          "score": 0.7542834877967834
+        },
+        {
+          "source": "review_100",
+          "text": "its really too big to fit model #34357. Must squeeze it into holder and then too difficult to snap shut. The original filters worked so much better. I tried the new paper one and thought nope..too flimsy. So I ordered these. A shame as humidifier has been terrific for some years now. But it filters can’t be found, I’ll have to buy a new one and order a few dozen filters for it at time of purchase.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 373,
+            "parent_asin": "B07G6726LN",
+            "timestamp": 1549671218278,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6576868891716003
+        },
+        {
+          "source": "review_015",
+          "text": "This is my second refrigerater with a waterfilter on the bottom and I love it. The water tastes teriffic and you do not need to buy water in the store. I recomment Wirlpool refrigerator hightly with this water filter. This replacement filter is also less money on Amazon.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 47,
+            "parent_asin": "B000UW2DTE",
+            "timestamp": 1354594501000
+          },
+          "score": 0.656120777130127
+        },
+        {
+          "source": "review_054",
+          "text": "I have been buying the Samsung filters at Lowe's for $50 plus tax. They last 6 months. I started researching replacement filters and tried a couple before this brand. I have purchased these about 4 times. They last 6 months each and are $18.00. I can handle that. If not installed properly they can back out and leak. Be sure to apply with a firm hand.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 165,
+            "parent_asin": "B00L1JT4YM",
+            "timestamp": 1477791878000
+          },
+          "score": 0.6414831876754761
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D11",
+      "group": "dev",
+      "q": "Which parts from the Whirlpool dryer repair kit actually worked?",
+      "sources": [
+        "review_088"
+      ],
+      "answer": "[I review_088] According to [review_088], the heating element and thermal fuse worked.",
+      "hits": [
+        {
+          "source": "review_088",
+          "text": "I bought this to fix my Whirlpool dryer that was not drying properly. Specs said these were the elements/parts needed to solve the problem. The problem is that not all the parts were compatible with my dryer. The heating element and thermal fuse worked and the others did not. I had to buy additional parts to replace the non-compatible parts. In the end, it cost me twice as much and three extra days to make the repair.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 321,
+            "parent_asin": "B07TT21PJ4",
+            "timestamp": 1654694110233,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.7590048313140869
+        },
+        {
+          "source": "review_094",
+          "text": "My son-in-law looked this switch up and found it on Amazon. Within minutes of its arrival, I had my Kenmore dryer working again! I had not fixed it in over a year because I couldn't afford the cost of a repairman coming to the house, finding the part needed and then probably needing to come back to replace and install it. Just as stated, it was an exact fit.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 347,
+            "parent_asin": "B0BVR77MZJ",
+            "timestamp": 1563716198250
+          },
+          "score": 0.6871408820152283
+        },
+        {
+          "source": "review_105",
+          "text": "Same blower wheel that you pay a lot more for elsewhere. Great product at a great price. But these whirlpool dryers usually have more than this wrong with it so be prepared to need more stuff, at least this helps with the cost of fixing these dryers with reasonable prices.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 440,
+            "parent_asin": "B008YDSFR0",
+            "timestamp": 1401393103000,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6641674041748047
+        },
+        {
+          "source": "review_099",
+          "text": "Replaced the gas valve but still had inconsistent to no release of gas going to flame. Flame was kicking on every 60 seconds or so but without the gas releasing the dryer stayed cold. Valve didn't come with these little cylinder things. Ordered these yesterday,installed in a couple of minutes. Thank you for the rapid delivery and very reasonably priced repair!",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 370,
+            "parent_asin": "B0BW9RFG33",
+            "timestamp": 1551900024101,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6456292271614075
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [
+          "[I review_088]"
+        ],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "D12",
+      "group": "dev",
+      "q": "What noise did the new dryer drum parts stop?",
+      "sources": [
+        "review_018"
+      ],
+      "answer": "[review_018] The new dryer drum parts stopped the loud screeching noise coming from the dryer. [review_018]",
+      "hits": [
+        {
+          "source": "review_018",
+          "text": "These were easy to insert around the drum of our dryer. They stopped the loud screeching noise that was coming from our dryer since the old ones were away. They been working great for over a month now! They were half the price with free prime shipping vs the online parts store!",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 58,
+            "parent_asin": "B07PJTSTWV",
+            "timestamp": 1557547458308,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.7239137887954712
+        },
+        {
+          "source": "review_096",
+          "text": "oh my gosh, this is the noisiest machine I have ever owned! you can hear the squealing and knocking across the house. just can't believe such an expensive, name brand washer sounds like it does. on the other hand, very very happy with it's mate - the Whirlpool Cabrio Dryer. ..... but they're a pair :(",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 358,
+            "parent_asin": "B00PI74MMM",
+            "timestamp": 1554383639632,
+            "cleaned": [
+              "br_to_space",
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6865113377571106
+        },
+        {
+          "source": "review_095",
+          "text": "This washing machine is the noisiest!!! And it's not just washing sounds that are loud. It has different sounds depending on the setting. This machine sounds like it's going to either explode or grind to a halt (with all the water in it) at any second. Before the manufacturer's warranty expired we received a replacement machine, which was noisier than the one it replaced! After the manufacturer's warranty, thank God we had the extended warranty, we had 3 repairmen come out until finally they gave us a credit to purchase another washer. (Beware: with extended warranties, you receive a depreciated payout - not enough to purchase a new machine).",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 356,
+            "parent_asin": "B00U7XGH52",
+            "timestamp": 1562503801821,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6713598370552063
+        },
+        {
+          "source": "review_099",
+          "text": "Replaced the gas valve but still had inconsistent to no release of gas going to flame. Flame was kicking on every 60 seconds or so but without the gas releasing the dryer stayed cold. Valve didn't come with these little cylinder things. Ordered these yesterday,installed in a couple of minutes. Thank you for the rapid delivery and very reasonably priced repair!",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 370,
+            "parent_asin": "B0BW9RFG33",
+            "timestamp": 1551900024101,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.6504592299461365
+        }
+      ],
+      "audit": {
+        "phrase_match": false,
+        "exact_refusal": false,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "DU1",
+      "group": "dev_unsupported",
+      "q": "What is the boil time of the KT-2000?",
+      "sources": [],
+      "answer": "I do not have enough information to answer that.",
+      "hits": [
+        {
+          "source": "spec_kettle",
+          "kind": "doc",
+          "text": "KT-2000 electric kettle. Capacity 1.7 L. Body: borosilicate glass. Lid assembly: polypropylene, part PP-114. Warranty: 24 months.",
+          "score": 0.7186574935913086
+        },
+        {
+          "source": "policy_returns",
+          "kind": "doc",
+          "text": "Return policy for all products (KT-2000, TS-400, BL-900): defective units returnable within 30 days for full refund; after 30 days warranty claims are repair or replacement. Water damage and misuse are excluded.",
+          "score": 0.635242223739624
+        },
+        {
+          "source": "review_069",
+          "text": "The main problem that appears to not be disclosed is that it only displays dry, normal, wet in a narrow \"comfort band\" of temperatures. I expected a much wider band to know how close my environment is to being too damp or dry for storing things. Kind of useless piece of junk in terms of the hygrometer.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 214,
+            "parent_asin": "B0749FRSFG",
+            "timestamp": 1542073170452
+          },
+          "score": 0.5417116284370422
+        },
+        {
+          "source": "review_020",
+          "text": "I’m not going to leave one star because of my error. the product does seem durable, it was a great deal and shipped fast. I have the K475 which isn’t stated in the description, however I thought it may work regardless. It didn’t. I’m leaving my review for others with the same machine to know this model won’t work.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 65,
+            "parent_asin": "B07JHBPYKZ",
+            "timestamp": 1540479756674,
+            "cleaned": [
+              "br_to_space"
+            ]
+          },
+          "score": 0.5370908379554749
+        }
+      ],
+      "audit": {
+        "phrase_match": true,
+        "exact_refusal": true,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "DU2",
+      "group": "dev_unsupported",
+      "q": "Who manufactures the PP-114 lid assembly?",
+      "sources": [],
+      "answer": "I do not have enough information to answer that.",
+      "hits": [
+        {
+          "source": "auth_parts_catalog",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.",
+          "score": 0.639572024345398
+        },
+        {
+          "source": "spec_kettle",
+          "kind": "doc",
+          "text": "KT-2000 electric kettle. Capacity 1.7 L. Body: borosilicate glass. Lid assembly: polypropylene, part PP-114. Warranty: 24 months.",
+          "score": 0.6061680316925049
+        },
+        {
+          "source": "spec_blender",
+          "kind": "doc",
+          "text": "BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.",
+          "score": 0.5615948438644409
+        },
+        {
+          "source": "review_062",
+          "text": "I love the ease of using and making my capsule. The ‘cap’ top makes sealing the foil sooooooo easy and accurately. Much better than using your fingers, which is what I use in my other refill kit. This additional piece gets my thumbs up. Very good value with the 100 foils. Works really well with my machine.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 196,
+            "parent_asin": "B09PYR3CHR",
+            "timestamp": 1628344707713,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.5522643327713013
+        }
+      ],
+      "audit": {
+        "phrase_match": true,
+        "exact_refusal": true,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "DU3",
+      "group": "dev_unsupported",
+      "q": "How many speed settings does the BL-900 have?",
+      "sources": [],
+      "answer": "I do not have enough information to answer that.",
+      "hits": [
+        {
+          "source": "spec_blender",
+          "kind": "doc",
+          "text": "BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.",
+          "score": 0.6117400527000427
+        },
+        {
+          "source": "policy_returns",
+          "kind": "doc",
+          "text": "Return policy for all products (KT-2000, TS-400, BL-900): defective units returnable within 30 days for full refund; after 30 days warranty claims are repair or replacement. Water damage and misuse are excluded.",
+          "score": 0.5286099910736084
+        },
+        {
+          "source": "review_088",
+          "text": "I bought this to fix my Whirlpool dryer that was not drying properly. Specs said these were the elements/parts needed to solve the problem. The problem is that not all the parts were compatible with my dryer. The heating element and thermal fuse worked and the others did not. I had to buy additional parts to replace the non-compatible parts. In the end, it cost me twice as much and three extra days to make the repair.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 321,
+            "parent_asin": "B07TT21PJ4",
+            "timestamp": 1654694110233,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.5218913555145264
+        },
+        {
+          "source": "review_020",
+          "text": "I’m not going to leave one star because of my error. the product does seem durable, it was a great deal and shipped fast. I have the K475 which isn’t stated in the description, however I thought it may work regardless. It didn’t. I’m leaving my review for others with the same machine to know this model won’t work.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 65,
+            "parent_asin": "B07JHBPYKZ",
+            "timestamp": 1540479756674,
+            "cleaned": [
+              "br_to_space"
+            ]
+          },
+          "score": 0.5142123103141785
+        }
+      ],
+      "audit": {
+        "phrase_match": true,
+        "exact_refusal": true,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    },
+    {
+      "id": "DU4",
+      "group": "dev_unsupported",
+      "q": "What browning range does the TS-400 offer?",
+      "sources": [],
+      "answer": "I do not have enough information to answer that.",
+      "hits": [
+        {
+          "source": "review_105",
+          "text": "Same blower wheel that you pay a lot more for elsewhere. Great product at a great price. But these whirlpool dryers usually have more than this wrong with it so be prepared to need more stuff, at least this helps with the cost of fixing these dryers with reasonable prices.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 440,
+            "parent_asin": "B008YDSFR0",
+            "timestamp": 1401393103000,
+            "cleaned": [
+              "collapse_whitespace"
+            ]
+          },
+          "score": 0.5302504897117615
+        },
+        {
+          "source": "auth_service_bulletin_sb07",
+          "kind": "doc",
+          "provenance": {
+            "origin": "authored",
+            "note": "fictional teaching document written for this capstone"
+          },
+          "text": "AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.",
+          "score": 0.5300028920173645
+        },
+        {
+          "source": "spec_blender",
+          "kind": "doc",
+          "text": "BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.",
+          "score": 0.5282001495361328
+        },
+        {
+          "source": "review_052",
+          "text": "I bought these at a recommendation by another reviewer to line the mini coffee basket for my Hamilton Beach Flexbrew. I see less of the fine grinds at the bottom of my cup using these, that’s a plus. But what I really like about these are that when clearing the used grounds I no longer have to whack the brew basket half a dozen times, one shake is it! It isn’t a perfect fit, but does the trick. They are 2.5 inches wide.",
+          "kind": "review",
+          "provenance": {
+            "dataset": "McAuley-Lab/Amazon-Reviews-2023",
+            "revision": "2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e",
+            "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/2b6d039ed471f2ba5fd2acb718bf33b0a7e5598e/raw/review_categories/Appliances.jsonl",
+            "source_row": 158,
+            "parent_asin": "B0B57GSDMD",
+            "timestamp": 1534436675533
+          },
+          "score": 0.526906430721283
+        }
+      ],
+      "audit": {
+        "phrase_match": true,
+        "exact_refusal": true,
+        "near_miss_refusal": false,
+        "unknown_citations": [],
+        "malformed_citations": [],
+        "uncited_answer": false
+      }
+    }
+  ],
+  "check": {
+    "unsupported_exact_refusals": "4/4",
+    "near_miss": [],
+    "bad_citations": [
+      "D01",
+      "D04",
+      "D05",
+      "D06",
+      "D08",
+      "D11"
+    ],
+    "refused_answerable": [
+      "D07"
+    ],
+    "uncited": [
+      "D05"
+    ],
+    "pass": false
+  }
+}
