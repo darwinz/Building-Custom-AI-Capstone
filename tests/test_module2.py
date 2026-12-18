@@ -753,3 +753,49 @@ def test_dev_answers_and_lock_record_examples_and_quant():
     assert "PROMPT_EXAMPLES" in dev and '"quantization": GEN_QUANT' in dev
     # the lock takes the quantization from the dev evidence it locks on, not from the session
     assert "PROMPT_EXAMPLES" in lock and '"quantization": _dev["quantization"]' in lock
+
+
+# ---- Task 10: config lock with the disclosed D06 exception ------------------------
+
+P3_DEV_FILE = "m2_dev_answers_p3_qwen2.5-7b-instruct.json"
+
+
+def _run_lock(tmp_path, monkeypatch, edit=None):
+    import json
+    (tmp_path / "evidence").mkdir()
+    dev = json.loads((ROOT / "evidence" / P3_DEV_FILE).read_text(encoding="utf-8"))
+    if edit:
+        edit(dev)
+    (tmp_path / "evidence" / P3_DEV_FILE).write_text(json.dumps(dev), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    ns = pure_namespace("prompt")
+    ns.update(json=json, GEN_MAX_NEW_TOKENS=200, EMBEDDER_ID="e", EMBEDDER_REVISION="r", BGE_PREFIX="p: ")
+    src = _code_starting("# D2.4 · Lock")
+    exec(compile(src, "<lock>", "exec"), ns)
+    first = (tmp_path / "evidence/m2_config.json").read_bytes()
+    exec(compile(src, "<lock again>", "exec"), ns)  # re-running only verifies
+    assert (tmp_path / "evidence/m2_config.json").read_bytes() == first
+    return json.loads(first)["payload"]
+
+
+def test_lock_records_7b_p3_and_the_failed_check(tmp_path, monkeypatch):
+    cfg = _run_lock(tmp_path, monkeypatch)
+    assert (cfg["generator_id"], cfg["prompt_version"], cfg["quantization"]) == (
+        "Qwen/Qwen2.5-7B-Instruct", "p3", "8bit")
+    assert cfg["generator_revision"] == "a09a35458c702b33eeacc393d103063234e8bc28"
+    assert cfg["dev_check"]["pass"] is False and cfg["dev_check"]["refused_answerable"] == ["D06"]
+    assert cfg["dev_check_exception"]["failures"] == {"refused_answerable": ["D06"]}
+    assert "D06" in cfg["dev_check_exception"]["reason"]
+
+
+@pytest.mark.parametrize("key, value", [
+    ("refused_answerable", ["D06", "D07"]), ("refused_answerable", []), ("uncited", ["D01"]),
+    ("bad_citations", ["D01"]), ("near_miss", ["DU1"]), ("unsupported_exact_refusals", "3/4")])
+def test_lock_accepts_only_the_named_exception(tmp_path, monkeypatch, key, value):
+    with pytest.raises(AssertionError, match="dev check"):
+        _run_lock(tmp_path, monkeypatch, lambda dev: dev["check"].update({key: value}))
+
+
+def test_lock_requires_the_prompt_the_dev_run_used(tmp_path, monkeypatch):
+    with pytest.raises(AssertionError, match="prompt"):
+        _run_lock(tmp_path, monkeypatch, lambda dev: dev["prompt_rules"].append("extra"))

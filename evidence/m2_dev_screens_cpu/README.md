@@ -27,3 +27,6 @@ reproduced s10's answers exactly. p3 on Qwen2.5-7B-Instruct (8-bit on the T4) is
 screen_p3.py (s2), screen_fewshot.py (s5), screen_7b_p3.py (s8), screen_7b_p3b.py (s9) and screen_7b_p3fs.py (s10)
 are the patches used; s1, s3, s4, s6 and s7 used the notebook cells unchanged
 apart from the model ID and prompt version.
+
+On the T4 (8-bit), the candidate then refused D06, so it did not pass there: see
+`evidence/m2_dev_answers_p3_qwen2.5-7b-instruct.json`. It was locked with that failure disclosed.
