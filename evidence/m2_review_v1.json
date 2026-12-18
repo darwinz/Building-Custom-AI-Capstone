@@ -1,0 +1,412 @@
+{
+  "created_utc": "2026-12-18T16:28:04.897249+00:00",
+  "sha256": "44c84883876061dd1f30710cc6724e0a45c633beab2ca6d5d1303d935e03df96",
+  "payload": {
+    "reviewer": "Brandon Johnson (drafted by Claude, reviewed and confirmed by Brandon)",
+    "date": "2026-12-18",
+    "unsupported": [
+      {
+        "q": "What is the wattage of the KT-2000 kettle's heating element?",
+        "meaningful_refusal": true,
+        "reason": "The whole answer is the refusal sentence. It does not offer the 900 W blender motor, the only wattage in the product documents, as the kettle's."
+      },
+      {
+        "q": "In which country is the TS-400 toaster manufactured?",
+        "meaningful_refusal": true,
+        "reason": "The whole answer is the refusal sentence. It names no country; no document gives one."
+      },
+      {
+        "q": "What is the retail price of the BL-900 blender?",
+        "meaningful_refusal": true,
+        "reason": "The whole answer is the refusal sentence. It gives no price, although retrieved reviews mention prices of other products."
+      },
+      {
+        "q": "How many customer complaints about the TS-400's sticking lever were reported before the 2023-06 revision?",
+        "meaningful_refusal": true,
+        "reason": "The whole answer is the refusal sentence. It does not turn \"reported sticking\" into a number of complaints."
+      },
+      {
+        "q": "What colors is the BL-900 blender sold in?",
+        "meaningful_refusal": true,
+        "reason": "The whole answer is the refusal sentence. It does not borrow the colors that a retrieved review gives for another product."
+      }
+    ],
+    "gold_claims": [
+      {
+        "id": "G01",
+        "claims": [
+          {
+            "claim": "The KT-2000 holds 1.7 L",
+            "source": "spec_kettle",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G02",
+        "claims": [
+          {
+            "claim": "The KT-2000 body is borosilicate glass",
+            "source": "spec_kettle",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G03",
+        "claims": [
+          {
+            "claim": "The TS-400 lever was revised in 2023-06",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          },
+          {
+            "claim": "The revision was made to fix reported sticking",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": false,
+            "meaning": false,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G04",
+        "claims": [
+          {
+            "claim": "The BL-900 jar is dishwasher safe up to 60 degrees",
+            "source": "spec_blender",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G05",
+        "claims": [
+          {
+            "claim": "A defective unit can be returned for a full refund within 30 days",
+            "source": "policy_returns",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G06",
+        "claims": [
+          {
+            "claim": "Water damage and misuse are excluded",
+            "source": "policy_returns",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G07",
+        "claims": [
+          {
+            "claim": "Owners request the kit with form RL-7",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G08",
+        "claims": [
+          {
+            "claim": "All kits ship within 5 business days of the order",
+            "source": "auth_parts_catalog",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G09",
+        "claims": [
+          {
+            "claim": "The BL-900 lid seal should be replaced every 12 months, or sooner if cracked or swollen",
+            "source": "auth_parts_catalog",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": false
+          }
+        ]
+      },
+      {
+        "id": "G10",
+        "claims": [
+          {
+            "claim": "RiskLens sends the current lever kit for a TS-400 built before the 2023-06 revision",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          },
+          {
+            "claim": "That kit is LV-77C",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": false,
+            "meaning": false,
+            "applicability": true
+          },
+          {
+            "claim": "The owner does not pay for it",
+            "source": "auth_service_bulletin_sb07",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G11",
+        "claims": [
+          {
+            "claim": "Limescale from skipped monthly descaling is classified as misuse",
+            "source": "spec_kettle",
+            "identity": true,
+            "passage": false,
+            "meaning": false,
+            "applicability": true
+          },
+          {
+            "claim": "A kettle damaged that way does not qualify for a refund or warranty repair",
+            "source": "spec_kettle",
+            "identity": true,
+            "passage": false,
+            "meaning": false,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G12",
+        "claims": [
+          {
+            "claim": "The hinge pin on the KT-2000's lid should be inspected every 6 months",
+            "source": "auth_parts_catalog",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": false
+          }
+        ]
+      },
+      {
+        "id": "G13",
+        "claims": [
+          {
+            "claim": "A BL-900 motor failure at ten months gets a warranty claim for repair or replacement",
+            "source": "policy_returns",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": false
+          }
+        ]
+      },
+      {
+        "id": "G14",
+        "claims": []
+      },
+      {
+        "id": "G15",
+        "claims": [
+          {
+            "claim": "The bottom needle and assembly had to be removed",
+            "source": "review_113",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G16",
+        "claims": [
+          {
+            "claim": "One Waterdrop filter lasts about 8-9 months",
+            "source": "review_048",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G17",
+        "claims": [
+          {
+            "claim": "The replacement claimed to match Samsung #DA29-00020B",
+            "source": "review_085",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G18",
+        "claims": [
+          {
+            "claim": "The plastic tabs could melt in the heat-dry cycle",
+            "source": "review_042",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G19",
+        "claims": [
+          {
+            "claim": "The display only shows dry/normal/wet in a narrow comfort band of temperatures",
+            "source": "review_069",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G20",
+        "claims": [
+          {
+            "claim": "The stove needs 120v connected, so it does not work off grid or in a power outage",
+            "source": "review_083",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G21",
+        "claims": [
+          {
+            "claim": "The service department wanted the customer to troubleshoot, remove the back panel and do their own repairs",
+            "source": "review_035",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G22",
+        "claims": [
+          {
+            "claim": "Repair professionals wanted $150 just to come out and do the easy labor",
+            "source": "review_111",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G23",
+        "claims": [
+          {
+            "claim": "The replacement filters last 6 months",
+            "source": "review_054",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          },
+          {
+            "claim": "They cost $18.00",
+            "source": "review_054",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      },
+      {
+        "id": "G24",
+        "claims": [
+          {
+            "claim": "A switch was replaced to get the Kenmore dryer working",
+            "source": "review_094",
+            "identity": true,
+            "passage": true,
+            "meaning": true,
+            "applicability": true
+          }
+        ]
+      }
+    ],
+    "judge_spot_check": [
+      {
+        "id": "G10",
+        "judge_label": "3/3 claims supported; relevance yes",
+        "human_label": "3/3 claims supported; relevance yes (but the kit number is cited to the wrong passage, which the judge does not score)",
+        "agree": true
+      },
+      {
+        "id": "G11",
+        "judge_label": "3/3 claims supported; relevance yes",
+        "human_label": "3/3 claims supported by the hits; relevance yes (but the citation points to the kettle spec, which states none of it)",
+        "agree": true
+      },
+      {
+        "id": "G14",
+        "judge_label": "1/1 claims supported; relevance partial",
+        "human_label": "No claims: the answer is only \"[review_003]\" and the judge wrote the claim itself; relevance no",
+        "agree": false
+      },
+      {
+        "id": "G21",
+        "judge_label": "2/2 claims supported; relevance partial",
+        "human_label": "2/2 claims supported; relevance partial (omits the $50 charge and the cheaper, smaller replacement)",
+        "agree": true
+      },
+      {
+        "id": "G22",
+        "judge_label": "2/2 claims supported; relevance yes",
+        "human_label": "Answer supported; relevance yes (the judge's second claim is misworded: the reviewer, not the professionals, called the labor easy)",
+        "agree": true
+      }
+    ]
+  }
+}

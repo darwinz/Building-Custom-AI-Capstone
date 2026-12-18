@@ -39,7 +39,27 @@
       "recall@8": 1.0
     },
     "refusal_phrase_matches": 5,
-    "meaningful_refusals": null,
-    "generation_review": "PENDING — record actual D2.5 evidence"
+    "meaningful_refusals": 5,
+    "generation_review": {
+      "judge_model": "claude-sonnet-5-5",
+      "judge_protocol": "judge_v1",
+      "n_judged": 24,
+      "n_invalid": 0,
+      "n_no_claims": 0,
+      "mean_faithfulness": 1.0,
+      "relevance_yes_share": 0.9166666666666666,
+      "unnecessary_refusals": 0,
+      "served_by": {
+        "claude-sonnet-5-5": 24
+      }
+    },
+    "upgrade": {
+      "verdict": "adopt",
+      "arm": "hybrid_rrf",
+      "reason": "recall@4 0.958 -> 1.000 (+1 questions of 24); median latency 0.039 s -> 0.040 s per query. Rule: adopt hybrid_rrf iff gold recall@4 gains >= 1 question and median latency < 0.5 s per query. Both conditions hold."
+    },
+    "retrieval_arm": "hybrid_rrf",
+    "generator_id": "Qwen/Qwen2.5-7B-Instruct",
+    "generator_revision": "a09a35458c702b33eeacc393d103063234e8bc28"
   }
 }
