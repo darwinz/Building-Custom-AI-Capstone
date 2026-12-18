@@ -1,0 +1,3198 @@
+{
+  "definition": "recall@k = share of questions whose required source IDs are ALL in the top k hits (RiskLens all-required-sources rule; duplicates never count twice)",
+  "set": "gold",
+  "tables": {
+    "A0_retrieve_v0": {
+      "recall@1": 0.75,
+      "recall@2": 0.9166666666666666,
+      "recall@4": 0.9583333333333334,
+      "recall@8": 0.9583333333333334
+    },
+    "A1_dense_prefix": {
+      "recall@1": 0.75,
+      "recall@2": 0.9166666666666666,
+      "recall@4": 0.9583333333333334,
+      "recall@8": 1.0
+    },
+    "A2_hybrid_rrf": {
+      "recall@1": 0.75,
+      "recall@2": 0.9166666666666666,
+      "recall@4": 1.0,
+      "recall@8": 1.0
+    }
+  },
+  "per_question": {
+    "A0_retrieve_v0": [
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "review_055"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_069"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_104",
+          "review_030"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "review_030",
+          "review_118"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_094"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_065"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_088",
+          "review_039"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_080"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_103",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_112"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 4,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "review_003",
+          "review_020"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019",
+          "review_113",
+          "review_092"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_100",
+          "review_075"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_054",
+          "review_103"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_100",
+          "review_003"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117",
+          "review_066",
+          "review_046"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115",
+          "review_032",
+          "review_107"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_069",
+          "review_023",
+          "review_107"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_099",
+          "review_016"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_080"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093",
+          "review_047",
+          "review_000"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099",
+          "review_088",
+          "review_035"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_104",
+          "review_030",
+          "review_118",
+          "review_023",
+          "review_107",
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "review_030",
+          "review_118",
+          "review_092",
+          "review_079",
+          "auth_parts_catalog",
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_094",
+          "review_088",
+          "review_111",
+          "review_080",
+          "review_034"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_065",
+          "review_052",
+          "review_103",
+          "review_114",
+          "review_030"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061",
+          "spec_toaster",
+          "review_088",
+          "review_020",
+          "review_099"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_088",
+          "review_039",
+          "review_020",
+          "review_035",
+          "review_003",
+          "review_069"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_080",
+          "review_052",
+          "spec_blender",
+          "review_093",
+          "review_042"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_020",
+          "spec_toaster",
+          "review_054"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_103",
+          "spec_kettle",
+          "spec_toaster",
+          "review_106",
+          "review_062",
+          "review_107"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_112",
+          "review_088",
+          "review_020",
+          "review_090",
+          "review_080"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 8,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "review_003",
+          "review_020",
+          "review_039",
+          "review_035",
+          "review_099",
+          "review_016"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "spec_blender",
+          "review_052",
+          "review_103"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "policy_returns",
+          "review_088",
+          "review_020",
+          "review_035",
+          "review_061"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019",
+          "review_113",
+          "review_092",
+          "review_052",
+          "review_100",
+          "review_010",
+          "review_020"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_100",
+          "review_075",
+          "review_019",
+          "review_085",
+          "review_004",
+          "review_022"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_054",
+          "review_103",
+          "review_015",
+          "review_051",
+          "review_097",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_100",
+          "review_003",
+          "review_057",
+          "review_113",
+          "review_053",
+          "review_081"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117",
+          "review_066",
+          "review_046",
+          "review_049",
+          "review_103",
+          "review_088",
+          "review_017"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115",
+          "review_032",
+          "review_107",
+          "review_016",
+          "review_039",
+          "review_088",
+          "review_003"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_069",
+          "review_023",
+          "review_107",
+          "review_004",
+          "review_115",
+          "review_003",
+          "review_067"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_099",
+          "review_016",
+          "review_115",
+          "review_094",
+          "review_018",
+          "review_095"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_080",
+          "auth_parts_catalog",
+          "review_089",
+          "review_088",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093",
+          "review_047",
+          "review_000",
+          "review_048",
+          "review_014",
+          "review_090",
+          "review_081"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099",
+          "review_088",
+          "review_035",
+          "review_061",
+          "review_089",
+          "review_018",
+          "review_115"
+        ]
+      }
+    ],
+    "A1_dense_prefix": [
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "review_055"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_104",
+          "review_030"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "review_030",
+          "review_118"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_094"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_065"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_088",
+          "review_035"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_103",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_112"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 4,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "review_003",
+          "review_020"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "spec_blender",
+          "auth_parts_catalog",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019",
+          "review_113",
+          "review_092"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_019",
+          "review_075"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_054",
+          "review_103"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_100",
+          "review_003"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117",
+          "review_066",
+          "review_088"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115",
+          "review_088",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023",
+          "review_069",
+          "review_107"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_115",
+          "review_099"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_080"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093",
+          "review_048",
+          "review_047"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099",
+          "review_088",
+          "review_035"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_104",
+          "review_030",
+          "review_118",
+          "review_023",
+          "review_092",
+          "review_020"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "review_030",
+          "review_118",
+          "review_019",
+          "review_043",
+          "review_092",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_094",
+          "review_088",
+          "review_117",
+          "review_034",
+          "review_105"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_065",
+          "review_114",
+          "spec_kettle",
+          "auth_service_bulletin_sb07",
+          "review_040"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061",
+          "spec_toaster",
+          "review_088",
+          "review_085",
+          "review_020"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_088",
+          "review_035",
+          "review_020",
+          "review_039",
+          "review_003",
+          "review_069"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "spec_blender",
+          "review_052",
+          "review_093",
+          "review_042",
+          "review_080"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_054",
+          "review_112",
+          "review_099"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_103",
+          "spec_kettle",
+          "spec_toaster",
+          "review_106",
+          "review_062",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_112",
+          "review_088",
+          "review_093",
+          "review_117",
+          "review_020"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "review_003",
+          "review_020",
+          "review_035",
+          "review_016",
+          "auth_service_bulletin_sb07",
+          "review_099"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "spec_blender",
+          "review_052",
+          "review_106"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "spec_blender",
+          "auth_parts_catalog",
+          "policy_returns",
+          "review_088",
+          "review_035",
+          "spec_toaster",
+          "review_020"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_019",
+          "review_113",
+          "review_092",
+          "review_010",
+          "review_052",
+          "review_022",
+          "review_007"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_019",
+          "review_075",
+          "review_100",
+          "review_022",
+          "review_010",
+          "review_085"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_054",
+          "review_103",
+          "review_015",
+          "review_051",
+          "review_097",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_100",
+          "review_003",
+          "review_057",
+          "review_113",
+          "review_053",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_117",
+          "review_066",
+          "review_088",
+          "review_049",
+          "review_065",
+          "review_046",
+          "review_070"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_115",
+          "review_088",
+          "review_016",
+          "review_032",
+          "review_003",
+          "review_107",
+          "review_061"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023",
+          "review_069",
+          "review_107",
+          "review_004",
+          "review_005",
+          "review_067",
+          "review_098"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_115",
+          "review_099",
+          "review_094",
+          "review_016",
+          "review_119",
+          "review_018"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_080",
+          "auth_parts_catalog",
+          "review_088",
+          "review_089",
+          "review_099"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_093",
+          "review_048",
+          "review_047",
+          "review_000",
+          "review_057",
+          "review_090",
+          "review_015"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_099",
+          "review_088",
+          "review_035",
+          "review_112",
+          "review_018",
+          "review_089",
+          "review_105"
+        ]
+      }
+    ],
+    "A2_hybrid_rrf": [
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 1,
+        "all_required_found": false,
+        "hit_sources": [
+          "review_055"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 1,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 2,
+        "all_required_found": false,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_010"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_049"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_052"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_015"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 2,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_088"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_092",
+          "review_101"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "policy_returns",
+          "review_019"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_034"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_117"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_020",
+          "review_003"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_093"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_085"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_009",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "auth_service_bulletin_sb07",
+          "review_099"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "spec_blender"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "policy_returns",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_010",
+          "review_092",
+          "review_019"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_019",
+          "review_075"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_008",
+          "review_103"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_057",
+          "review_093"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_049",
+          "review_066",
+          "review_065"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_052",
+          "review_088",
+          "review_070"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023",
+          "review_017",
+          "spec_kettle"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_094",
+          "review_018"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_088"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_015",
+          "review_093",
+          "review_038"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 4,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_088",
+          "review_018",
+          "review_061"
+        ]
+      },
+      {
+        "q": "What is the capacity of the KT-2000 electric kettle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "policy_returns",
+          "review_092",
+          "review_101",
+          "review_019",
+          "review_114",
+          "review_028",
+          "review_052"
+        ]
+      },
+      {
+        "q": "What material is the KT-2000 kettle's body made of?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "review_040",
+          "policy_returns",
+          "review_019",
+          "review_043",
+          "auth_service_bulletin_sb07",
+          "review_030",
+          "review_092"
+        ]
+      },
+      {
+        "q": "When was the TS-400 toaster's lever mechanism revised, and why?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_toaster",
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "review_034",
+          "review_095",
+          "review_052",
+          "review_023",
+          "review_111"
+        ]
+      },
+      {
+        "q": "Up to what temperature is the BL-900 blender jar dishwasher safe?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "review_063",
+          "review_042",
+          "review_117",
+          "review_065",
+          "review_101",
+          "review_092",
+          "policy_returns"
+        ]
+      },
+      {
+        "q": "Within how many days can a defective unit be returned for a full refund?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_039",
+          "review_061",
+          "review_107",
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "review_085"
+        ]
+      },
+      {
+        "q": "Which kinds of damage does the return policy exclude?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "review_016",
+          "review_020",
+          "review_003",
+          "review_039",
+          "review_098",
+          "review_110",
+          "review_102"
+        ]
+      },
+      {
+        "q": "Which form do owners use to request the free toaster lever kit under service bulletin SB-07?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "review_093",
+          "review_035",
+          "review_018",
+          "review_062",
+          "review_065"
+        ]
+      },
+      {
+        "q": "How quickly do RiskLens replacement kits ship?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "policy_returns",
+          "review_085",
+          "review_035",
+          "review_054",
+          "review_090",
+          "review_014"
+        ]
+      },
+      {
+        "q": "How often should the lid seal on the BL-900 blender be replaced?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "review_009",
+          "spec_kettle",
+          "policy_returns",
+          "review_039",
+          "review_004",
+          "review_006"
+        ]
+      },
+      {
+        "q": "What replacement part does RiskLens send for a TS-400 toaster built before the 2023-06 lever revision, and what does the owner pay?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "auth_service_bulletin_sb07",
+          "auth_parts_catalog",
+          "spec_toaster",
+          "policy_returns",
+          "review_020",
+          "review_112",
+          "review_052",
+          "review_110"
+        ]
+      },
+      {
+        "q": "Would a KT-2000 kettle damaged by limescale from skipped descaling qualify for a refund or warranty repair?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "policy_returns",
+          "spec_kettle",
+          "auth_service_bulletin_sb07",
+          "review_099",
+          "review_039",
+          "review_095",
+          "spec_blender",
+          "spec_toaster"
+        ]
+      },
+      {
+        "q": "How often should the hinge pin on the KT-2000 kettle's lid be inspected?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_kettle",
+          "auth_parts_catalog",
+          "auth_service_bulletin_sb07",
+          "spec_blender",
+          "policy_returns",
+          "review_012",
+          "review_009",
+          "review_087"
+        ]
+      },
+      {
+        "q": "If a BL-900 blender's motor fails ten months after purchase, what remedy does RiskLens offer?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "spec_blender",
+          "auth_parts_catalog",
+          "policy_returns",
+          "auth_service_bulletin_sb07",
+          "review_095",
+          "review_052",
+          "spec_toaster",
+          "review_103"
+        ]
+      },
+      {
+        "q": "Which Keurig model did a reviewer say the reusable filter would not close properly in?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_003",
+          "review_010",
+          "review_092",
+          "review_019",
+          "review_113",
+          "review_022",
+          "review_009",
+          "review_020"
+        ]
+      },
+      {
+        "q": "What did a reviewer have to remove from their B40 Keurig before the reusable filter would fit?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_113",
+          "review_003",
+          "review_019",
+          "review_075",
+          "review_052",
+          "review_092",
+          "review_085",
+          "review_087"
+        ]
+      },
+      {
+        "q": "According to the reviewer who compared Waterdrop with other brands, how long does one Waterdrop filter last?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_048",
+          "review_047",
+          "review_008",
+          "review_103",
+          "review_054",
+          "review_038",
+          "review_116",
+          "review_015"
+        ]
+      },
+      {
+        "q": "Which Samsung filter number did a reviewer's replacement claim to match, even though it would not lock in place?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_085",
+          "review_054",
+          "review_057",
+          "review_093",
+          "review_003",
+          "review_053",
+          "review_116",
+          "review_022"
+        ]
+      },
+      {
+        "q": "Why does a reviewer advise against cleaning the replacement parts in the dishwasher on the heat-dry cycle?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_042",
+          "review_049",
+          "review_066",
+          "review_065",
+          "review_117",
+          "review_070",
+          "review_088",
+          "review_033"
+        ]
+      },
+      {
+        "q": "What limitation did a reviewer find in the hygrometer's dry/normal/wet display?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_069",
+          "review_052",
+          "review_088",
+          "review_070",
+          "review_003",
+          "review_108",
+          "review_089",
+          "review_078"
+        ]
+      },
+      {
+        "q": "Why could a camper owner not use the electric stove they bought off grid?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_083",
+          "review_023",
+          "review_017",
+          "spec_kettle",
+          "review_102",
+          "review_107",
+          "review_040",
+          "review_115"
+        ]
+      },
+      {
+        "q": "What did the Panda dryer's service department do for the customer whose dryer broke within a year?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_035",
+          "review_088",
+          "review_094",
+          "review_018",
+          "review_099",
+          "review_115",
+          "review_096",
+          "auth_service_bulletin_sb07"
+        ]
+      },
+      {
+        "q": "According to the reviewer who replaced an oven bake element themselves, how much did repair professionals want just to come out?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_055",
+          "review_111",
+          "review_112",
+          "review_088",
+          "review_099",
+          "review_080",
+          "review_061",
+          "review_004"
+        ]
+      },
+      {
+        "q": "How long do the cheaper replacement Samsung refrigerator filters last, and what do they cost, for the reviewer who used to buy them at Lowe's?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_054",
+          "review_015",
+          "review_093",
+          "review_038",
+          "review_056",
+          "review_041",
+          "review_085",
+          "review_113"
+        ]
+      },
+      {
+        "q": "Which part did a reviewer replace to get their Kenmore dryer working again?",
+        "k": 8,
+        "all_required_found": true,
+        "hit_sources": [
+          "review_094",
+          "review_088",
+          "review_018",
+          "review_061",
+          "review_055",
+          "auth_parts_catalog",
+          "review_115",
+          "review_112"
+        ]
+      }
+    ]
+  },
+  "latency": {
+    "A0_retrieve_v0": {
+      "median_s_per_query": 0.04550573433334648,
+      "n_questions": 24,
+      "batch": {
+        "n_runs": 6,
+        "mean_s": 1.0631413246668064,
+        "p50_s": 1.0921376240003156,
+        "p95_s": 1.1617271532500126,
+        "percentile_method": "linear",
+        "sample_limit": "Descriptive sample percentiles, not a production SLA",
+        "observations_s": [
+          0.7973062529999879,
+          1.1390469110001504,
+          1.0906015410000691,
+          1.088932302000103,
+          1.093673707000562,
+          1.1692872339999667
+        ],
+        "warmups": 1
+      }
+    },
+    "A1_dense_prefix": {
+      "median_s_per_query": 0.038616583395840585,
+      "n_questions": 24,
+      "batch": {
+        "n_runs": 6,
+        "mean_s": 0.9265475078333717,
+        "p50_s": 0.926798001500174,
+        "p95_s": 0.9567426049998176,
+        "percentile_method": "linear",
+        "sample_limit": "Descriptive sample percentiles, not a production SLA",
+        "observations_s": [
+          0.9311767810004312,
+          0.9321038090001821,
+          0.964955536999696,
+          0.9125717799997801,
+          0.9224192219999168,
+          0.8960579180002242
+        ],
+        "warmups": 1
+      }
+    },
+    "A2_hybrid_rrf": {
+      "median_s_per_query": 0.04049063597915392,
+      "n_questions": 24,
+      "batch": {
+        "n_runs": 6,
+        "mean_s": 0.9789399680000012,
+        "p50_s": 0.9717752634996941,
+        "p95_s": 1.026178491499877,
+        "percentile_method": "linear",
+        "sample_limit": "Descriptive sample percentiles, not a production SLA",
+        "observations_s": [
+          1.0330233539998517,
+          0.9682903779994376,
+          1.0056439039999532,
+          0.9442016450002484,
+          0.9472203780005657,
+          0.9752601489999506
+        ],
+        "warmups": 1
+      }
+    }
+  },
+  "decision": {
+    "verdict": "adopt",
+    "arm": "hybrid_rrf",
+    "reason": "recall@4 0.958 -> 1.000 (+1 questions of 24); median latency 0.039 s -> 0.040 s per query. Rule: adopt hybrid_rrf iff gold recall@4 gains >= 1 question and median latency < 0.5 s per query. Both conditions hold."
+  }
+}
