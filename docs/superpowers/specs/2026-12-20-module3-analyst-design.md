@@ -1,6 +1,6 @@
 # Module 3 · RiskLens fine-tuned Analyst: design
 
-Date: 2026-12-20 · Status: **draft, waiting for Brandon's approval** · Repo: fork `darwinz/Building-Custom-AI-Capstone`, branch `module3-analyst` (not `main`, which stays as submitted until the Module 2 grade is back)
+Date: 2026-12-20 · Status: **approved by Brandon 2026-12-20** · Repo: fork `darwinz/Building-Custom-AI-Capstone`, branch `module3-analyst` (not `main`, which stays as submitted until the Module 2 grade is back)
 
 ## Intent
 
