@@ -8,12 +8,15 @@ Subcommands:
     inputs    check the authored files, retrieve evidence, report coverage problems, write data/m3_rows.json
     trial     ask the teacher for the 10 trial reports, check them, write data/m3_trial_reports_<version>.md
     generate  ask the teacher for all 296 reports, once each; rerun after an interruption to resume
+    check     run the automatic checks, write data/m3_review_sheet.md for the reviewers (test rows first)
+    clean     apply checks, review, dedup and the test screen, then freeze everything in evidence/
 
 trial and generate need the teacher running at TEACHER_URL (llama-server on this machine).
 """
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -23,7 +26,7 @@ import risklens_support  # noqa: E402
 
 CELLS = ["# M2-PURE: bm25", "# M2-PURE: fusion", "# M2-PURE: retriever",
          "# M3-PURE: setup", "# M3-PURE: rules", "# M3-PURE: inputs",
-         "# M3-PURE: teacher", "# M3-PURE: checks"]
+         "# M3-PURE: teacher", "# M3-PURE: checks", "# M3-PURE: cleaning"]
 TEACHER_URL = "http://127.0.0.1:8081"
 BGE_ID = "BAAI/bge-small-en-v1.5"
 BGE_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
@@ -153,7 +156,75 @@ def cmd_generate(ns):
     print(f"{len(ask_teacher(ns, rows, 'teacher'))} of {len(rows)} reports saved")
 
 
-COMMANDS = {"inputs": cmd_inputs, "trial": cmd_trial, "generate": cmd_generate}
+def review_flags(report, row, own):
+    """Hints for the reviewers. A flag is not a rejection: a person or Claude decides."""
+    cited = list(dict.fromkeys(re.findall(r"\[([^\]\n]+)\]", report)))
+    allowed = own.get(row["product"], set()) | ({"policy_returns"} if row["covered"] else set())
+    flags = [f"cites {c}, which is not about this product" for c in cited if c not in allowed]
+    flags += [f"does not cite the key document {k}" for k in row["key_docs"] if k not in cited]
+    cause = report.split("**Probable cause:**")[-1].split("**Recommended action:**")[0]
+    unknown = "cannot be determined" in cause.lower()
+    if unknown and row["case"] in ("supported", "condition"):
+        flags.append("says the cause cannot be determined, but the evidence supports one")
+    if not unknown and row["case"] in ("not_established", "uncovered"):
+        flags.append("names a cause, but none was planted in the evidence")
+    return flags
+
+
+def cmd_check(ns):
+    rows, count_qwen = read(DATA / "m3_rows.json"), qwen_counter(ns)
+    own = ns["own_documents"](read(DATA / "m3_product_docs.json"))
+    records = {r["id"]: r for r in ask_teacher(ns, rows, "teacher")}
+    tally, parts, passed, flagged = {}, [], {}, 0
+    for row in sorted(rows, key=lambda r: ("test", "validation", "train").index(r["split"])):
+        record = records[row["id"]]
+        reasons = ns["check_report"](record["text"], row, count_qwen, record["finish_reason"])
+        for reason in reasons:
+            tally[reason] = tally.get(reason, 0) + 1
+        if reasons:
+            print(f"{row['id']} ({row['split']}): {', '.join(reasons)} "
+                  f"{ns['unsupported_numbers'](record['text'], row['input']) or ''}")
+            continue
+        passed[row["split"]] = passed.get(row["split"], 0) + 1
+        flags = review_flags(record["text"], row, own)
+        flagged += bool(flags)
+        facts = "\n".join(line for line in row["evidence"].split("\n") if line[2:].split(":")[0] in own.get(row["product"], ()))
+        parts.append(f"## {row['id']} · {row['split']} · {row['case']}\n\n**Note:** {row['note']}\n\n"
+                     f"**This product's documents:**\n\n{facts or '(none: no document covers this product)'}\n\n"
+                     f"**Flags:** {'; '.join(flags) or 'none'}\n\n{record['text'].strip()}\n")
+    print(f"{sum(passed.values())} of {len(rows)} pass {passed} · reasons {tally} · {flagged} flagged for a closer look")
+    (DATA / "m3_review_sheet.md").write_text("\n---\n\n".join(parts), encoding="utf-8")
+
+
+def cmd_clean(ns):
+    """data/m3_review.json holds {"claude": [...], "brandon": [...]}; Brandon's decision wins where both exist."""
+    docs, scenarios, rows = (read(DATA / f"m3_{n}.json") for n in ("product_docs", "scenarios", "rows"))
+    review, teacher, embedder = read(DATA / "m3_review.json"), read(DATA / "m3_teacher.json"), load_embedder()
+    records = ask_teacher(ns, rows, "teacher")
+    final = list({d["id"]: d for d in [*review["claude"], *review["brandon"]]}.values())
+    encode = lambda texts: embedder.encode(texts, normalize_embeddings=True)
+    result = ns["clean_dataset"](rows, records, final, encode, qwen_counter(ns))
+    card = ns["build_card"](result, {
+        "teacher_model": teacher["model"], "teacher_settings": teacher["settings"],
+        "prompt_version": ns["PROMPT_VERSION"], "embedder": f"{BGE_ID} @ {BGE_REVISION}",
+        "n_products": len({s["product"] for s in scenarios}), "n_trimmed": sum(r["n_trimmed"] > 0 for r in rows)})
+    print(json.dumps(result["counts"], indent=1))
+    print(f"maximum cosine: train-test {result['max_train_test']:.4f}, train-validation {result['max_train_validation']:.4f}")
+    out = ROOT / "evidence"
+    if (out / "analyst_data_split_v1.json").exists():
+        raise SystemExit("The split is already frozen. Nothing was written.")
+    write(out / "m3_product_docs_v1.json", docs)
+    write(out / "m3_scenarios_v1.json", {"scenarios": scenarios, "trial": read(DATA / "m3_trial_scenarios.json"),
+                                         "rewordings": read(DATA / "m3_rewording_log.json")})
+    write(out / "m3_teacher_raw_v1.json", {"teacher": teacher, "prompt_version": ns["PROMPT_VERSION"],
+                                           "prompt": ns["teacher_messages"]("<make_input text>"), "records": records})
+    write(out / "m3_data_review_v1.json", review)
+    write(out / "m3_cleaning_v1.json", {k: v for k, v in result.items() if k != "split"})
+    ns["freeze_record"](out / "analyst_data_split_v1.json", result["split"])
+    ns["freeze_record"](out / "m3_dataset_card_v1.json", card)
+
+
+COMMANDS = {"inputs": cmd_inputs, "trial": cmd_trial, "generate": cmd_generate, "check": cmd_check, "clean": cmd_clean}
 
 
 def main():

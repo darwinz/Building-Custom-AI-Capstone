@@ -447,3 +447,158 @@ def test_generate_resumes(tmp_path):
     assert calls == ["c"]
     assert records == [{"id": "a", "text": "A"}, {"id": "b", "text": "B"}, {"id": "c", "text": "C"}]
     assert [json.loads(line)["id"] for line in out.read_text().splitlines()] == ["a", "b", "c"]
+
+
+# ---- Task 5: cleaning, split and card ----------------------------------------------
+import numpy as np
+
+CLEANING = ("setup", "rules", "inputs", "checks", "cleaning")
+CARD_KEYS = {"teacher_model", "teacher_revision_and_settings", "embedding_model_revision_and_method",
+             "frozen_split_record", "generation_strategy", "n_raw", "dedup_threshold", "n_after_dedup",
+             "n_dropped_decontamination", "max_train_test_similarity", "n_train", "n_test"}
+
+
+def _tilt(cosine):
+    """A unit vector with exactly this cosine to (1, 0)."""
+    return [cosine, (1 - cosine ** 2) ** 0.5]
+
+
+def test_load_frozen_checks_the_hash(tmp_path):
+    load = pure_namespace("setup")["load_frozen"]
+    path = tmp_path / "x.json"
+    risklens_support.freeze_record(path, {"a": 1})
+    assert load(path) == {"a": 1}
+    path.write_text(path.read_text().replace('"a": 1', '"a": 2'))
+    with pytest.raises(ValueError):
+        load(path)
+
+
+def test_dedup_keeps_first_and_uses_strict_limit():
+    dedup = pure_namespace(*CLEANING)["dedup_within"]
+    rows = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
+    kept, dropped = dedup(rows, np.array([[1.0, 0.0], _tilt(0.90), _tilt(0.91)]))
+    assert [r["id"] for r in kept] == ["a", "b"]  # exactly 0.90 stays
+    assert dropped[0]["id"] == "c" and dropped[0]["nearest_id"] in ("a", "b") and dropped[0]["cosine"] > 0.90
+    kept, dropped = dedup([{"id": "a"}, {"id": "c"}], np.array([[1.0, 0.0], _tilt(0.91)]))
+    assert dropped == [{"id": "c", "nearest_id": "a", "cosine": pytest.approx(0.91)}]
+
+
+def test_decontaminate_counts_test_and_validation_separately():
+    ns = pure_namespace(*CLEANING)
+    train = [{"id": "t1"}, {"id": "t2"}, {"id": "t3"}, {"id": "t4"}]
+    test, val = [{"id": "x"}], [{"id": "v"}]
+    train_vecs = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [0.70710678, 0.70710678, 0]], dtype=float)
+    test_vecs, val_vecs = np.array([[1.0, 0, 0]]), np.array([[0, 1.0, 0]])
+    before = copy.deepcopy((train, test, val))
+    kept, dropped = ns["decontaminate"](train, train_vecs, test, test_vecs, val, val_vecs)
+    assert [r["id"] for r in kept] == ["t3", "t4"] and (train, test, val) == before
+    assert [(d["id"], d["nearest_id"], d["against"]) for d in dropped] == [("t1", "x", "test"), ("t2", "v", "validation")]
+    # a row too close to both counts once, as a test drop
+    kept, dropped = ns["decontaminate"]([{"id": "t"}], np.array([[1.0, 0, 0]]), test, test_vecs, val, test_vecs)
+    assert kept == [] and [d["against"] for d in dropped] == ["test"]
+    assert ns["max_cosine"](train_vecs[2:], test_vecs) == pytest.approx(0.70710678)
+
+
+def _clean_case():
+    """Ten rows with exactly one removal at each step: checks, review, dedup, test screen, validation screen."""
+    rows, records = [], []
+    for i, split in enumerate(["train"] * 7 + ["validation"] + ["test"] * 2):
+        note = f"Cooker. part_{'abcdefghij'[i]}: Seen here; moderate."
+        rows.append({**ROW, "id": f"r{i}", "split": split, "note": note, "covered": i != 6,
+                     "case": "uncovered" if i == 6 else "supported", "input": make_input(note, EVIDENCE)})
+        records.append({"id": f"r{i}", "text": GOOD, "finish_reason": "stop"})
+    records[0]["text"] = "Here you go:\n" + GOOD
+    review = [{"id": f"r{i}", "decision": "reject" if i == 1 else "approve", "reason": "x"} for i in range(1, 10)]
+
+    def encode(texts):
+        out = np.zeros((len(texts), 10))
+        for n, text in enumerate(texts):
+            i = "abcdefghij".index(text.split("part_")[1][0])
+            full_input = text.startswith("Defect note")
+            same = {3: 2} if not full_input else {4: 8, 5: 7}  # r3 repeats r2; r4 is close to test r8, r5 to validation r7
+            out[n, same.get(i, i)] = 1.0
+        return out
+
+    return rows, records, review, encode
+
+
+def _clean(**changes):
+    rows, records, review, encode = _clean_case()
+    args = {"min_test": 2, "min_train": 2, "uncovered": (0.4, 0.6), **changes}
+    review = args.pop("review", review)
+    return pure_namespace(*CLEANING)["clean_dataset"](rows, args.pop("records", records), review, encode, WORDS, **args)
+
+
+def test_clean_dataset_order_and_counts():
+    result = _clean()
+    assert {k: [r["id"] for r in v] for k, v in result["split"].items()} == {
+        "train": ["r2", "r6"], "validation": ["r7"], "test": ["r8", "r9"]}
+    assert result["removed"]["automatic"] == [{"id": "r0", "reasons": ["preamble"]}]
+    assert result["removed"]["review"] == [{"id": "r1", "reason": "x"}]
+    assert [d["id"] for d in result["removed"]["dedup"]] == ["r3"]
+    assert [(d["id"], d["against"]) for d in result["removed"]["decontamination"]] == [("r4", "test"), ("r5", "validation")]
+    assert result["counts"] == {"n_raw": 10, "n_failed_checks": 1, "n_rejected_in_review": 1, "n_duplicates": 1,
+                                "n_after_dedup": 7, "n_dropped_decontamination": 1, "n_dropped_near_validation": 1,
+                                "n_train": 2, "n_validation": 1, "n_test": 2}
+    assert result["max_train_test"] == 0.0 and result["max_train_validation"] == 0.0
+    assert result["split"]["test"][0]["output"] == GOOD
+
+
+def test_reconcile_catches_missing_row():
+    ns, counts = pure_namespace(*CLEANING), _clean()["counts"]
+    ns["reconcile"](counts)
+    for key in ("n_after_dedup", "n_train", "n_failed_checks"):
+        with pytest.raises(ValueError):
+            ns["reconcile"]({**counts, key: counts[key] - 1})
+
+
+@pytest.mark.parametrize("change, word", [({"min_test": 3}, "test"), ({"min_train": 3}, "training"),
+                                          ({"uncovered": (0.15, 0.25)}, "uncovered")])
+def test_clean_dataset_stops_when_sizes_are_wrong(change, word):
+    with pytest.raises(ValueError, match=word):
+        _clean(**change)
+
+
+def test_review_must_cover_every_candidate():
+    _, records, review, _ = _clean_case()
+    with pytest.raises(ValueError, match="r9"):
+        _clean(review=review[:-1])
+    with pytest.raises(ValueError, match="decision"):
+        _clean(review=[{**review[0], "decision": "maybe"}, *review[1:]])
+    with pytest.raises(ValueError, match="r9"):
+        _clean(records=records[:-1])
+
+
+PROVENANCE = {"teacher_model": "Teacher", "teacher_settings": "rev 1, temperature 0.15", "prompt_version": "m3_p1",
+              "embedder": "bge @ rev", "n_products": 39, "n_trimmed": 12}
+
+
+def test_card_has_exact_given_keys_and_no_none():
+    card = pure_namespace(*CLEANING)["build_card"](_clean(), PROVENANCE)
+    assert set(card) == CARD_KEYS and all(v is not None for v in card.values())
+    assert card["n_raw"] == 10 and card["n_after_dedup"] == 7 and card["n_dropped_decontamination"] == 1
+    assert card["dedup_threshold"] == 0.90 and card["max_train_test_similarity"] == 0.0
+    assert "Claude" in card["generation_strategy"] and "1 validation" in card["frozen_split_record"]
+    json.dumps(card, allow_nan=False)
+
+
+def test_split_rows_work_with_given_helpers():
+    for rows in _clean()["split"].values():
+        for r in rows:
+            assert split_input(r) == (r["note"], r["evidence"]) and format_ok(r["output"])
+
+
+def test_review_flags():
+    flags = _m3_data().review_flags
+    own = {"cooker": {"m3_a", "m3_b"}}
+    row = {**ROW, "product": "cooker", "case": "supported", "key_docs": ["m3_b"]}
+    assert flags(GOOD, row, own) == []
+    assert flags(GOOD.replace("[m3_b]", "[review_001]"), row, own) == [
+        "cites review_001, which is not about this product", "does not cite the key document m3_b"]
+    unknown = GOOD.replace("The load probably went over 15 kg [m3_a].", "Cannot be determined from this evidence.")
+    assert flags(unknown, row, own) == ["says the cause cannot be determined, but the evidence supports one"]
+    assert flags(GOOD, {**row, "case": "not_established", "key_docs": []}, own) == [
+        "names a cause, but none was planted in the evidence"]
+    assert flags(GOOD, {**row, "product": "mug", "case": "uncovered", "covered": False, "key_docs": []}, own) == [
+        "cites m3_a, which is not about this product", "cites m3_b, which is not about this product",
+        "names a cause, but none was planted in the evidence"]
