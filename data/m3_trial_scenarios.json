@@ -1,0 +1,134 @@
+[
+ {
+  "id": "trial-01",
+  "product": "kettle",
+  "product_type": "Kettle",
+  "split": "train",
+  "covered": true,
+  "case": "condition",
+  "defect": "limescale_walls",
+  "severity": "minor",
+  "note": "Kettle. limescale_walls: Limescale build-up covers the inside wall of the kettle; minor.",
+  "key_docs": [
+   "auth_service_bulletin_sb07"
+  ]
+ },
+ {
+  "id": "trial-02",
+  "product": "steam_iron",
+  "product_type": "Steam iron",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "dark_drip_stain",
+  "severity": "moderate",
+  "note": "Steam iron. dark_drip_stain: Dark brown spots have dried on the steam vents; moderate.",
+  "key_docs": [
+   "m3_steam_iron_service"
+  ]
+ },
+ {
+  "id": "trial-03",
+  "product": "headphones",
+  "product_type": "Wireless headphones",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "worn_cushion_skin",
+  "severity": "minor",
+  "note": "Wireless headphones. worn_cushion_skin: The skin on one ear cushion has broken down and sheds black bits; minor.",
+  "key_docs": [
+   "m3_headphones_service"
+  ]
+ },
+ {
+  "id": "trial-04",
+  "product": "microwave_oven",
+  "product_type": "Microwave oven",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "greasy_side_cover",
+  "severity": "severe",
+  "note": "Microwave oven. greasy_side_cover: The cover on the right wall is thick with grease and has a burnt spot; severe.",
+  "key_docs": [
+   "m3_microwave_oven_service"
+  ]
+ },
+ {
+  "id": "trial-05",
+  "product": "treadmill",
+  "product_type": "Treadmill",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "frayed_belt_edge",
+  "severity": null,
+  "note": "Treadmill. frayed_belt_edge: One edge of the belt is frayed where it rubs the rail.",
+  "key_docs": [
+   "m3_treadmill_service"
+  ]
+ },
+ {
+  "id": "trial-06",
+  "product": "pressure_cooker",
+  "product_type": "Pressure cooker",
+  "split": "train",
+  "covered": true,
+  "case": "condition",
+  "defect": "twisted_lid_tab",
+  "severity": "severe",
+  "note": "Pressure cooker. twisted_lid_tab: A locking tab is twisted and the lid shows pry marks; severe.",
+  "key_docs": [
+   "m3_pressure_cooker_service"
+  ]
+ },
+ {
+  "id": "trial-07",
+  "product": "coffee_maker",
+  "product_type": "Coffee maker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "split_water_window",
+  "severity": "moderate",
+  "note": "Coffee maker. split_water_window: The clear water-level window has split; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "trial-08",
+  "product": "cordless_drill",
+  "product_type": "Cordless drill",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dark_work_light",
+  "severity": "minor",
+  "note": "Cordless drill. dark_work_light: The small work light under the chuck is dark; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "trial-09",
+  "product": "umbrella",
+  "product_type": "Umbrella",
+  "split": "train",
+  "covered": false,
+  "case": "uncovered",
+  "defect": "cracked_grip",
+  "severity": "moderate",
+  "note": "Umbrella. cracked_grip: The wooden grip has split along the grain; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "trial-10",
+  "product": "backpack",
+  "product_type": "Backpack",
+  "split": "train",
+  "covered": false,
+  "case": "uncovered",
+  "defect": "torn_mesh_pocket",
+  "severity": "minor",
+  "note": "Backpack. torn_mesh_pocket: The side mesh pocket has a hole; minor.",
+  "key_docs": []
+ }
+]

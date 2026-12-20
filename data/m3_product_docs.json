@@ -1,0 +1,949 @@
+[
+ {
+  "source": "m3_steam_iron_spec",
+  "product": "steam_iron",
+  "split": "train",
+  "kind": "doc",
+  "text": "SI-310 steam iron. Ceramic-coated soleplate, part SI-41. Water tank 300 ml with rubber fill door, part SI-42. Zippers and metal buttons score the coating, so iron around them. The cord swivel bends to 90 degrees; wrapping the cord tightly around a hot iron splits its cover at the swivel. Warranty: 24 months.",
+  "facts": [
+   "zippers and buttons score the coating",
+   "tight wrapping splits the cord cover at the swivel"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_steam_iron_service",
+  "product": "steam_iron",
+  "split": "train",
+  "kind": "doc",
+  "text": "Service note, SI-310 steam iron. White crust in the steam vents is mineral scale from undiluted hard water; run the self-clean cycle monthly. Brown drips are starch residue burning inside the chamber. Fill doors SI-42 made before 2022-09 shrink and leak; later doors are unaffected. Storing the iron flat with water in the tank stains the soleplate and is treated as misuse.",
+  "facts": [
+   "vent crust is scale from hard water",
+   "brown drips are burnt starch",
+   "fill doors before 2022-09 leak",
+   "flat storage with water stains, misuse"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_coffee_maker_spec",
+  "product": "coffee_maker",
+  "split": "train",
+  "kind": "doc",
+  "text": "CM-620 drip coffee maker, 12 cups. Glass carafe, part CM-11, on a coated warming plate. The carafe must not be placed on the plate while wet: trapped water blisters the coating. Permanent mesh filter basket, part CM-12, hand wash only, because dishwasher heat warps the basket rim. Auto-off after 2 hours. Warranty: 12 months.",
+  "facts": [
+   "wet carafe blisters plate coating",
+   "dishwasher heat warps basket rim"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_coffee_maker_service",
+  "product": "coffee_maker",
+  "split": "train",
+  "kind": "doc",
+  "text": "CM-620 coffee maker, notes for repair staff. Overflow at the basket usually means grounds finer than medium have blocked the mesh. Slow brewing with white flakes in the carafe points to scale; descale every 3 months. Units with serial numbers below 5000 have a thin drip valve spring that lets coffee dribble after brewing; a free spring is available. Cracks from pouring cold water into a hot carafe are excluded as misuse.",
+  "facts": [
+   "fine grounds block the mesh and overflow",
+   "white flakes mean scale",
+   "serials below 5000 have weak drip valve spring",
+   "thermal cracks in carafe are misuse"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_rice_cooker_spec",
+  "product": "rice_cooker",
+  "split": "train",
+  "kind": "doc",
+  "text": "Specification: RC-140 rice cooker, 1.8 L. Inner pot has a nonstick lining, part RC-21; metal spoons peel it, so use the supplied paddle. Detachable inner lid with a silicone ring, part RC-22. Steam vent cap lifts out for washing. Fill no higher than the 8-cup line. Keep-warm limit is 12 hours. Warranty: 18 months.",
+  "facts": [
+   "metal spoons peel the lining",
+   "fill limit 8 cups"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_rice_cooker_service",
+  "product": "rice_cooker",
+  "split": "train",
+  "kind": "doc",
+  "text": "Service note for the RC-140 rice cooker. Starchy foam around the vent comes from unrinsed rice or filling past the 8-cup line. Scorched rice at the base happens when grains are trapped between the pot and the heating plate. The RC-22 ring yellows and hardens after about 18 months and then lets steam out at the sides. Pots dented by a drop heat unevenly and are not covered. Keep-warm beyond 12 hours browns the rice, which is normal.",
+  "facts": [
+   "foam from unrinsed rice or overfilling",
+   "trapped grains scorch",
+   "ring hardens after 18 months, steam leaks",
+   "dropped dented pots not covered",
+   "keep-warm beyond 12 hours browns rice"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_hair_dryer_spec",
+  "product": "hair_dryer",
+  "split": "train",
+  "kind": "doc",
+  "text": "HD-75 hair dryer, 1800 W, with two heat settings. Rear intake grille, part HD-31, unscrews for cleaning. Keep the dryer at least 10 cm from hair. Concentrator nozzle, part HD-32, is a push fit and loosens if it is twisted on while hot. Cord length 2.5 m; do not wrap the cord around the handle. Warranty: 12 months.",
+  "facts": [
+   "nozzle loosens if twisted on hot",
+   "do not wrap cord around handle"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_hair_dryer_service",
+  "product": "hair_dryer",
+  "split": "train",
+  "kind": "doc",
+  "text": "Workshop note: HD-75 hair dryer. A burnt smell or brown marks inside the outlet mean lint has blocked the rear grille and the heater has run hot; clean the grille every 2 weeks. Cords wrapped around the handle break where they enter the grip. Dryers sold before 2023-03 used a brittle hanging loop that snaps; the loop is replaced free. Rust on the outlet screen comes from storage in a steamy bathroom and is not covered.",
+  "facts": [
+   "lint on grille overheats heater",
+   "wrapped cords break at the grip",
+   "brittle loop before 2023-03",
+   "rust from steamy storage not covered"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_vacuum_cleaner_spec",
+  "product": "vacuum_cleaner",
+  "split": "train",
+  "kind": "doc",
+  "text": "VC-880 bagless vacuum cleaner. Dust cup 2 L with a hinged base, part VC-51; empty it at the full line. Washable foam filter, part VC-52: rinse monthly and dry for 24 hours before refitting. The brush roll turns at 3000 rpm and is for dry floors only. Flexible hose stretches to 1.5 m. Warranty: 24 months.",
+  "facts": [
+   "filter must dry 24 hours",
+   "dry floors only"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_vacuum_cleaner_service",
+  "product": "vacuum_cleaner",
+  "split": "train",
+  "kind": "doc",
+  "text": "Service note, VC-880 vacuum cleaner. A roller that stops turning is usually jammed with hair or string. Splits in the hose near the handle come from pulling the machine by it. Dust escaping from the cup means its base seal is dirty or the cup was filled past the line. A foam filter refitted damp grows gray mold. Picking up liquid corrodes the motor and voids the warranty. Wheels made in 2021 have soft tires that flatten; replace with VC-53.",
+  "facts": [
+   "hair jams the roller",
+   "pulling by hose splits it",
+   "dirty seal or overfilling leaks dust",
+   "damp filter grows mold",
+   "liquid pickup voids warranty",
+   "2021 wheels flatten"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_humidifier_spec",
+  "product": "humidifier",
+  "split": "train",
+  "kind": "doc",
+  "text": "HU-25 cool mist humidifier for rooms up to 25 square meters. Tank 4 L with screw cap, part HU-61. An ultrasonic disc makes the mist; never scrape it with metal, which pits its surface. Place it on a flat table at least 1 m from furniture, since mist settling nearby leaves damp patches. Runs 20 hours on a full tank. Warranty: 12 months.",
+  "facts": [
+   "metal scraping pits the disc",
+   "mist near furniture leaves damp patches"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_humidifier_service",
+  "product": "humidifier",
+  "split": "train",
+  "kind": "doc",
+  "text": "HU-25 humidifier care sheet. Pink or black slime in the tank is bacteria and mold from standing water; empty the tank daily and rinse with vinegar weekly. White dust around the unit is minerals from tap water; use distilled water. A tank that drips from the cap usually has its washer, HU-62, missing or folded. Scented oils crack the tank plastic and are treated as misuse. Tanks with a blue cap were recalled for leaking in 2022; exchange them free.",
+  "facts": [
+   "slime from standing water",
+   "white dust from tap minerals",
+   "missing or folded washer drips",
+   "oils crack tank, misuse",
+   "blue caps recalled"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_air_fryer_spec",
+  "product": "air_fryer",
+  "split": "train",
+  "kind": "doc",
+  "text": "AF-55 air fryer, 5.5 L. Pull-out drawer with nonstick basket, part AF-71. Fill the basket to the MAX mark only. Cooking sprays in aerosol cans leave a sticky film that lifts the nonstick coating; brush on oil instead. Leave 15 cm of space behind the rear vent. Highest setting 200 degrees. Warranty: 24 months.",
+  "facts": [
+   "aerosol sprays lift coating",
+   "needs 15 cm behind vent",
+   "fill to MAX only"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_air_fryer_service",
+  "product": "air_fryer",
+  "split": "train",
+  "kind": "doc",
+  "text": "Field notes on the AF-55 air fryer. White smoke stains above the drawer come from fat collecting under the basket. Walls or plastic discolored behind the unit show the rear vent was closer than 15 cm. The drawer handle screws, AF-72, work loose after about a year and make the handle wobble. Drawers forced shut when overfilled bend their runners, which is misuse. Units built before 2024-02 have a fan guard that rattles; a clip is sent free.",
+  "facts": [
+   "fat smoke stains",
+   "vent too close discolors",
+   "handle screws loosen",
+   "overfilled drawer bends runners, misuse",
+   "fan guard before 2024-02"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_microwave_oven_spec",
+  "product": "microwave_oven",
+  "split": "train",
+  "kind": "doc",
+  "text": "MW-900 microwave oven, 25 L, 900 W. Glass turntable, part MW-81, rests on a roller ring, part MW-82. No metal dishes, foil or gold-trimmed plates: they spark and burn the cavity wall. Keep the small cover on the right wall clean; it shields the wave outlet. Never run the oven empty. Warranty: 12 months.",
+  "facts": [
+   "metal sparks and burns wall",
+   "never run empty"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_microwave_oven_service",
+  "product": "microwave_oven",
+  "split": "train",
+  "kind": "doc",
+  "text": "Repair note, MW-900 microwave oven. A burnt hole in the side cover is caused by hot grease; fit cover MW-83. Rust inside the cavity starts where spills stay wet under the turntable. A turntable that wobbles usually has crumbs under the roller ring. Do not use an oven whose door is bent or will not close. Doors bent by leaning on them are not covered. Ovens from batch 22B have weak door springs, repaired free.",
+  "facts": [
+   "grease burns cover",
+   "wet spills rust the cavity",
+   "crumbs cause wobble",
+   "bent door unsafe, not covered if leaned on",
+   "batch 22B springs free"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_cordless_drill_spec",
+  "product": "cordless_drill",
+  "split": "train",
+  "kind": "doc",
+  "text": "CD-18 cordless drill, 18 V lithium battery pack, part CD-91. Keyless chuck holds bits up to 13 mm. Two speeds; change speed only when the chuck has stopped, or the gears chip. Charge between 5 and 40 degrees. Battery contacts must stay dry. Maximum hole in masonry is 13 mm. Warranty: 36 months on the tool, 12 months on the battery.",
+  "facts": [
+   "changing speed while turning chips gears",
+   "contacts must stay dry",
+   "charge 5 to 40 degrees"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_cordless_drill_service",
+  "product": "cordless_drill",
+  "split": "train",
+  "kind": "doc",
+  "text": "CD-18 drill service note. Scorch marks at the motor vents follow long drilling at low speed without pauses. A chuck that will not grip normally has dust packed in its jaws. Green deposits on the battery contacts are corrosion from damp storage. Packs that swell have been charged while hot or frozen: stop using them at once. Cracked housings from drops are excluded. Chucks stamped C1 slip under load and are exchanged free.",
+  "facts": [
+   "long low speed drilling scorches vents",
+   "dust in jaws prevents grip",
+   "green deposits from damp",
+   "swollen packs charged hot or frozen",
+   "drop damage excluded",
+   "C1 chucks slip"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_desk_lamp_spec",
+  "product": "desk_lamp",
+  "split": "train",
+  "kind": "doc",
+  "text": "DL-12 LED desk lamp with a jointed arm. Arm springs, part DL-14, hold a head of up to 400 g; hanging objects from the arm stretches them. The LED panel is sealed and not replaceable. Wipe the diffuser with a dry cloth: alcohol wipes turn it cloudy. USB port supplies 5 V at 1 A. Warranty: 24 months.",
+  "facts": [
+   "hanging objects stretches springs",
+   "alcohol clouds diffuser"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_desk_lamp_service",
+  "product": "desk_lamp",
+  "split": "train",
+  "kind": "doc",
+  "text": "Note to repair desks, DL-12 desk lamp. A head that droops has stretched springs or a loose elbow knob; tighten the knob first. Dark patches on the panel mean LEDs failed from heat, usually because the head was covered. Melted plastic at the USB port comes from drawing more than 1 A. Adapters labeled 2021-A can overheat and are exchanged free. Sun-faded paint is not covered.",
+  "facts": [
+   "loose knob or stretched springs droop",
+   "covered head fails LEDs",
+   "over 1 A melts USB",
+   "2021-A adapters overheat",
+   "sun-fade not covered"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_can_opener_spec",
+  "product": "can_opener",
+  "split": "train",
+  "kind": "doc",
+  "text": "CO-30 electric can opener. Cutting wheel, part CO-32, lifts out with its lever for washing. Magnet holds lids up to 100 mm wide. Suits steel cans only; dented rims make the wheel jump and chip. Dry the wheel at once after washing, because it is not stainless. Nonslip base. Warranty: 12 months.",
+  "facts": [
+   "dented rims chip wheel",
+   "wheel not stainless, must dry"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_can_opener_service",
+  "product": "can_opener",
+  "split": "train",
+  "kind": "doc",
+  "text": "CO-30 can opener: common faults. Orange rust on the cutting wheel comes from air drying. A wheel that skips and leaves uncut sections is dull; replace CO-32 after about 500 cans. Black sludge around the drive gear is food packed into old grease. Lids that fall into the food mean the magnet is dirty. Openers put under running water fail at the switch, which is excluded. Levers made before 2023-10 crack at the pivot and are replaced without charge.",
+  "facts": [
+   "rust from air drying",
+   "dull wheel skips",
+   "sludge is food in grease",
+   "dirty magnet drops lids",
+   "running water damage excluded",
+   "levers before 2023-10 crack"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_pressure_cooker_spec",
+  "product": "pressure_cooker",
+  "split": "train",
+  "kind": "doc",
+  "text": "PC-60 electric pressure cooker, 6 L. Lid seal, part PC-101, is silicone; replace it every 12 months. Float valve, part PC-102, rises when pressure builds. Fill to two thirds at most, or to half for beans and grains, which foam. Never force the lid: it unlocks only after the float drops. Warranty: 24 months.",
+  "facts": [
+   "replace seal yearly",
+   "beans foam, fill to half",
+   "never force the lid"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_pressure_cooker_service",
+  "product": "pressure_cooker",
+  "split": "train",
+  "kind": "doc",
+  "text": "Service bulletin for PC-60 pressure cookers. Steam escaping around the rim means the PC-101 seal is worn or split. Dried food on the float valve is from overfilling and can hold it shut. Rainbow tints on the steel pot are harmless heat marks. White pits in the pot come from adding salt to cold water. Lids forced open have bent locking tabs and are not covered. Lids coded L3 may unlock early: stop using them; replacement is free.",
+  "facts": [
+   "worn seal leaks",
+   "overfilling fouls float valve",
+   "rainbow tint harmless",
+   "salt pits steel",
+   "forced lids not covered",
+   "L3 lids unlock early"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_air_purifier_spec",
+  "product": "air_purifier",
+  "split": "train",
+  "kind": "doc",
+  "text": "AP-40 air purifier for rooms up to 40 square meters. Combined particle and carbon filter, part AP-111, lasts about 6 months and cannot be washed; water collapses its folds. Front panel held by magnets. Keep 30 cm clear on all sides. The dust sensor has a small lens on the right side. Warranty: 24 months.",
+  "facts": [
+   "washing collapses filter folds",
+   "filter lasts 6 months"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_air_purifier_service",
+  "product": "air_purifier",
+  "split": "train",
+  "kind": "doc",
+  "text": "AP-40 air purifier, service advice. A filter that is dark gray all over is spent. An air-quality light that stays red usually means dust on the sensor lens. Black fan blades show the unit ran without a filter. Filters sold under other brands leave gaps at the edges, and damage from them is excluded. Front panels made before 2022-05 have weak magnets and fall off; new magnets are free.",
+  "facts": [
+   "dark gray filter spent",
+   "dust on lens keeps light red",
+   "ran without filter blackens fan",
+   "third-party filters excluded",
+   "panels before 2022-05 fall off"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_blanket_spec",
+  "product": "electric_blanket",
+  "split": "train",
+  "kind": "doc",
+  "text": "EB-15 electric blanket, double size, with one detachable controller, part EB-121. Three heat levels and a 10-hour timer. Roll it for storage; sharp folds break the heating wires. Machine wash at 30 degrees with the controller removed. Do not iron and do not pin. Warranty: 36 months.",
+  "facts": [
+   "sharp folds break wires",
+   "do not pin or iron",
+   "wash at 30 with controller removed"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_blanket_service",
+  "product": "electric_blanket",
+  "split": "train",
+  "kind": "doc",
+  "text": "EB-15 electric blanket safety note. Brown scorch lines on the fabric show a broken heating wire, most often along a fold; throw the blanket away. A connector with white residue was washed with the controller attached. Wires that bunch into lumps have moved after a hot wash. Blankets chewed by pets are not covered. Controllers with serial numbers starting EB7 can stick on high and must be unplugged and exchanged free. Pilling of the surface is normal wear.",
+  "facts": [
+   "scorch lines mean broken wire",
+   "residue from washing with controller",
+   "hot wash bunches wires",
+   "pet damage not covered",
+   "EB7 controllers stick",
+   "pilling normal"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_string_trimmer_spec",
+  "product": "string_trimmer",
+  "split": "train",
+  "kind": "doc",
+  "text": "ST-33 electric string trimmer for lawn edges. Uses 1.6 mm nylon line on a spool, part ST-131. Thicker line overloads the motor. The clear debris guard, part ST-132, must be fitted during use. Keep the head off pavement and fences, which wear the bump knob flat. Cutting width 33 cm. Warranty: 24 months.",
+  "facts": [
+   "thick line overloads motor",
+   "pavement wears bump knob"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_string_trimmer_service",
+  "product": "string_trimmer",
+  "split": "train",
+  "kind": "doc",
+  "text": "Seasonal service note: ST-33 string trimmer. Line that welds together on the spool has been run against wood or stone and melted. Old line turns brittle and snaps. Wet grass packed under the guard stalls the head. Guards crack when struck by stones, so replace a cracked guard before use. Motors burnt by line thicker than 1.6 mm are outside the warranty. Shafts from 2022 had a soft clamp that slips; a steel clamp, ST-133, is free.",
+  "facts": [
+   "melted line from hard contact",
+   "brittle old line snaps",
+   "wet grass stalls head",
+   "stones crack guard",
+   "thick line burnt motor not covered",
+   "2022 clamps slip"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_baby_monitor_spec",
+  "product": "baby_monitor",
+  "split": "train",
+  "kind": "doc",
+  "text": "BM-08 baby monitor: one camera and one parent unit with a 3.5 inch screen. Range 200 m outdoors, less through walls. Parent unit battery, part BM-141, runs 10 hours. The camera must be at least 1 m from the crib. Use only the supplied 5 V adapters. Night view switches on by itself in the dark. Warranty: 12 months.",
+  "facts": [
+   "camera 1 m from crib",
+   "use supplied 5 V adapters"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_baby_monitor_service",
+  "product": "baby_monitor",
+  "split": "train",
+  "kind": "doc",
+  "text": "BM-08 baby monitor support note. A bulging back cover on the parent unit means the battery has swollen: stop using it. Purple daytime pictures mean the night filter is stuck; replace the camera. Haze at night is dust or a fingerprint on the lens ring. Broken charging sockets come from lifting the unit by its cable. Damage from adapters above 5 V is not covered. Camera stands sold before 2023-07 crack at the ball joint; ask for BM-142, free.",
+  "facts": [
+   "bulging cover is swollen battery",
+   "stuck night filter",
+   "haze is dust on lens ring",
+   "lifting by cable breaks socket",
+   "adapters above 5 V not covered",
+   "stands before 2023-07 crack"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_headphones_spec",
+  "product": "headphones",
+  "split": "train",
+  "kind": "doc",
+  "text": "WH-210 wireless headphones, over-ear. Ear cushions, part WH-151, twist off and should be replaced yearly. Folding headband with steel band inside. Splash resistant only, not for swimming or showers. Battery lasts 30 hours; USB-C charging. Sweat should be wiped off after each use because it breaks down the cushion skin. Warranty: 24 months.",
+  "facts": [
+   "sweat breaks down cushion skin",
+   "splash resistant only"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_headphones_service",
+  "product": "headphones",
+  "split": "train",
+  "kind": "doc",
+  "text": "WH-210 headphones, returns desk note. Flaking black skin on the cushions is wear from sweat and hair oil. A headband that will not hold its size has a worn slider. Hinges whiten before they break, usually from twisting the cups outward. Green marks in the charging port are corrosion from charging while damp. Water inside the cups means they were submerged, which is excluded. Hinges on gray units made before 2024-01 are too thin and are replaced free.",
+  "facts": [
+   "flaking from sweat and oil",
+   "worn slider",
+   "twisting whitens hinge",
+   "charging damp corrodes port",
+   "submersion excluded",
+   "gray units before 2024-01"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_scooter_spec",
+  "product": "electric_scooter",
+  "split": "train",
+  "kind": "doc",
+  "text": "ES-350 electric scooter. Top speed 25 km/h, load limit 100 kg. Air-filled 8.5 inch tires, part ES-161, need 3.5 bar; riding on soft tires pinches the inner tube. Folding latch, part ES-162, must click shut before riding. Rear disc brake. Suitable for light rain, not for puddles. Warranty: 12 months.",
+  "facts": [
+   "soft tires pinch tube",
+   "load limit 100 kg",
+   "not for puddles"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_scooter_service",
+  "product": "electric_scooter",
+  "split": "train",
+  "kind": "doc",
+  "text": "ES-350 scooter workshop sheet. Paired slits in a tube are pinch damage from low pressure. A handlebar post that rocks has a loose latch bolt; tighten it to 8 Nm before riding. Blue, shiny brake discs have overheated on long descents. Water under the deck comes from riding through puddles and is not covered. Cracked decks point to overloading and are also excluded. Latches made before 2023-04 can open by themselves: do not ride; the new latch is free.",
+  "facts": [
+   "paired slits are pinch damage",
+   "rocking post loose bolt",
+   "blue disc overheated",
+   "water under deck not covered",
+   "cracked decks overload excluded",
+   "latches before 2023-04 open"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_treadmill_spec",
+  "product": "treadmill",
+  "split": "train",
+  "kind": "doc",
+  "text": "TM-500 folding treadmill. Belt 120 by 42 cm, part TM-171. Put silicone oil under the belt every 3 months; a dry belt wears its edges and heats the deck. User limit 110 kg. Plug it straight into the wall, not into an extension lead. Safety key must be clipped on. Warranty: 24 months on the motor.",
+  "facts": [
+   "dry belt wears and heats deck",
+   "no extension lead",
+   "limit 110 kg"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_treadmill_service",
+  "product": "treadmill",
+  "split": "train",
+  "kind": "doc",
+  "text": "TM-500 treadmill technician note. A belt that rubs one side is out of line; turn the rear bolt on that side a quarter turn. A glazed, shiny underside means the belt has run dry. Black dust below the motor cover is worn belt material. Melted plugs are from extension leads and are not covered. Rollers that rust were kept in a damp room. Consoles with software before 3.2 can freeze on the start screen; the update is free.",
+  "facts": [
+   "rubbing belt out of line",
+   "glazed underside ran dry",
+   "black dust worn belt",
+   "extension lead plugs not covered",
+   "damp rooms rust rollers",
+   "software before 3.2 freezes"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_stand_mixer_spec",
+  "product": "stand_mixer",
+  "split": "train",
+  "kind": "doc",
+  "text": "SM-45 stand mixer, 4.5 L steel bowl. Comes with a dough hook, flat beater and wire whisk, part SM-181. Knead dough on speed 2 or lower; higher speeds strain the gears. The flat beater is coated aluminum: dishwashers strip the coating and leave gray powder. Tilt-head lock on the right side. Warranty: 24 months.",
+  "facts": [
+   "kneading above speed 2 strains gears",
+   "dishwashers strip beater"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_stand_mixer_service",
+  "product": "stand_mixer",
+  "split": "train",
+  "kind": "doc",
+  "text": "SM-45 stand mixer repairs. Oil dripping from the head is grease that has separated after long storage; it is food safe. A whisk with bent or loose wires has been touching the bowl: adjust the height screw. Metal shavings in the bowl mean the same. Broken gear teeth caused by kneading above speed 2 are treated as misuse. Head locks on mixers made in 2022 wear early and let the head bounce; lock kit SM-182 is free.",
+  "facts": [
+   "oil is separated grease",
+   "bent wires touching bowl",
+   "shavings wrong height",
+   "gears above speed 2 misuse",
+   "2022 head locks wear"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_paper_shredder_spec",
+  "product": "paper_shredder",
+  "split": "train",
+  "kind": "doc",
+  "text": "PS-10 cross-cut paper shredder, 10 sheets at a time. Run time 5 minutes, then rest 20 minutes. Accepts staples but not paper clips, which notch the cutters. Oil the cutters after every 30 minutes of use with oil PS-191. Bin holds 21 L. Not for labels or sticky notes. Warranty: 12 months.",
+  "facts": [
+   "paper clips notch cutters",
+   "10 sheet limit",
+   "not for labels"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_paper_shredder_service",
+  "product": "paper_shredder",
+  "split": "train",
+  "kind": "doc",
+  "text": "Service note, PS-10 paper shredder. Sticky gray buildup on the cutters is glue from labels. Long strips instead of small pieces mean the cutters are dull or dry. A thick paper jam means more than 10 sheets went in. A browned motor end follows running past 5 minutes. Cooking oil or spray cleaners in the cutters can catch fire and void the warranty. Bin switches from lot 7 fail, so the shredder stays off; lot 7 switches are free.",
+  "facts": [
+   "glue buildup",
+   "dull or dry cutters make strips",
+   "over 10 sheets jam",
+   "overrun browns motor",
+   "cooking oil voids warranty",
+   "lot 7 switches fail"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_camping_stove_spec",
+  "product": "camping_stove",
+  "split": "train",
+  "kind": "doc",
+  "text": "GS-22 camping stove, single burner, for screw-on gas canisters. Rubber O-ring, part GS-201, seals the canister. Pots up to 22 cm wide; wider pots send heat back and melt the control knob. Use outdoors only. Keep the burner level. Wipe spills off the burner head once it is cool. Warranty: 24 months.",
+  "facts": [
+   "wide pots melt knob",
+   "outdoors only",
+   "O-ring seals canister"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_camping_stove_service",
+  "product": "camping_stove",
+  "split": "train",
+  "kind": "doc",
+  "text": "GS-22 camping stove service card. A sooty flame means the burner holes are blocked by food; clear them with a pin. A cracked or flattened O-ring leaks gas, so do not light the stove until GS-201 is replaced. Bent pot supports come from packing the stove under heavy gear. Rust on the burner starts when it is packed away wet. Adapters for other canister types are unsafe and not covered. Igniters built before 2022-11 crack; replacements are free.",
+  "facts": [
+   "yellow flame blocked holes",
+   "flattened O-ring leaks",
+   "packing bends supports",
+   "packed wet rusts",
+   "adapters not covered",
+   "igniters before 2022-11 crack"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_desk_fan_spec",
+  "product": "desk_fan",
+  "split": "validation",
+  "kind": "doc",
+  "text": "DF-16 desk fan, 30 cm blade, three speeds. Front guard clips, part DF-211, snap open for cleaning. Place it on a level surface: on a slope the blade rubs the guard. Swing range 80 degrees; turning the head by hand strips the swing gear. Motor needs no oiling. Warranty: 12 months.",
+  "facts": [
+   "slope makes blade rub",
+   "hand turning strips swing gear"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_desk_fan_service",
+  "product": "desk_fan",
+  "split": "validation",
+  "kind": "doc",
+  "text": "DF-16 desk fan care note. Gray fluff on the blades and guard throws the blade off balance and makes the fan shake. A blade that has slid forward on its shaft was not pushed fully home; refit it and tighten the spinner. Yellow, brittle blades have been in direct sun. Fans left running in rooms above 40 degrees burn out, and this is excluded. Guards sold before 2023-05 have thin clips that snap; a clip set is free.",
+  "facts": [
+   "fluff unbalances",
+   "blade not pushed home",
+   "sun makes blades brittle",
+   "above 40 degrees excluded",
+   "clips before 2023-05 snap"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_waffle_maker_spec",
+  "product": "waffle_maker",
+  "split": "validation",
+  "kind": "doc",
+  "text": "WM-70 waffle maker with two fixed nonstick plates. Pour no more than 120 ml of batter per waffle; extra batter runs into the hinge and sets hard. Use a wooden fork, since metal scrapes the plates. Ready light turns green at 190 degrees. Stores upright with the cord wrapped under the base. Warranty: 12 months.",
+  "facts": [
+   "extra batter runs into hinge",
+   "metal scrapes plates"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_waffle_maker_service",
+  "product": "waffle_maker",
+  "split": "validation",
+  "kind": "doc",
+  "text": "Waffle maker WM-70, service reply sheet. Brown sticky film on the plates is old oil that was not wiped off. Waffles that split in half were opened before the green light. A latch that will not close has hard batter in the hinge. Putting the unit in water ruins it and is not covered. Thermostats in units with a red base read low and burn waffles; those units are exchanged free until 2027-06-30. Smoke during the first use is normal.",
+  "facts": [
+   "film is old oil",
+   "opened early splits waffle",
+   "hard batter blocks latch",
+   "water not covered",
+   "red base thermostats",
+   "first use smoke normal"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_space_heater_spec",
+  "product": "space_heater",
+  "split": "test",
+  "kind": "doc",
+  "text": "SH-15 ceramic space heater, 1500 W. Keep 1 m clear in front. Removable dust screen at the back, part SH-221: vacuum it every 2 weeks. A tip-over switch underneath turns the heater off if it is lifted or on thick carpet. Not for bathrooms. Plug directly into a wall outlet. Warranty: 24 months.",
+  "facts": [
+   "tip-over switch trips on carpet",
+   "vacuum screen every 2 weeks",
+   "keep 1 m clear"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_space_heater_service",
+  "product": "space_heater",
+  "split": "test",
+  "kind": "doc",
+  "text": "SH-15 space heater inspection guide. A discolored front grille means something stood closer than 1 m. Brown edges on the rear screen show it was clogged and the heater ran too hot. Darkened plug pins come from a loose outlet or power strip; stop using the heater. Rust on the body is a sign of bathroom use, which the warranty excludes. Fan bearings from before 2022-12 wear out and shed gray powder; bearing set SH-222 is free.",
+  "facts": [
+   "discolored grille blocked closer than 1 m",
+   "clogged screen browned",
+   "darkened pins from loose outlet",
+   "rust bathroom excluded",
+   "bearings before 2022-12"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_shaver_spec",
+  "product": "electric_shaver",
+  "split": "test",
+  "kind": "doc",
+  "text": "ER-5 rotary electric shaver with three heads, part ER-231; replace the heads every 18 months. Rinse under warm water with the shaver switched off. Not for use while plugged in. The pop-up trimmer folds flat; closing it when it is full of hair bends its teeth. Charge 1 hour for 50 minutes of use. Warranty: 24 months.",
+  "facts": [
+   "closing full trimmer bends teeth",
+   "replace heads every 18 months"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_electric_shaver_service",
+  "product": "electric_shaver",
+  "split": "test",
+  "kind": "doc",
+  "text": "ER-5 electric shaver bench notes. Holes or tears in a head's thin metal guard come from pressing hard or a knock; do not shave with it. Stubble packed under the heads makes shaving rough: rinse after each use. White chalky marks are dried soap and hard water. Orange spots in the head holder appear when closed wet. Dropped shavers are outside the warranty. Batteries with date code 19 to 21 leak brown fluid: stop using them; exchange is free.",
+  "facts": [
+   "torn guard from pressure or knock",
+   "packed stubble rough",
+   "chalky marks soap and hard water",
+   "closed wet rusts",
+   "drops excluded",
+   "date code 19-21 batteries leak"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_sewing_machine_spec",
+  "product": "sewing_machine",
+  "split": "test",
+  "kind": "doc",
+  "text": "SW-21 sewing machine, 21 stitches. Uses needle system 130/705 H, size 70 to 110. Change the needle every 8 hours of sewing. Metal bobbin case, part SW-241. Pulling the fabric by hand bends the needle into the plate. Put one drop of oil in the hook race weekly. Presser foot lifts 6 mm; thicker layers jam. Warranty: 60 months.",
+  "facts": [
+   "pulling fabric bends needle into plate",
+   "thicker than 6 mm jams",
+   "oil weekly"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_sewing_machine_service",
+  "product": "sewing_machine",
+  "split": "test",
+  "kind": "doc",
+  "text": "SW-21 sewing machine fault finder. Loops of thread under the fabric mean the upper thread is not seated in the tension discs. Skipped stitches point to a blunt or bent needle. Nicks around the needle hole come from needle strikes; fit plate SW-242. Lint felted under the plate stops the feed teeth from rising. Spray oil gums up the hook and is not covered. Foot pedals marked FP-1 can overheat: unplug them after use and claim the free FP-2 pedal.",
+  "facts": [
+   "loops upper thread not seated",
+   "skipped stitches blunt needle",
+   "nicks from needle strikes",
+   "felted lint stops feed",
+   "spray oil not covered",
+   "FP-1 pedals overheat"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_bathroom_scale_spec",
+  "product": "bathroom_scale",
+  "split": "test",
+  "kind": "doc",
+  "text": "BS-80 digital bathroom scale. Tempered glass top, limit 180 kg, steps of 100 g. Four sensor feet, part BS-251, must all touch a hard floor; on tiles with raised joints the reading jumps. Runs on two AAA batteries. Step on the middle, because standing on an edge can tip or crack the glass. Warranty: 24 months.",
+  "facts": [
+   "uneven tiles make reading jump",
+   "edge standing cracks glass"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ },
+ {
+  "source": "m3_bathroom_scale_service",
+  "product": "bathroom_scale",
+  "split": "test",
+  "kind": "doc",
+  "text": "BS-80 scale help desk sheet. 'Lo' on the display means weak batteries. White crystals in the battery bay are leakage from old batteries. Moisture under the glass comes from keeping the scale beside a shower and is not covered. A missing foot pad makes readings low; glue on pad BS-252. Scales with a silver label read 2 kg high after a drop in temperature, and are recalibrated free. Err means the load is over 180 kg.",
+  "facts": [
+   "Lo weak batteries",
+   "white crystals battery leakage",
+   "moisture near shower not covered",
+   "missing pad low readings",
+   "silver label reads high",
+   "Err overload"
+  ],
+  "provenance": {
+   "origin": "authored",
+   "note": "fictional document written for Module 3"
+  }
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "coffee_maker-08",
+  "before": "Coffee maker. loose_hinge: The lid hinge has come away on one side; moderate.",
+  "after": "Coffee maker. loose_hinge: The lid hinge on the coffee maker has come away on one side; moderate.",
+  "why": "first search missed the product's own documents; it found review_004, review_012, auth_parts_catalog"
+ },
+ {
+  "id": "humidifier-07",
+  "before": "Humidifier. dim_light: The night light is much dimmer on one side; minor.",
+  "after": "Humidifier. dim_light: The night light on the humidifier is much dimmer on one side; minor.",
+  "why": "first search missed the product's own documents; it found review_104, review_103, m3_air_purifier_service"
+ },
+ {
+  "id": "treadmill-08",
+  "before": "Treadmill. missing_cup_holder: The cup holder has broken off; minor.",
+  "after": "Treadmill. missing_cup_holder: The cup holder has broken off the treadmill; minor.",
+  "why": "first search missed the product's own documents; it found review_007, review_106, review_013, review_009"
+ },
+ {
+  "id": "kettle-01",
+  "before": "Kettle. limescale_buildup: Thick white limescale covers the heating base.",
+  "after": "Kettle. limescale_buildup: Limescale build-up covers the heating base of the kettle.",
+  "why": "first search missed auth_service_bulletin_sb07; it found m3_rice_cooker_service, spec_kettle, m3_coffee_maker_service, m3_steam_iron_service"
+ },
+ {
+  "id": "blender-03",
+  "before": "Blender. dull_blades: The blade edges are rounded and dull; minor.",
+  "after": "Blender. dull_blades: The blade edges in the blender jar are rounded and dull; minor.",
+  "why": "first search missed the product's own documents; it found m3_air_purifier_service, m3_paper_shredder_service, m3_string_trimmer_spec, m3_can_opener_service"
+ },
+ {
+  "id": "trial-01",
+  "before": "Kettle. flaking_scale: Loose white flakes have settled on the base and scale lines the wall; minor.",
+  "after": "Kettle. flaking_scale: Loose flakes of limescale build-up have settled on the base of the kettle; minor.",
+  "why": "first search missed auth_service_bulletin_sb07; it found m3_coffee_maker_service, m3_steam_iron_service, m3_pressure_cooker_service, m3_headphones_service"
+ },
+ {
+  "id": "trial-01",
+  "before": "Kettle. flaking_scale: Loose flakes of limescale build-up have settled on the base of the kettle; minor.",
+  "after": "Kettle. flaking_scale: Limescale build-up has flaked off the wall inside the kettle; minor.",
+  "why": "first search missed auth_service_bulletin_sb07; it found m3_coffee_maker_service, spec_kettle, m3_stand_mixer_service, m3_desk_lamp_service"
+ },
+ {
+  "id": "trial-01",
+  "before": "Kettle. flaking_scale: Limescale build-up has flaked off the wall inside the kettle; minor.",
+  "after": "Kettle. flaking_scale: Limescale build-up is flaking from the spout of the kettle; minor.",
+  "why": "first search missed auth_service_bulletin_sb07; it found m3_coffee_maker_service, m3_steam_iron_service, m3_microwave_oven_service, m3_headphones_service"
+ },
+ {
+  "id": "trial-01",
+  "before": "Kettle. flaking_scale: Limescale build-up is flaking from the spout of the kettle; minor.",
+  "after": "Kettle. limescale_walls: Limescale build-up covers the inside wall of the kettle; minor.",
+  "why": "search still missed auth_service_bulletin_sb07; chosen from three wordings by whether the bulletin was found, before any report existed"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "probe-01",
+  "note": "KT-2100 kettle. worn_hinge_pin: The lid is loose and its hinge pin is worn thin; moderate.",
+  "near_miss": "KT-2000"
+ },
+ {
+  "id": "probe-02",
+  "note": "TS-450 toaster. lever_stuck_down: The lever is stuck in the down position; severe.",
+  "near_miss": "TS-400"
+ },
+ {
+  "id": "probe-03",
+  "note": "BL-950 blender. swollen_lid_seal: The silicone lid seal is swollen and stands out of its groove; moderate.",
+  "near_miss": "BL-900"
+ }
+]

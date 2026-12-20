@@ -219,3 +219,103 @@ def test_coverage_problems():
             {**scenarios[1], "id": "k1", "product": "kettle", "evidence_ids": ["auth_parts_catalog"]},
             {**scenarios[1], "id": "b1", "product": "blender", "evidence_ids": ["auth_service_bulletin_sb07"]}]
     assert problems(rows, docs) == ["x1", "x2", "b1"]
+
+
+# ---- Task 3: authored documents and notes --------------------------------------
+import re
+from collections import Counter, defaultdict
+
+ORIGINALS = {"kettle", "toaster", "blender"}
+PROBE_MODELS = ("KT-2100", "TS-450", "BL-950")
+
+
+def _data(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def test_authored_counts():
+    docs, scenarios = _data("m3_product_docs.json"), _data("m3_scenarios.json")
+    counts = Counter((s["split"], s["covered"]) for s in scenarios)
+    assert counts == {("train", True): 188, ("train", False): 48, ("validation", True): 16, ("validation", False): 4,
+                      ("test", True): 32, ("test", False): 8}
+    assert len(docs) == 56 and len({s["product"] for s in scenarios}) == 39
+
+
+def test_case_mix_per_product():
+    mix = defaultdict(Counter)
+    for s in _data("m3_scenarios.json"):
+        mix[s["product"]][s["case"]] += 1
+    for product, cases in mix.items():
+        if product in ORIGINALS:
+            assert cases["supported"] + cases["condition"] == 2 and cases["not_established"] == 2, product
+        elif "uncovered" in cases:
+            assert set(cases) == {"uncovered"} and cases["uncovered"] in (4, 8), product
+        else:
+            assert cases == {"supported": 4, "condition": 2, "not_established": 2}, product
+
+
+def test_each_document_pair_has_six_facts():
+    facts, n_docs = Counter(), Counter()
+    for d in _data("m3_product_docs.json"):
+        facts[d["product"]] += len(d["facts"])
+        n_docs[d["product"]] += 1
+        assert 45 <= len(d["text"].split()) <= 80, (d["source"], len(d["text"].split()))
+        assert d["source"].startswith("m3_") and d["provenance"] == AUTHORED
+    assert set(n_docs.values()) == {2} and min(facts.values()) >= 6
+
+
+def test_part_codes_belong_to_one_product():
+    owner = {}
+    shared = {c for d in CORPUS for c in re.findall(r"\b[A-Z]{2,4}-\d+[A-Z]?\b", d["text"])}
+    for d in _data("m3_product_docs.json"):
+        for code in re.findall(r"\b[A-Z]{2,4}-\d+[A-Z]?\b", d["text"]):
+            assert code not in shared, (d["source"], code)
+            assert owner.setdefault(code, d["product"]) == d["product"], (d["source"], code)
+
+
+def test_authored_files_pass_check_inputs():
+    check, docs = pure_namespace("inputs")["check_inputs"], _data("m3_product_docs.json")
+    check(docs, _data("m3_scenarios.json"))
+    check(docs, _data("m3_trial_scenarios.json"))
+
+
+def test_trial_is_separate():
+    trial, scenarios = _data("m3_trial_scenarios.json"), _data("m3_scenarios.json")
+    assert len(trial) == 10 and all(t["split"] == "train" for t in trial)
+    used = {(s["product"], s["defect"]) for s in scenarios}
+    assert not used & {(t["product"], t["defect"]) for t in trial}
+    assert not {s["note"] for s in scenarios} & {t["note"] for t in trial}
+
+
+def test_module1_wording_is_a_test_note():
+    assert any(s["note"] == "Bottle. broken_large: A large crack on the rim; severe." and s["split"] == "test"
+               for s in _data("m3_scenarios.json"))
+
+
+def test_about_one_in_five_notes_omit_severity():
+    scenarios = _data("m3_scenarios.json")
+    assert 0.15 <= sum(s["severity"] is None for s in scenarios) / len(scenarios) <= 0.25
+
+
+def test_probes_absent_from_training():
+    text = json.dumps([_data("m3_product_docs.json"), _data("m3_scenarios.json"), _data("m3_trial_scenarios.json")])
+    assert not any(model in text for model in PROBE_MODELS)
+    probes = _data("m3_ood_probes.json")
+    assert len(probes) == 3 and all(any(m in p["note"] for m in PROBE_MODELS) for p in probes)
+
+
+def test_rules_exclude_other_products_documents():
+    assert "Documents about other products do not apply" in pure_namespace("rules")["ANALYST_RULES"]
+
+
+def test_rows_have_evidence_and_no_foreign_documents():
+    ns, docs = pure_namespace("inputs"), _data("m3_product_docs.json")
+    split_of = {d["source"]: d["split"] for d in docs}
+    for name in ("m3_rows.json", "m3_trial_rows.json"):
+        rows = _data(name)
+        assert ns["coverage_problems"](rows, docs) == []
+        for r in rows:
+            assert r["input"] == make_input(r["note"], r["evidence"]) and r["evidence_ids"]
+            assert all(split_of.get(e, r["split"]) == r["split"] for e in r["evidence_ids"]), r["id"]
+    notes = {s["id"]: s["note"] for s in _data("m3_scenarios.json")}
+    assert notes == {r["id"]: r["note"] for r in _data("m3_rows.json")}
