@@ -319,3 +319,131 @@ def test_rows_have_evidence_and_no_foreign_documents():
             assert all(split_of.get(e, r["split"]) == r["split"] for e in r["evidence_ids"]), r["id"]
     notes = {s["id"]: s["note"] for s in _data("m3_scenarios.json")}
     assert notes == {r["id"]: r["note"] for r in _data("m3_rows.json")}
+
+
+# ---- Task 4: teacher client and report checks ------------------------------------
+import importlib.util
+import io
+
+EVIDENCE = ("- m3_a: CP-40 cooker. Load limit 15 kg. Seals made before 2022-09 shrink; seal kit CP-7 is free.\n"
+            "- m3_b: Cracks come from drops. Warranty: 24 months.")
+ROW = {"id": "cooker-01", "covered": True, "severity": "moderate", "note": "Cooker. bent_rim: The rim is bent; moderate.",
+       "evidence": EVIDENCE, "evidence_ids": ["m3_a", "m3_b"],
+       "input": make_input("Cooker. bent_rim: The rim is bent; moderate.", EVIDENCE)}
+GOOD = """## ROOT CAUSE ANALYSIS
+**Product:** Cooker (CP-40)
+**Defect:** The rim is bent.
+**Severity:** MEDIUM
+**Evidence:**
+- Load limit is 15 kg [m3_a].
+- Cracks come from drops [m3_b].
+**Probable cause:** The load probably went over 15 kg [m3_a].
+**Recommended action:** Stop using it and check the rim."""
+WORDS = lambda text: len(text.split())
+
+
+def _reasons(report, row=ROW, count=WORDS, finish="stop"):
+    return pure_namespace("setup", "inputs", "checks")["check_report"](report, row, count, finish)
+
+
+def test_good_report_passes():
+    assert _reasons(GOOD) == []
+    assert _reasons("\n" + GOOD + "\n") == []
+
+
+def test_report_must_start_with_heading():
+    assert "preamble" in _reasons("Here is the report:\n" + GOOD)
+    assert "preamble" in _reasons("```markdown\n" + GOOD + "\n```")
+
+
+def test_headings_must_be_complete_and_in_order():
+    assert "format" in _reasons(GOOD.replace("**Probable cause:**", "Cause:"))
+    assert "format" in _reasons(GOOD.replace("MEDIUM", "MEDIUM (moderate)"))
+    lines = GOOD.split("\n")
+    assert "format" in _reasons("\n".join([lines[0], lines[2], lines[1], *lines[3:]]))
+
+
+def test_combined_citation_is_rejected():
+    assert "combined_citation" in _reasons(GOOD.replace("[m3_a].\n-", "[m3_a, m3_b].\n-"))
+    assert "combined_citation" in _reasons(GOOD.replace("[m3_a].\n-", "[m3_a; m3_b].\n-"))
+
+
+def test_number_check_tokens():
+    say = lambda text: _reasons(GOOD.replace("Stop using it and check the rim.", text))
+    assert say("Keep the load under 15kg.") == []
+    assert say("1. Stop using it.\n2) Check the rim.\n- 3. Call service.") == []
+    assert say("1. Stop using it. 2. Check the rim.") == []
+    assert say("Keep the load under 5. Stop using it.") == ["unsupported_number"]
+    assert say("Seals from before 2022-09, or earlier in 2022, shrink.") == []
+    assert say("Order kit CP-7, then check again in 24 months.") == []
+    for wrong in ("Keep the load under 5 kg.", "Order kit CP-41.", "Order kit CP-70.", "Seals from 2022-10 shrink.",
+                  "Wait 1.5 hours.", "It costs $12."):
+        assert say(wrong) == ["unsupported_number"], wrong
+    digits = {**ROW, "evidence_ids": ["auth_sb07", "m3_b", "m3_a"]}
+    assert _reasons(GOOD.replace("[m3_b]", "[auth_sb07]"), digits) == []  # digits inside a cited ID are not facts
+
+
+def test_severity_follows_note_word():
+    assert _reasons(GOOD.replace("MEDIUM", "HIGH")) == ["severity"]
+    silent = {**ROW, "severity": None}
+    assert _reasons(GOOD.replace("MEDIUM", "HIGH"), silent) == [] and _reasons(GOOD, silent) == []
+
+
+def test_citation_rules():
+    assert _reasons(GOOD.replace("[m3_b]", "[m3_z]")) == ["unknown_citation"]
+    bare = GOOD.replace(" [m3_a]", "").replace(" [m3_b]", "")
+    assert _reasons(bare) == ["no_citation"]
+    assert _reasons(bare, {**ROW, "covered": False}) == []
+
+
+def test_length_and_cutoff():
+    assert _reasons(GOOD, count=lambda text: 350) == []
+    assert _reasons(GOOD, count=lambda text: 351) == ["too_long"]
+    assert _reasons(GOOD, finish="length") == ["cut_off"]
+
+
+def test_teacher_examples_pass_the_checks():
+    ns = pure_namespace("setup", "rules", "inputs", "checks")
+    for (user, report), covered in zip(ns["TEACHER_EXAMPLES"], (True, False)):
+        note, evidence = split_input({"input": user})
+        row = {"covered": covered, "severity": ns["note_severity"](note), "input": user,
+               "evidence_ids": re.findall(r"(?m)^- (\w+):", evidence)}
+        assert ns["check_report"](report, row, WORDS) == []
+
+
+def test_call_teacher_parses_response():
+    ns, seen = pure_namespace("teacher"), {}
+
+    def opener(request, timeout):
+        seen.update(url=request.full_url, body=json.loads(request.data))
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": "R"}, "finish_reason": "stop"}],
+                                      "usage": {"prompt_tokens": 9, "completion_tokens": 3}}).encode())
+
+    record = ns["call_teacher"]("http://127.0.0.1:8081", [{"role": "user", "content": "x"}], opener=opener)
+    assert record == {"text": "R", "finish_reason": "stop", "prompt_tokens": 9, "completion_tokens": 3}
+    assert seen["url"] == "http://127.0.0.1:8081/v1/chat/completions"
+    assert seen["body"] == {"messages": [{"role": "user", "content": "x"}], "temperature": 0.15, "seed": 42,
+                            "max_tokens": 700}
+
+
+def _m3_data():
+    spec = importlib.util.spec_from_file_location("m3_data", ROOT / "scripts/m3_data.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_generate_resumes(tmp_path):
+    out, calls = tmp_path / "work/raw.jsonl", []
+    out.parent.mkdir()
+    # two finished records, then a line cut off by an interruption
+    out.write_text('{"id": "a", "text": "A"}\n{"id": "b", "text": "B"}\n{"id": "c", "te')
+
+    def call(row):
+        calls.append(row["id"])
+        return {"text": row["id"].upper()}
+
+    records = _m3_data().generate_reports([{"id": "a"}, {"id": "b"}, {"id": "c"}], out, call)
+    assert calls == ["c"]
+    assert records == [{"id": "a", "text": "A"}, {"id": "b", "text": "B"}, {"id": "c", "text": "C"}]
+    assert [json.loads(line)["id"] for line in out.read_text().splitlines()] == ["a", "b", "c"]
