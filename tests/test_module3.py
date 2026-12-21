@@ -602,3 +602,189 @@ def test_review_flags():
     assert flags(GOOD, {**row, "product": "mug", "case": "uncovered", "covered": False, "key_docs": []}, own) == [
         "cites m3_a, which is not about this product", "cites m3_b, which is not about this product",
         "names a cause, but none was planted in the evidence"]
+
+
+# ---- Task 7: training configuration, adapter loading and evaluation logic ------
+import re as _re
+
+
+def _stage3_code_cells():
+    lo = next(i for i, c in enumerate(nb.cells) if "# STAGE 3 ·" in c.source)
+    hi = next(i for i, c in enumerate(nb.cells) if "**Module 3 checkpoint:**" in c.source)
+    return [c for c in nb.cells[lo:hi] if c.cell_type == "code"]
+
+
+def _train():
+    return pure_namespace("setup", "rules", "training")
+
+
+def _evaluate():
+    return pure_namespace("setup", "rules", "checks", "evaluation")
+
+
+def test_ablation_changes_only_learning_rate():
+    ns = _train()
+    a, b = ns["run_config"]("A", 2e-4), ns["run_config"]("B", 1e-4)
+    assert ns["config_diff"](a, b) == {"learning_rate"}
+    assert ns["config_diff"](a, ns["run_config"]("A2", 2e-4, epochs=5)) == {"epochs"}
+    assert ns["config_diff"](a, ns["run_config"]("A", 2e-4, data_sha256="x")) == {"data_sha256"}
+
+
+def test_run_config_holds_the_spec_settings():
+    c = _train()["run_config"]("A", 2e-4, data_sha256="abc")
+    assert (c["base_id"], c["base_revision"]) == ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306")
+    assert (c["lora_r"], c["lora_alpha"], c["lora_dropout"]) == (16, 32, 0.05)
+    assert sorted(c["target_modules"]) == sorted(["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+    assert (c["epochs"], c["learning_rate"], c["lr_scheduler"]) == (3, 2e-4, "cosine")
+    assert (c["batch_size"], c["grad_accum"], c["seed"], c["optim"]) == (2, 4, 42, "paged_adamw_8bit")
+    assert (c["max_length"], c["completion_only_loss"], c["quantization"], c["double_quant"]) == (1536, True, "nf4", True)
+    assert c["data_sha256"] == "abc" and c["checkpoint"] == "final"
+
+
+def test_precision_is_fp16_only():
+    c = _train()["run_config"]("A", 2e-4)
+    assert (c["fp16"], c["bf16"], c["compute_dtype"]) == (True, False, "float16")
+    assert not [c.source.split("\n", 1)[0] for c in _stage3_code_cells() if "BF16_OK" in c.source]
+
+
+def test_needs_more_epochs():
+    f = _train()["needs_more_epochs"]
+    assert f(0.79, [1.0, 1.0, 1.0]) is True
+    assert f(0.80, [1.0, 0.8, 0.77]) is False
+    assert f(0.95, [1.0, 0.9, 0.80]) is True
+    assert f(0.95, [1.0]) is False
+
+
+def test_resolve_adapter_never_trains(tmp_path):
+    f = _train()["resolve_adapter"]
+    empty = tmp_path / "missing"
+    with pytest.raises(FileNotFoundError):
+        f(str(empty), None, None, "analyst-lora-adapter")
+    with pytest.raises(ValueError):
+        f(str(empty), "someone/repo", None, "analyst-lora-adapter")
+    local = tmp_path / "analyst-lora-adapter"
+    local.mkdir()
+    (local / "adapter_config.json").write_text("{}")
+    assert f(str(local), None, None, "analyst-lora-adapter") == {"source": "local", "path": str(local)}
+    assert f(str(empty), "someone/repo", "abc123", "analyst-lora-adapter") == {
+        "source": "hub", "repo": "someone/repo", "revision": "abc123", "subfolder": "analyst-lora-adapter"}
+
+
+def test_sft_rows_use_the_serving_prompt():
+    ns = _train()
+    rows = [{"input": "Defect note...", "output": "## ROOT CAUSE ANALYSIS\n...", "id": "x"}]
+    [r] = ns["sft_rows"](rows)
+    assert r == {"prompt": ns["analyst_messages"]("Defect note..."),
+                 "completion": [{"role": "assistant", "content": "## ROOT CAUSE ANALYSIS\n..."}]}
+
+
+def test_ab_assignment_balanced_and_repeatable():
+    f = _evaluate()["assign_ab"]
+    ids = [f"T{i:02d}" for i in range(35)]
+    m = f(ids)
+    assert set(m) == set(ids) and sorted([list(m.values()).count("A"), list(m.values()).count("B")]) == [17, 18]
+    assert f(ids) == m and f(ids, seed=7) != m
+    assert [m[i] for i in ids] not in (["A", "B"] * 18)[:35] and [m[i] for i in ids] != (["B", "A"] * 18)[:35]
+
+
+ARM_WORDS = _re.compile(r"\b(tuned|fine-tuned|base|baseline|adapter|lora|analyst-lora-adapter|qwen|teacher|mistral)\b", _re.I)
+
+
+def _prompt_text(request):
+    return "\n".join(m["content"] for m in request["messages"])
+
+
+def test_pair_prompt_is_blind():
+    ns = _evaluate()
+    req = ns["pair_request"]("THE INPUT", "REPORT ONE", "REPORT TWO")
+    text = _prompt_text(req)
+    assert "THE INPUT" in text and "REPORT ONE" in text and "REPORT TWO" in text
+    assert not ARM_WORDS.search(text) and "reference" not in text.lower()
+    assert "layout" in text.lower()
+    assert req["model"] == "claude-sonnet-5-5" and req["output_config"]["effort"] == "medium"
+    assert req["fallbacks"] == "default"
+
+
+def test_content_prompt_hides_arm():
+    ns = _evaluate()
+    req = ns["content_request"]("THE INPUT", "THE REFERENCE", "THE REPORT")
+    text = _prompt_text(req)
+    assert all(s in text for s in ("THE INPUT", "THE REFERENCE", "THE REPORT"))
+    assert not ARM_WORDS.search(text) and "layout" in text.lower()
+    assert "Every claim supported" in text and "Mostly wrong, invented or empty" in text
+    schema = req["output_config"]["format"]["schema"]
+    assert schema["properties"]["score"] == {"type": "integer", "enum": [1, 2, 3, 4, 5]}
+
+
+def test_parse_rejects_bad_output():
+    ns = _evaluate()
+    pc, pp = ns["parse_content"], ns["parse_pair"]
+    good = {"score": 4, "unsupported_claims": [], "reason": "ok"}
+    assert pc(json.dumps(good)) == good
+    for bad in ["not json", None, json.dumps({**good, "score": 0}), json.dumps({**good, "score": 6}),
+                json.dumps({**good, "score": True}), json.dumps({**good, "extra": 1}),
+                json.dumps({**good, "unsupported_claims": "x"}), json.dumps([good])]:
+        assert pc(bad) is None, bad
+    assert pp(json.dumps({"verdict": "TIE", "reason": "same"})) == {"verdict": "TIE", "reason": "same"}
+    for bad in ["{", json.dumps({"verdict": "C", "reason": "x"}), json.dumps({"verdict": "A", "reason": "x", "x": 1}),
+                json.dumps({"verdict": "A"})]:
+        assert pp(bad) is None, bad
+
+
+def _rec(id_, status, judgment=None):
+    return {"id": id_, "status": status, "judgment": judgment}
+
+
+def test_pair_scoring():
+    f = _evaluate()["score_pairs"]
+    mapping = {"r1": "A", "r2": "B", "r3": "A", "r4": "B", "r5": "A"}
+    records = [_rec("r1", "judged", {"verdict": "A"}),   # tuned was A: win
+               _rec("r2", "judged", {"verdict": "B"}),   # tuned was B: win
+               _rec("r3", "judged", {"verdict": "B"}),   # tuned was A: loss
+               _rec("r4", "judged", {"verdict": "TIE"}),
+               _rec("r5", "invalid")]
+    assert f(records, mapping) == {"wins": 2, "losses": 1, "ties": 1, "invalid_judgments": 1, "valid": 4,
+                                   "win_rate": "2/4"}
+    with pytest.raises(ValueError):
+        f(records + [_rec("r6", "error")], {**mapping, "r6": "A"})
+
+
+def test_content_uses_rows_valid_in_both():
+    f = _evaluate()["score_content"]
+    tuned = [_rec("a", "judged", {"score": 5}), _rec("b", "judged", {"score": 3}), _rec("c", "invalid")]
+    base = [_rec("a", "judged", {"score": 2}), _rec("b", "invalid"), _rec("c", "judged", {"score": 1})]
+    assert f(tuned, base) == {"mean_arm": 5.0, "mean_base": 2.0, "n_valid_both": 1}
+
+
+def test_judge_resume_skips_finished():
+    f = _evaluate()["pending"]
+    jobs = [{"key": k} for k in ("j1", "j2", "j3", "j4")]
+    saved = [{"key": "j1", "status": "judged"}, {"key": "j2", "status": "invalid"}, {"key": "j3", "status": "error"}]
+    assert [j["key"] for j in f(jobs, saved)] == ["j3", "j4"]
+    assert [j["key"] for j in f(jobs, saved + [{"key": "j3", "status": "judged"}])] == ["j4"]
+
+
+def test_week3_results_exact_keys_and_no_none():
+    ns = _evaluate()
+    content = {"mean_arm": 4.1, "mean_base": 3.2, "n_valid_both": 30}
+    pairs = {"wins": 20, "losses": 10, "ties": 3, "invalid_judgments": 0, "valid": 33, "win_rate": "20/33"}
+    out = ns["week3_results"](content, pairs, "claude-sonnet-5-5", "protocol text")
+    given = {"rubric_score_tuned", "rubric_score_base", "win_rate", "wins", "losses", "ties", "invalid_judgments",
+             "denominator_and_order_protocol", "judge_model"}
+    assert set(out) == given and None not in out.values()
+    assert out["invalid_judgments"] == 0 and out["win_rate"] == "20/33" and out["rubric_score_tuned"] == 4.1
+
+
+def test_arm_report_counts():
+    ns = _evaluate()
+    row = {"input": "Defect note: kettle, severe. Retrieved evidence:\n- [spec_kettle] KT-2000, part CP-4.",
+           "evidence_ids": ["spec_kettle"], "covered": True, "severity": "severe"}
+    uncovered = {**row, "covered": False, "severity": None, "evidence_ids": []}
+    head = "## ROOT CAUSE ANALYSIS\n**Product:** Kettle\n**Defect:** Leak\n**Severity:** {sev}\n**Evidence:** {ev}\n"
+    good = head.format(sev="HIGH", ev="CP-4 [spec_kettle]") + "**Probable cause:** Seal.\n**Recommended action:** Stop."
+    bad = head.format(sev="LOW", ev="CP-9 [spec_other]") + "**Probable cause:** Seal.\n**Recommended action:** Stop."
+    unknown = head.format(sev="LOW", ev="None.") + "**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Check."
+    r = ns["arm_report"]([good, bad, unknown, "no headings"], [row, row, uncovered, row], lambda t: len(t.split()))
+    assert r["n"] == 4 and r["format_rate"] == 0.75
+    assert (r["invented_citations"], r["unsupported_numbers"], r["severity_mismatches"]) == (1, 1, 1)
+    assert r["cause_not_determined_uncovered"] == 1.0 and r["cause_not_determined_covered"] == 0.0
