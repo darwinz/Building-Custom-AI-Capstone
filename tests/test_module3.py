@@ -128,7 +128,7 @@ def test_messages_shapes():
     msgs = ns["analyst_messages"]("INPUT")
     assert msgs == [{"role": "system", "content": ns["ANALYST_RULES"]}, {"role": "user", "content": "INPUT"}]
     teacher = ns["teacher_messages"]("INPUT")
-    assert [m["role"] for m in teacher] == ["system", "user", "assistant", "user", "assistant", "user"]
+    assert [m["role"] for m in teacher] == ["system"] + ["user", "assistant"] * len(ns["TEACHER_EXAMPLES"]) + ["user"]
     assert teacher[0]["content"].startswith(ns["ANALYST_RULES"]) and teacher[-1]["content"] == "INPUT"
 
 
@@ -404,11 +404,16 @@ def test_length_and_cutoff():
 
 def test_teacher_examples_pass_the_checks():
     ns = pure_namespace("setup", "rules", "inputs", "checks")
-    for (user, report), covered in zip(ns["TEACHER_EXAMPLES"], (True, False)):
+    assert len(ns["TEACHER_EXAMPLES"]) == 3
+    for (user, report), covered in zip(ns["TEACHER_EXAMPLES"], (True, False, True), strict=True):
         note, evidence = split_input({"input": user})
         row = {"covered": covered, "severity": ns["note_severity"](note), "input": user,
                "evidence_ids": re.findall(r"(?m)^- (\w+):", evidence)}
         assert ns["check_report"](report, row, WORDS) == []
+    # the third shows a covered product whose documents do not explain this defect: no cause is built from other parts
+    covered_unknown = ns["TEACHER_EXAMPLES"][2][1]
+    assert "**Probable cause:** Cannot be determined from this evidence." in covered_unknown
+    assert "Not identified" not in covered_unknown and re.search(r"\[ex_\w+\]", covered_unknown)
 
 
 def test_call_teacher_parses_response():
