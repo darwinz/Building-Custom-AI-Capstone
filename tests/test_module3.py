@@ -793,3 +793,257 @@ def test_arm_report_counts():
     assert r["n"] == 4 and r["format_rate"] == 0.75
     assert (r["invented_citations"], r["unsupported_numbers"], r["severity_mismatches"]) == (1, 1, 1)
     assert r["cause_not_determined_uncovered"] == 1.0 and r["cause_not_determined_covered"] == 0.0
+
+
+# ---- Task 8: Colab cells --------------------------------------------------------
+import ast
+import types
+
+STAGE3_LAYOUT = [
+    "# M3-PURE: setup", "# Stage 3 · GPU memory",
+    "# D3.2 + D3.3 · The dataset card", "# D3.1 + D3.2 · What the local run produced",
+    "# M3-PURE: training", "# D3.4 · Train function", "# D3.4 · Smoke run", "# D3.4 · Train or load",
+    "# D3.4 · Validation and reload", "# D3.4 · Publish",
+    "# M3-PURE: evaluation", "# M3-PURE: judging", "# D3.5 · Judge trial", "# D3.5 · Lock the run 2 configuration",
+    "# D3.5 · Load both adapters", "# D3.5 · Generate once", "# D3.5 · Judge once",
+    "#### D3.7 · Prediction", "# D3.7 · Run B", "# D3.7 · Results",
+    "# D3.5 · Fill WEEK3_RESULTS", "# D3.6 · Preserve all judge identities", "# D3.5 · Compare and probes",
+]
+
+
+def _index(prefix):
+    hits = [i for i, c in enumerate(nb.cells) if c.source.startswith(prefix)]
+    assert len(hits) == 1, (prefix, len(hits))
+    return hits[0]
+
+
+def _cell(prefix):
+    return nb.cells[_index(prefix)]
+
+
+def _func_name(node):
+    return node.id if isinstance(node, ast.Name) else node.attr if isinstance(node, ast.Attribute) else None
+
+
+def _unguarded(source, call_name, condition):
+    """Line numbers of calls to call_name that are not inside the body of `if <condition>:`."""
+    loose = []
+
+    def visit(node, guarded):
+        if isinstance(node, ast.If):
+            inside = guarded or ast.unparse(node.test) == condition
+            for child in node.body:
+                visit(child, inside)
+            for child in node.orelse:
+                visit(child, guarded)
+            visit(node.test, guarded)
+            return
+        if isinstance(node, ast.Call) and _func_name(node.func) == call_name and not guarded:
+            loose.append(node.lineno)
+        for child in ast.iter_child_nodes(node):
+            visit(child, guarded)
+
+    visit(ast.parse(source), False)
+    return loose
+
+
+def test_stage3_cell_order():
+    positions = [_index(p) for p in STAGE3_LAYOUT]
+    assert positions == sorted(positions)
+    assert _index("### ✏️ D3.7") < _index("#### D3.7 · Prediction") < _index("### 📊 Evaluation · Stage 3")
+    assert _index("### 📊 Evaluation · Stage 3") < _index("# D3.5 · Fill WEEK3_RESULTS")
+    assert not [c for c in _stage3_code_cells() if "your work goes here" in c.source]
+
+
+def test_float32_cast_follows_trainer_creation():
+    src = _cell("# D3.4 · Train function").source
+    assert src.index("SFTTrainer(") < src.index("torch.float32") < src.index(".train(")
+    assert [c.source.split("\n", 1)[0] for c in _stage3_code_cells() if ".train(" in c.source] == \
+        ["# D3.4 · Train function. load_base() and train_run()."]
+
+
+def test_sft_settings_are_explicit():
+    src = _cell("# D3.4 · Train function").source
+    for setting in ('completion_only_loss=config["completion_only_loss"]', 'save_strategy="no"',
+                    '"epoch"', 'fp16=config["fp16"]', 'bf16=config["bf16"]', "prepare_model_for_kbit_training(",
+                    'bnb_4bit_quant_type="nf4"', "bnb_4bit_use_double_quant=True", "peft_config=lora"):
+        assert setting in src, setting
+
+
+def test_training_only_behind_switch():
+    calls = 0
+    for c in _stage3_code_cells():
+        assert not _unguarded(c.source, "train_run", "TRAIN_MODE == 'train'"), c.source.split("\n", 1)[0]
+        calls += sum(isinstance(n, ast.Call) and _func_name(n.func) == "train_run" for n in ast.walk(ast.parse(c.source)))
+    assert calls == 3   # smoke run, run A, run B
+
+
+def test_publish_is_off_by_default():
+    src = _cell("# D3.4 · Publish").source
+    assert _re.search(r"(?m)^PUBLISH_ADAPTERS = False\b", src)
+    assert sum("PUBLISH_ADAPTERS =" in c.source for c in _stage3_code_cells()) == 1
+    for name in ("create_repo", "create_commit", "upload_folder", "upload_file"):
+        assert not _unguarded(src, name, "PUBLISH_ADAPTERS"), name
+    assert "create_commit(" in src and "private=False" in src
+
+
+def test_base_arm_uses_disable_adapter():
+    defs = [c for c in _stage3_code_cells() if "def base_reports(" in c.source]
+    assert len(defs) == 1
+    fn = next(n for n in ast.walk(ast.parse(defs[0].source)) if isinstance(n, ast.FunctionDef) and n.name == "base_reports")
+    blocks = [n for n in ast.walk(fn) if isinstance(n, ast.With)
+              and any(ast.unparse(i.context_expr).endswith(".disable_adapter()") for i in n.items)]
+    assert len(blocks) == 1
+    body = ast.unparse(blocks[0])
+    assert body.index("assert adapters_inactive(") < body.index("generate_report(")
+    for prefix in ("# D3.5 · Generate once", "# D3.5 · Judge trial"):
+        assert "base_reports(" in _cell(prefix).source
+    assert sum("disable_adapter()" in c.source for c in _stage3_code_cells()) == 1
+
+
+def test_no_secret_is_printed_or_saved():
+    seen = 0
+    for c in _stage3_code_cells():
+        tree = ast.parse(c.source)
+        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "userdata.get":
+                seen += 1
+                keyword = parents[node]
+                assert isinstance(keyword, ast.keyword) and keyword.arg in ("api_key", "token"), c.source[:60]
+                assert _func_name(parents[keyword].func) in ("Anthropic", "HfApi"), c.source[:60]
+    assert seen == 3   # judge trial, judge, publish
+
+
+def test_prediction_comes_before_results():
+    text = _cell("#### D3.7 · Prediction").source
+    for phrase in ("1e-4", "slightly lower on content", "KT-2100", "KT-2000", "before any training"):
+        assert phrase in text, phrase
+    assert _index("#### D3.7 · Prediction") < _index("# D3.7 · Run B") < _index("# D3.7 · Results")
+
+
+def test_run_b_differs_only_in_learning_rate():
+    src = _cell("# D3.7 · Run B").source
+    assert src.count('== {"learning_rate"}') == 2   # before training, and between the saved manifests
+    assert "load_base(" not in src                  # train_run loads its own fresh base
+
+
+def test_run2_files_written_only_while_training(tmp_path, monkeypatch):
+    src = _cell("# D3.4 · Train function").source
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "run2_guard")
+    ns = pure_namespace("setup")
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), "<run2_guard>", "exec"), ns)
+    monkeypatch.chdir(tmp_path)
+    ns["TRAIN_MODE"] = "train"
+    assert ns["run2_guard"]("new.json") is True
+    ns["TRAIN_MODE"] = "load"
+    with pytest.raises(FileNotFoundError):
+        ns["run2_guard"]("new.json")
+    (tmp_path / "old.json").write_text("{}")
+    assert ns["run2_guard"]("old.json") is False
+
+
+# ---- the judge runner, with a fake client ----------------------------------------
+
+def _judging():
+    return pure_namespace("setup", "rules", "checks", "evaluation", "judging")
+
+
+class _FakeClient:
+    """Answers like the Anthropic SDK; fails on the keys it is told to."""
+
+    def __init__(self, fail=(), text='{"verdict": "A", "reason": "r"}'):
+        self.sent, self.fail, self.text = [], set(fail), text
+        self.beta = types.SimpleNamespace(messages=types.SimpleNamespace(create=self._create))
+
+    def _create(self, **request):
+        key = request["metadata_key"]
+        self.sent.append(key)
+        if key in self.fail:
+            raise RuntimeError("overloaded")
+        block = types.SimpleNamespace(type="text", text=self.text)
+        return types.SimpleNamespace(model="claude-sonnet-5-5", stop_reason="end_turn", _request_id="req",
+                                     content=[block])
+
+
+def _pair_jobs(n):
+    return [{"key": f"pair:run_a:{i}", "kind": "pair", "arm": "run_a", "id": i,
+             "request": {"metadata_key": f"pair:run_a:{i}"}} for i in range(n)]
+
+
+def test_run_judge_saves_every_result_and_resumes(tmp_path):
+    ns, partial = _judging(), tmp_path / "j.partial.jsonl"
+    jobs = _pair_jobs(3)
+    first = _FakeClient(fail={"pair:run_a:1"})
+    assert ns["run_judge"](jobs, partial, first, workers=1) == 1
+    assert len(partial.read_text().splitlines()) == 3        # the error is recorded too
+    second = _FakeClient()
+    assert ns["run_judge"](jobs, partial, second, workers=1) == 0
+    assert second.sent == ["pair:run_a:1"]                    # a finished judgment is never sent again
+    records = ns["final_records"](partial, jobs)
+    assert [r["status"] for r in records] == ["judged"] * 3
+    assert all("request" not in r for r in records)
+
+
+def test_run_judge_stops_when_the_api_never_worked(tmp_path):
+    ns, partial = _judging(), tmp_path / "j.partial.jsonl"
+    with pytest.raises(RuntimeError):
+        ns["run_judge"](_pair_jobs(2), partial, _FakeClient(fail={"pair:run_a:0", "pair:run_a:1"}), workers=1)
+    assert not partial.exists() or partial.read_text() == ""
+
+
+def test_run_judge_marks_unparseable_output_invalid(tmp_path):
+    ns, partial = _judging(), tmp_path / "j.partial.jsonl"
+    ns["run_judge"](_pair_jobs(1), partial, _FakeClient(text="not json"), workers=1)
+    assert ns["final_records"](partial, _pair_jobs(1))[0]["status"] == "invalid"
+
+
+def test_final_records_refuses_pending(tmp_path):
+    ns, partial = _judging(), tmp_path / "j.partial.jsonl"
+    with pytest.raises(ValueError):
+        ns["final_records"](partial, _pair_jobs(1))
+
+
+def test_judge_jobs_cover_every_arm_and_hide_names():
+    ns = _judging()
+    rows = [{"id": f"r{i}", "input": f"in {i}", "reference": "REFTEXT", "base": f"BASE{i}", "run_a": f"TUNED{i}",
+             "run_b": f"ABL{i}"} for i in range(4)]
+    mapping = ns["assign_ab"]([r["id"] for r in rows])
+    jobs = ns["judge_jobs"](rows, mapping, ("base", "run_a", "run_b"), ("run_a", "run_b"))
+    assert len(jobs) == 4 * 5 and len({j["key"] for j in jobs}) == 20
+    for j in jobs:
+        prompt = j["request"]["messages"][0]["content"]
+        row = next(r for r in rows if r["id"] == j["id"])
+        if j["kind"] == "pair":
+            tuned, base = prompt.index(row[j["arm"]]), prompt.index(row["base"])
+            assert (tuned < base) == (mapping[j["id"]] == "A")
+            assert "Reference" not in prompt and "REFTEXT" not in prompt
+        else:
+            assert row[j["arm"]] in prompt and "Reference report:\nREFTEXT" in prompt
+
+
+def test_judge_summary_scores_each_run_against_the_base():
+    ns = _judging()
+    mapping = {"r0": "A", "r1": "B"}
+
+    def rec(kind, arm, id_, judgment):
+        return {"key": f"{kind}:{arm}:{id_}", "kind": kind, "arm": arm, "id": id_, "status": "judged",
+                "judgment": judgment, "served_model": "claude-sonnet-5-5"}
+    records = [rec("content", arm, i, {"score": s, "unsupported_claims": [], "reason": "r"})
+               for arm, s in (("base", 2), ("run_a", 4), ("run_b", 3)) for i in ("r0", "r1")]
+    records += [rec("pair", "run_a", "r0", {"verdict": "A", "reason": "r"}),
+                rec("pair", "run_a", "r1", {"verdict": "TIE", "reason": "r"}),
+                rec("pair", "run_b", "r0", {"verdict": "B", "reason": "r"}),
+                rec("pair", "run_b", "r1", {"verdict": "B", "reason": "r"})]
+    s = ns["judge_summary"](records, mapping)
+    assert s["content"]["run_a"] == {"mean_arm": 4.0, "mean_base": 2.0, "n_valid_both": 2}
+    assert s["content"]["run_b"]["mean_arm"] == 3.0
+    assert s["pairs"]["run_a"]["win_rate"] == "1/2" and s["pairs"]["run_a"]["ties"] == 1
+    assert s["pairs"]["run_b"]["win_rate"] == "1/2" and s["pairs"]["run_b"]["losses"] == 1
+    assert s["served_by"] == {"claude-sonnet-5-5": 10}
+
+
+def test_judge_prompt_templates_are_hashable():
+    ns = _judging()
+    templates = ns["judge_prompt_templates"]()
+    assert len(templates) == 2 and ns["stable_hash"](templates) == ns["stable_hash"](ns["judge_prompt_templates"]())
