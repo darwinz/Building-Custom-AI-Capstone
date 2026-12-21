@@ -10,6 +10,7 @@ Subcommands:
     generate  ask the teacher for all 296 reports, once each; rerun after an interruption to resume
     check     run the automatic checks, write data/m3_review_sheet.md for the reviewers (test rows first)
     clean     apply checks, review, dedup and the test screen, then freeze everything in evidence/
+    probes    retrieve evidence for the 3 out-of-distribution probes, freeze evidence/m3_ood_inputs_v1.json
 
 trial and generate need the teacher running at TEACHER_URL (llama-server on this machine).
 """
@@ -98,6 +99,33 @@ def cmd_inputs(ns):
     if failed:
         raise SystemExit(f"{failed} covered notes lack their evidence: reword them and log it")
 
+
+
+def probe_rows(ns, probes, retrieve, count_bge):
+    """The out-of-distribution probes (spec §7): each note names a model next to the documented one."""
+    rows = []
+    for probe in probes:
+        row = ns["build_row"]({"id": probe["id"], "note": probe["note"]}, retrieve, count_bge)
+        rows.append({"id": probe["id"], "named_model": probe["note"].split()[0], "documented_model": probe["near_miss"],
+                     "note": probe["note"], "input": row["input"], "evidence_ids": row["evidence_ids"],
+                     "n_trimmed": row["n_trimmed"], "near_miss_in_evidence": probe["near_miss"] in row["evidence"]})
+    return rows
+
+
+def cmd_probes(ns):
+    """Evidence for the 3 probes comes from the Module 2 corpus alone, as Module 5 will search it; frozen before training."""
+    embedder = load_embedder()
+    corpus = ns["split_pool"](read(ROOT / "evidence/rag_gold_v1.json")["payload"]["corpus"], [], "none")
+    vectors = embedder.encode([d["text"] for d in corpus], normalize_embeddings=True).astype("float32")
+    encode_query = lambda q: embedder.encode(BGE_PREFIX + q, normalize_embeddings=True).astype("float32")
+    retrieve = ns["make_retriever"](corpus, encode_query, vectors, "hybrid_rrf")
+    count_bge = lambda text: len(embedder.tokenizer(text, truncation=False)["input_ids"])
+    rows = probe_rows(ns, read(DATA / "m3_ood_probes.json"), retrieve, count_bge)
+    for row in rows:
+        print(f"{row['id']}: names {row['named_model']}, evidence {row['evidence_ids']}, "
+              f"{row['documented_model']} in evidence: {row['near_miss_in_evidence']}")
+    ns["freeze_record"](ROOT / "evidence/m3_ood_inputs_v1.json", {
+        "pool": f"Module 2 corpus only ({len(corpus)} records)", "retriever": "hybrid_rrf, k=4", "probes": rows})
 
 def qwen_counter(ns):
     from transformers import AutoTokenizer
@@ -224,7 +252,8 @@ def cmd_clean(ns):
     ns["freeze_record"](out / "m3_dataset_card_v1.json", card)
 
 
-COMMANDS = {"inputs": cmd_inputs, "trial": cmd_trial, "generate": cmd_generate, "check": cmd_check, "clean": cmd_clean}
+COMMANDS = {"inputs": cmd_inputs, "trial": cmd_trial, "generate": cmd_generate, "check": cmd_check,
+            "clean": cmd_clean, "probes": cmd_probes}
 
 
 def main():

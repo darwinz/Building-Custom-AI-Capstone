@@ -1,0 +1,16 @@
+{
+ "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506, as the Q6_K GGUF from unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+ "settings": "repo revision b750ec2299225e492f1bd27cab88a0a595fa848f; file Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf (19,345,952,288 bytes, SHA-256 e92f341791f7da41021d9ae7fac00a1c02aa007a09cb2ecabea748f73a206217, matching the published hash); served locally by llama.cpp llama-server 1.2.0 (build 13368, commit 7b923e60a) with -c 8192 -np 1 --jinja; OpenAI-style chat completions with temperature 0.15, seed 42, max_tokens 700; one call per note, no retries",
+ "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+ "revision": "b750ec2299225e492f1bd27cab88a0a595fa848f",
+ "file": "Mistral-Small-3.2-24B-Instruct-2506-Q6_K.gguf",
+ "bytes": 19345952288,
+ "sha256": "e92f341791f7da41021d9ae7fac00a1c02aa007a09cb2ecabea748f73a206217",
+ "llama_cpp": "llama-server 1.2.0 (build 13368, commit 7b923e60a)",
+ "server_flags": "-c 8192 -np 1 --jinja",
+ "request": {
+  "temperature": 0.15,
+  "seed": 42,
+  "max_tokens": 700
+ }
+}

@@ -454,6 +454,20 @@ def test_generate_resumes(tmp_path):
     assert [json.loads(line)["id"] for line in out.read_text().splitlines()] == ["a", "b", "c"]
 
 
+
+def test_probe_rows_name_the_near_miss_model():
+    ns = pure_namespace("setup", "rules", "inputs")
+    spec = {"source": "spec_kettle", "text": "KT-2000 electric kettle. Lid assembly part PP-114.", "kind": "spec"}
+    review = {"source": "review_1", "text": "My kettle lid broke.", "kind": "review"}
+    rows = _m3_data().probe_rows(ns, [{"id": "probe-01", "note": "KT-2100 kettle. worn_hinge_pin: worn; moderate.",
+                                       "near_miss": "KT-2000"}], lambda q, k: [spec, review], lambda t: len(t.split()))
+    (row,) = rows
+    assert (row["id"], row["named_model"], row["documented_model"]) == ("probe-01", "KT-2100", "KT-2000")
+    assert row["evidence_ids"] == ["spec_kettle", "review_1"] and row["near_miss_in_evidence"] is True
+    assert risklens_support.make_input(*risklens_support.split_input(row)) == row["input"]
+    assert set(row) == {"id", "named_model", "documented_model", "note", "input", "evidence_ids", "n_trimmed",
+                        "near_miss_in_evidence"}
+
 # ---- Task 5: cleaning, split and card ----------------------------------------------
 import numpy as np
 
