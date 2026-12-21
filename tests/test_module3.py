@@ -233,8 +233,11 @@ def _data(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+N_DESIGNED = 296  # the notes the spec planned; the rest were added to training when review left too few covered rows
+
+
 def test_authored_counts():
-    docs, scenarios = _data("m3_product_docs.json"), _data("m3_scenarios.json")
+    docs, scenarios = _data("m3_product_docs.json"), _data("m3_scenarios.json")[:N_DESIGNED]
     counts = Counter((s["split"], s["covered"]) for s in scenarios)
     assert counts == {("train", True): 188, ("train", False): 48, ("validation", True): 16, ("validation", False): 4,
                       ("test", True): 32, ("test", False): 8}
@@ -243,7 +246,7 @@ def test_authored_counts():
 
 def test_case_mix_per_product():
     mix = defaultdict(Counter)
-    for s in _data("m3_scenarios.json"):
+    for s in _data("m3_scenarios.json")[:N_DESIGNED]:
         mix[s["product"]][s["case"]] += 1
     for product, cases in mix.items():
         if product in ORIGINALS:
@@ -253,6 +256,27 @@ def test_case_mix_per_product():
         else:
             assert cases == {"supported": 4, "condition": 2, "not_established": 2}, product
 
+
+
+def test_extra_notes_are_covered_training_notes_for_existing_products():
+    scenarios = _data("m3_scenarios.json")
+    designed, extra = scenarios[:N_DESIGNED], scenarios[N_DESIGNED:]
+    train_products = {s["product"] for s in designed if s["split"] == "train" and s["covered"]}
+    assert len(extra) == 67
+    assert all(s["split"] == "train" and s["covered"] and s["product"] in train_products for s in extra)
+    assert {s["case"] for s in extra} <= {"supported", "condition", "not_established"}
+
+
+def test_no_product_is_mostly_cause_not_established_in_approved_training_rows():
+    """Spec §3: few notes per product, so that 'cannot be determined' is never the usual answer for a product."""
+    rows = {r["id"]: r for r in _data("m3_rows.json")}
+    review = {d["id"]: d["decision"] for d in _data("m3_review.json")["claude"]}
+    mix = defaultdict(Counter)
+    for rid, decision in review.items():
+        row = rows[rid]
+        if decision == "approve" and row["split"] == "train" and row["covered"]:
+            mix[row["product"]][row["case"]] += 1
+    assert all(c["not_established"] * 2 <= sum(c.values()) for c in mix.values()), dict(mix)
 
 def test_each_document_pair_has_six_facts():
     facts, n_docs = Counter(), Counter()

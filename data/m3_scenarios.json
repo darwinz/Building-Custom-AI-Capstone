@@ -3898,5 +3898,839 @@
   "severity": null,
   "note": "Bottle. label_residue: Strips of old label and glue cling to the front.",
   "key_docs": []
+ },
+ {
+  "id": "humidifier-09",
+  "product": "humidifier",
+  "product_type": "Humidifier",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "damp_patches",
+  "severity": "minor",
+  "note": "Humidifier. damp_patches: The shelf beside the humidifier is damp and water-marked each morning; minor.",
+  "key_docs": [
+   "m3_humidifier_spec"
+  ]
+ },
+ {
+  "id": "cordless_drill-09",
+  "product": "cordless_drill",
+  "product_type": "Cordless drill",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "chipped_gears",
+  "severity": "moderate",
+  "note": "Cordless drill. chipped_gears: The gearbox grinds and slips out of gear when the speed switch is moved; moderate.",
+  "key_docs": [
+   "m3_cordless_drill_spec"
+  ]
+ },
+ {
+  "id": "can_opener-09",
+  "product": "can_opener",
+  "product_type": "Can opener",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "falling_lids",
+  "severity": "minor",
+  "note": "Can opener. falling_lids: Cut lids drop into the food instead of staying on the opener; minor.",
+  "key_docs": [
+   "m3_can_opener_service"
+  ]
+ },
+ {
+  "id": "string_trimmer-09",
+  "product": "string_trimmer",
+  "product_type": "String trimmer",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "snapping_line",
+  "severity": "moderate",
+  "note": "String trimmer. snapping_line: The line snaps off short every few minutes of cutting; moderate.",
+  "key_docs": [
+   "m3_string_trimmer_service"
+  ]
+ },
+ {
+  "id": "electric_scooter-09",
+  "product": "electric_scooter",
+  "product_type": "Electric scooter",
+  "split": "train",
+  "covered": true,
+  "case": "condition",
+  "defect": "water_under_deck",
+  "severity": "moderate",
+  "note": "Electric scooter. water_under_deck: Water runs out from under the deck after a ride; moderate.",
+  "key_docs": [
+   "m3_electric_scooter_service"
+  ]
+ },
+ {
+  "id": "paper_shredder-09",
+  "product": "paper_shredder",
+  "product_type": "Paper shredder",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "browned_motor_end",
+  "severity": "moderate",
+  "note": "Paper shredder. browned_motor_end: The plastic at the motor end has turned brown; moderate.",
+  "key_docs": [
+   "m3_paper_shredder_service"
+  ]
+ },
+ {
+  "id": "camping_stove-09",
+  "product": "camping_stove",
+  "product_type": "Camping stove",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "rusty_burner",
+  "severity": null,
+  "note": "Camping stove. rusty_burner: Orange rust has spread over the burner head.",
+  "key_docs": [
+   "m3_camping_stove_service"
+  ]
+ },
+ {
+  "id": "steam_iron-09",
+  "product": "steam_iron",
+  "product_type": "Steam iron",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "foggy_water_window",
+  "severity": "minor",
+  "note": "Steam iron. foggy_water_window: The water level window has turned cloudy from the inside; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "steam_iron-10",
+  "product": "steam_iron",
+  "product_type": "Steam iron",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "loose_heel_rest",
+  "severity": "minor",
+  "note": "Steam iron. loose_heel_rest: The heel rest at the back wobbles when the iron stands upright; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "coffee_maker-09",
+  "product": "coffee_maker",
+  "product_type": "Coffee maker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stiff_carafe_lid",
+  "severity": "minor",
+  "note": "Coffee maker. stiff_carafe_lid: The carafe lid is hard to press open when pouring; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "coffee_maker-10",
+  "product": "coffee_maker",
+  "product_type": "Coffee maker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "slow_clock",
+  "severity": "minor",
+  "note": "Coffee maker. slow_clock: The clock falls several minutes behind each day; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "rice_cooker-09",
+  "product": "rice_cooker",
+  "product_type": "Rice cooker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "cracked_measuring_cup",
+  "severity": "minor",
+  "note": "Rice cooker. cracked_measuring_cup: The measuring cup has a crack along its rim; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "rice_cooker-10",
+  "product": "rice_cooker",
+  "product_type": "Rice cooker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "buzzing_heater",
+  "severity": null,
+  "note": "Rice cooker. buzzing_heater: The cooker buzzes loudly while it heats.",
+  "key_docs": []
+ },
+ {
+  "id": "hair_dryer-09",
+  "product": "hair_dryer",
+  "product_type": "Hair dryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dead_cool_shot",
+  "severity": "moderate",
+  "note": "Hair dryer. dead_cool_shot: The cool shot button does nothing when pressed; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "hair_dryer-10",
+  "product": "hair_dryer",
+  "product_type": "Hair dryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "rattle_inside",
+  "severity": "moderate",
+  "note": "Hair dryer. rattle_inside: Something rattles inside the body when the dryer is shaken; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "vacuum_cleaner-09",
+  "product": "vacuum_cleaner",
+  "product_type": "Vacuum cleaner",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "sticking_power_pedal",
+  "severity": "moderate",
+  "note": "Vacuum cleaner. sticking_power_pedal: The power pedal sticks down after being pressed; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "vacuum_cleaner-10",
+  "product": "vacuum_cleaner",
+  "product_type": "Vacuum cleaner",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "yellowed_cup",
+  "severity": null,
+  "note": "Vacuum cleaner. yellowed_cup: The clear dust cup has turned yellow.",
+  "key_docs": []
+ },
+ {
+  "id": "humidifier-10",
+  "product": "humidifier",
+  "product_type": "Humidifier",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "humming_base",
+  "severity": "minor",
+  "note": "Humidifier. humming_base: The base hums loudly through the night; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "air_fryer-09",
+  "product": "air_fryer",
+  "product_type": "Air fryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "sticking_timer_dial",
+  "severity": "moderate",
+  "note": "Air fryer. sticking_timer_dial: The timer dial sticks halfway round; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "air_fryer-10",
+  "product": "air_fryer",
+  "product_type": "Air fryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "peeling_top_label",
+  "severity": "minor",
+  "note": "Air fryer. peeling_top_label: The printed cooking guide on the top is peeling off; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "microwave_oven-09",
+  "product": "microwave_oven",
+  "product_type": "Microwave oven",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dark_cavity_light",
+  "severity": "minor",
+  "note": "Microwave oven. dark_cavity_light: The light inside the cavity stays off while cooking; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "microwave_oven-10",
+  "product": "microwave_oven",
+  "product_type": "Microwave oven",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "endless_beeping",
+  "severity": "minor",
+  "note": "Microwave oven. endless_beeping: The oven keeps beeping after the door is opened; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "cordless_drill-10",
+  "product": "cordless_drill",
+  "product_type": "Cordless drill",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dead_work_light",
+  "severity": "minor",
+  "note": "Cordless drill. dead_work_light: The small work light on the drill no longer comes on; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "desk_lamp-09",
+  "product": "desk_lamp",
+  "product_type": "Desk lamp",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "self_switching_touch_pad",
+  "severity": "moderate",
+  "note": "Desk lamp. self_switching_touch_pad: The touch pad turns the lamp off by itself; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "desk_lamp-10",
+  "product": "desk_lamp",
+  "product_type": "Desk lamp",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stiff_base_swivel",
+  "severity": "minor",
+  "note": "Desk lamp. stiff_base_swivel: The base no longer turns on its swivel; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "can_opener-10",
+  "product": "can_opener",
+  "product_type": "Can opener",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "grinding_start",
+  "severity": "moderate",
+  "note": "Can opener. grinding_start: The motor grinds loudly before the wheel starts to turn; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "pressure_cooker-09",
+  "product": "pressure_cooker",
+  "product_type": "Pressure cooker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "cracked_condensation_cup",
+  "severity": "minor",
+  "note": "Pressure cooker. cracked_condensation_cup: The condensation cup on the back has a crack; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "pressure_cooker-10",
+  "product": "pressure_cooker",
+  "product_type": "Pressure cooker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "jumping_timer",
+  "severity": "moderate",
+  "note": "Pressure cooker. jumping_timer: The countdown timer jumps ahead by several minutes; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "air_purifier-09",
+  "product": "air_purifier",
+  "product_type": "Air purifier",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "clicking_top",
+  "severity": null,
+  "note": "Air purifier. clicking_top: A clicking sound comes from the top while the unit runs.",
+  "key_docs": []
+ },
+ {
+  "id": "air_purifier-10",
+  "product": "air_purifier",
+  "product_type": "Air purifier",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dead_timer_button",
+  "severity": "minor",
+  "note": "Air purifier. dead_timer_button: The timer button no longer responds when pressed; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "electric_blanket-09",
+  "product": "electric_blanket",
+  "product_type": "Electric blanket",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dim_level_lights",
+  "severity": "minor",
+  "note": "Electric blanket. dim_level_lights: The level lights on the controller are too dim to read; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "electric_blanket-10",
+  "product": "electric_blanket",
+  "product_type": "Electric blanket",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "slack_corner_straps",
+  "severity": null,
+  "note": "Electric blanket. slack_corner_straps: The elastic corner straps have gone slack.",
+  "key_docs": []
+ },
+ {
+  "id": "string_trimmer-10",
+  "product": "string_trimmer",
+  "product_type": "String trimmer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "sliding_assist_handle",
+  "severity": "moderate",
+  "note": "String trimmer. sliding_assist_handle: The front assist handle slides along the shaft; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "baby_monitor-09",
+  "product": "baby_monitor",
+  "product_type": "Baby monitor",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "silent_parent_unit",
+  "severity": "severe",
+  "note": "Baby monitor. silent_parent_unit: The parent unit shows the picture but plays no sound; severe.",
+  "key_docs": []
+ },
+ {
+  "id": "baby_monitor-10",
+  "product": "baby_monitor",
+  "product_type": "Baby monitor",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "scratched_screen",
+  "severity": "minor",
+  "note": "Baby monitor. scratched_screen: The parent unit screen is covered in fine scratches; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "headphones-09",
+  "product": "headphones",
+  "product_type": "Wireless headphones",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "one_cup_silent",
+  "severity": "moderate",
+  "note": "Wireless headphones. one_cup_silent: Sound plays only in the left cup; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "headphones-10",
+  "product": "headphones",
+  "product_type": "Wireless headphones",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dropping_connection",
+  "severity": null,
+  "note": "Wireless headphones. dropping_connection: The headphones lose their connection every few minutes.",
+  "key_docs": []
+ },
+ {
+  "id": "electric_scooter-10",
+  "product": "electric_scooter",
+  "product_type": "Electric scooter",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "worn_grip_tape",
+  "severity": "minor",
+  "note": "Electric scooter. worn_grip_tape: The grip tape on the deck has worn smooth; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "treadmill-09",
+  "product": "treadmill",
+  "product_type": "Treadmill",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "squeaking_frame",
+  "severity": null,
+  "note": "Treadmill. squeaking_frame: The frame squeaks with every step.",
+  "key_docs": []
+ },
+ {
+  "id": "treadmill-10",
+  "product": "treadmill",
+  "product_type": "Treadmill",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stuck_incline",
+  "severity": "moderate",
+  "note": "Treadmill. stuck_incline: The incline will not rise above level; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "stand_mixer-09",
+  "product": "stand_mixer",
+  "product_type": "Stand mixer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "wobbling_bowl",
+  "severity": "moderate",
+  "note": "Stand mixer. wobbling_bowl: The bowl wobbles in its clamp plate while mixing; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "paper_shredder-10",
+  "product": "paper_shredder",
+  "product_type": "Paper shredder",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "reverse_only",
+  "severity": "moderate",
+  "note": "Paper shredder. reverse_only: The shredder runs only in reverse; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "camping_stove-10",
+  "product": "camping_stove",
+  "product_type": "Camping stove",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stiff_control_knob",
+  "severity": "moderate",
+  "note": "Camping stove. stiff_control_knob: The control knob is very hard to turn; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "kettle-05",
+  "product": "kettle",
+  "product_type": "Kettle",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "loose_handle",
+  "severity": "moderate",
+  "note": "Kettle. loose_handle: The handle moves slightly against the glass body; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "toaster-05",
+  "product": "toaster",
+  "product_type": "Toaster",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "free_spinning_dial",
+  "severity": "minor",
+  "note": "Toaster. free_spinning_dial: The browning dial spins without clicking into its settings; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "blender-05",
+  "product": "blender",
+  "product_type": "Blender",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dripping_jar_base",
+  "severity": "moderate",
+  "note": "Blender. dripping_jar_base: Liquid drips from the bottom of the jar while blending; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "coffee_maker-11",
+  "product": "coffee_maker",
+  "product_type": "Coffee maker",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "plate_shuts_off",
+  "severity": "minor",
+  "note": "Coffee maker. plate_shuts_off: The warming plate switches itself off after two hours; minor.",
+  "key_docs": [
+   "m3_coffee_maker_spec"
+  ]
+ },
+ {
+  "id": "vacuum_cleaner-11",
+  "product": "vacuum_cleaner",
+  "product_type": "Vacuum cleaner",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "soaked_brush_roll",
+  "severity": "moderate",
+  "note": "Vacuum cleaner. soaked_brush_roll: The brush roll is soaked and smells after the machine was run over a wet floor; moderate.",
+  "key_docs": [
+   "m3_vacuum_cleaner_spec"
+  ]
+ },
+ {
+  "id": "humidifier-11",
+  "product": "humidifier",
+  "product_type": "Humidifier",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "stops_by_morning",
+  "severity": "minor",
+  "note": "Humidifier. stops_by_morning: The humidifier stops by itself about a day after the tank was filled; minor.",
+  "key_docs": [
+   "m3_humidifier_spec"
+  ]
+ },
+ {
+  "id": "cordless_drill-11",
+  "product": "cordless_drill",
+  "product_type": "Cordless drill",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "stalls_in_brick",
+  "severity": "moderate",
+  "note": "Cordless drill. stalls_in_brick: The drill stalls when boring a 16 mm hole in brick; moderate.",
+  "key_docs": [
+   "m3_cordless_drill_spec"
+  ]
+ },
+ {
+  "id": "can_opener-11",
+  "product": "can_opener",
+  "product_type": "Can opener",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "wide_lid_drops",
+  "severity": "minor",
+  "note": "Can opener. wide_lid_drops: Lids from a large catering can fall off the magnet; minor.",
+  "key_docs": [
+   "m3_can_opener_spec"
+  ]
+ },
+ {
+  "id": "pressure_cooker-11",
+  "product": "pressure_cooker",
+  "product_type": "Pressure cooker",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "foam_at_valve",
+  "severity": "moderate",
+  "note": "Pressure cooker. foam_at_valve: Foam sprayed from the valve while a full pot of beans was cooking; moderate.",
+  "key_docs": [
+   "m3_pressure_cooker_spec"
+  ]
+ },
+ {
+  "id": "baby_monitor-11",
+  "product": "baby_monitor",
+  "product_type": "Baby monitor",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "picture_drops_upstairs",
+  "severity": "moderate",
+  "note": "Baby monitor. picture_drops_upstairs: The picture drops out when the parent unit is two floors and several walls away; moderate.",
+  "key_docs": [
+   "m3_baby_monitor_spec"
+  ]
+ },
+ {
+  "id": "treadmill-11",
+  "product": "treadmill",
+  "product_type": "Treadmill",
+  "split": "train",
+  "covered": true,
+  "case": "supported",
+  "defect": "belt_will_not_start",
+  "severity": null,
+  "note": "Treadmill. belt_will_not_start: The belt will not start, and the safety key hangs loose on its cord.",
+  "key_docs": [
+   "m3_treadmill_spec"
+  ]
+ },
+ {
+  "id": "steam_iron-11",
+  "product": "steam_iron",
+  "product_type": "Steam iron",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stiff_steam_slider",
+  "severity": "minor",
+  "note": "Steam iron. stiff_steam_slider: The steam control slider is hard to move; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "coffee_maker-12",
+  "product": "coffee_maker",
+  "product_type": "Coffee maker",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stuck_brew_button",
+  "severity": "moderate",
+  "note": "Coffee maker. stuck_brew_button: The brew button stays pressed in; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "hair_dryer-11",
+  "product": "hair_dryer",
+  "product_type": "Hair dryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "rubbed_off_marks",
+  "severity": "minor",
+  "note": "Hair dryer. rubbed_off_marks: The printed setting marks on the switch have rubbed off; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "vacuum_cleaner-12",
+  "product": "vacuum_cleaner",
+  "product_type": "Vacuum cleaner",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "snapped_carry_handle",
+  "severity": "moderate",
+  "note": "Vacuum cleaner. snapped_carry_handle: The carry handle has snapped at one end; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "air_fryer-11",
+  "product": "air_fryer",
+  "product_type": "Air fryer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "missing_rubber_foot",
+  "severity": "minor",
+  "note": "Air fryer. missing_rubber_foot: One rubber foot has come off the base; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "microwave_oven-11",
+  "product": "microwave_oven",
+  "product_type": "Microwave oven",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "sticking_door_button",
+  "severity": "moderate",
+  "note": "Microwave oven. sticking_door_button: The door release button sticks in; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "treadmill-12",
+  "product": "treadmill",
+  "product_type": "Treadmill",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "blank_pulse_grips",
+  "severity": "minor",
+  "note": "Treadmill. blank_pulse_grips: The pulse grips on the handrails show no reading; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "stand_mixer-10",
+  "product": "stand_mixer",
+  "product_type": "Stand mixer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "catching_speed_lever",
+  "severity": "moderate",
+  "note": "Stand mixer. catching_speed_lever: The speed lever catches between settings; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "electric_scooter-11",
+  "product": "electric_scooter",
+  "product_type": "Electric scooter",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "blank_battery_bars",
+  "severity": "moderate",
+  "note": "Electric scooter. blank_battery_bars: The battery bars on the display stay blank; moderate.",
+  "key_docs": []
+ },
+ {
+  "id": "baby_monitor-12",
+  "product": "baby_monitor",
+  "product_type": "Baby monitor",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "dead_volume_buttons",
+  "severity": "minor",
+  "note": "Baby monitor. dead_volume_buttons: The volume buttons no longer change the sound level; minor.",
+  "key_docs": []
+ },
+ {
+  "id": "headphones-11",
+  "product": "headphones",
+  "product_type": "Wireless headphones",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "echo_on_calls",
+  "severity": null,
+  "note": "Wireless headphones. echo_on_calls: Callers hear an echo of their own voice.",
+  "key_docs": []
+ },
+ {
+  "id": "string_trimmer-11",
+  "product": "string_trimmer",
+  "product_type": "String trimmer",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "cloudy_guard",
+  "severity": null,
+  "note": "String trimmer. cloudy_guard: The clear debris guard has turned cloudy.",
+  "key_docs": []
+ },
+ {
+  "id": "electric_blanket-11",
+  "product": "electric_blanket",
+  "product_type": "Electric blanket",
+  "split": "train",
+  "covered": true,
+  "case": "not_established",
+  "defect": "stiff_heat_slider",
+  "severity": "minor",
+  "note": "Electric blanket. stiff_heat_slider: The heat slider on the controller is hard to move; minor.",
+  "key_docs": []
  }
 ]
