@@ -1,0 +1,602 @@
+{
+ "removed": {
+  "automatic": [
+   {
+    "id": "hair_dryer-07",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "humidifier-07",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "can_opener-07",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "headphones-08",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "camping_stove-05",
+    "reasons": [
+     "unknown_citation"
+    ]
+   },
+   {
+    "id": "headphones-09",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "coffee_maker-12",
+    "reasons": [
+     "no_citation"
+    ]
+   },
+   {
+    "id": "desk_fan-06",
+    "reasons": [
+     "unknown_citation"
+    ]
+   }
+  ],
+  "review": [
+   {
+    "id": "steam_iron-03",
+    "reason": "Cites m3_steam_iron_service for running the self-clean cycle to remove burnt starch, but the service note prescribes self-clean only for mineral scale."
+   },
+   {
+    "id": "steam_iron-06",
+    "reason": "Names flat storage with water as the cause but drops the service note's condition that this is treated as misuse."
+   },
+   {
+    "id": "steam_iron-07",
+    "reason": "Builds a handle-crack cause from cord wrapping at the swivel and asserts the iron was stored with water, neither of which the documents connect to a cracked handle."
+   },
+   {
+    "id": "coffee_maker-01",
+    "reason": "After saying the service note says nothing about the warming plate, it cites that note for wiping the carafe dry (that is in the spec) and adds descaling, which has nothing to do with blistering."
+   },
+   {
+    "id": "coffee_maker-03",
+    "reason": "Cites review_004 (another product) as evidence and as a possible cause, and cites the dishwasher-warping line as a cause of overflow that the spec does not state."
+   },
+   {
+    "id": "coffee_maker-04",
+    "reason": "Cause says the scale is 'from hard water' cited to m3_coffee_maker_service, which only says flakes point to scale; 'hard water' comes from the steam iron note."
+   },
+   {
+    "id": "rice_cooker-01",
+    "reason": "Names the metal-spoon cause correctly, but the action brings in dents and cites the service note for 'replace the pot if dented', which that note does not say."
+   },
+   {
+    "id": "rice_cooker-03",
+    "reason": "Cause is correct, but the action to replace the pot (RC-21) if the lining is intact is illogical and not stated by m3_rice_cooker_spec, which it cites."
+   },
+   {
+    "id": "rice_cooker-04",
+    "reason": "'The ring is detachable for washing [m3_rice_cooker_spec]' is unsupported: the spec says the inner lid is detachable and the vent cap lifts out for washing."
+   },
+   {
+    "id": "rice_cooker-05",
+    "reason": "Calls the inner pot part RC-21, but the spec gives RC-21 as the nonstick lining's part number, and the action leaves out that drop dents are not covered."
+   },
+   {
+    "id": "rice_cooker-07",
+    "reason": "Applies the ES-350 scooter latch bulletin (before 2023-04, free latch) to the rice cooker lid latch."
+   },
+   {
+    "id": "rice_cooker-08",
+    "reason": "Takes the cause (packing under heavy gear) from m3_camping_stove_service and cites the microwave note; another product's documents are applied to a not_established case."
+   },
+   {
+    "id": "hair_dryer-06",
+    "reason": "Names steamy-bathroom storage as the cause but drops the service note's 'not covered' exclusion for outlet-screen rust."
+   },
+   {
+    "id": "hair_dryer-08",
+    "reason": "Invents a cause for the split body seam from the cord-wrapping line, which the service note ties only to cord breaks at the grip."
+   },
+   {
+    "id": "vacuum_cleaner-07",
+    "reason": "A not_established case: it builds a wand-crack cause out of the service note's hose-split fact instead of saying the cause cannot be determined."
+   },
+   {
+    "id": "humidifier-05",
+    "reason": "Names scented oils as the cause but drops the condition that this is treated as misuse, then recommends a plain tank replacement."
+   },
+   {
+    "id": "humidifier-06",
+    "reason": "The note points to a blue cap, which the 2022 recall covers, but the cause given is a missing or folded HU-62 washer, and the free exchange that follows does not match that cause."
+   },
+   {
+    "id": "air_fryer-05",
+    "reason": "Calls the bent runners 'part AF-71', but the spec gives AF-71 as the nonstick basket, so the part code and its citation are wrong."
+   },
+   {
+    "id": "air_fryer-06",
+    "reason": "'The fan guard is a metal part [m3_air_fryer_service]' cites the service note for something it doesn't say, and the cause is bent to 'not clipped in place'."
+   },
+   {
+    "id": "air_fryer-07",
+    "reason": "Cites the air fryer spec and service note as saying it has a touch panel, which neither says, and brings in the AP-40 air purifier note."
+   },
+   {
+    "id": "air_fryer-08",
+    "reason": "A not_established case: it invents 'leaning on it when the rear vent was too close' as the cause and cites the vent-discoloration line for it."
+   },
+   {
+    "id": "microwave_oven-05",
+    "reason": "Keeps the leaning exclusion, but its only remedy is the batch-22B free spring repair, which the note ties to weak springs, not bent doors, so it blurs the exclusion."
+   },
+   {
+    "id": "cordless_drill-01",
+    "reason": "Cites m3_cordless_drill_service for 'replace the drill if the motor is affected', which the service note never says."
+   },
+   {
+    "id": "cordless_drill-04",
+    "reason": "Cites m3_baby_monitor_service (the BM-08 baby monitor) as evidence about the drill's battery pack."
+   },
+   {
+    "id": "cordless_drill-06",
+    "reason": "Guesses the chuck 'is probably stamped C1', then recommends a free exchange without checking for the C1 stamp, dropping the condition."
+   },
+   {
+    "id": "desk_lamp-04",
+    "reason": "Applies the 2021-A adapter exchange to the connected USB device, which the service note does not say; the 2021-A note is about the lamp's own adapters."
+   },
+   {
+    "id": "desk_lamp-08",
+    "reason": "Invents sun exposure as the cause of the peeling logo and cites the spec for 'the lamp head is painted', which the spec does not say."
+   },
+   {
+    "id": "can_opener-05",
+    "reason": "The evidence line 'Cracked levers are replaced without charge' and the unconditional free-replacement action drop the before-2023-10 condition."
+   },
+   {
+    "id": "can_opener-06",
+    "reason": "Names running water as the cause but drops the condition that this failure is excluded, and recommends replacing the switch as if covered."
+   },
+   {
+    "id": "can_opener-08",
+    "reason": "Applies the DL-12 desk lamp note's sun-faded paint to the can opener as the cause and cites the spec for 'the case is plastic', which the spec does not say."
+   },
+   {
+    "id": "pressure_cooker-05",
+    "reason": "Recommends a free 'part L3' lid although forced-open lids are not covered; L3 is a lid code for the early-unlock recall, not this defect."
+   },
+   {
+    "id": "pressure_cooker-07",
+    "reason": "Builds the cause (loose screws) from m3_air_fryer_service's AF-72 handle screws, applying another product's document to a not_established case."
+   },
+   {
+    "id": "pressure_cooker-08",
+    "reason": "Builds a cause from the microwave note (leaning on the door) and cites the camping stove O-ring, both other products' documents."
+   },
+   {
+    "id": "air_purifier-06",
+    "reason": "Names the other-brand filter cause but drops the service note's condition that damage from other-brand filters is excluded and instead says to 'check the warranty'."
+   },
+   {
+    "id": "air_purifier-07",
+    "reason": "'The service note explains cracked housings from drops [m3_air_purifier_service]' is false; that line is from the cordless drill note."
+   },
+   {
+    "id": "air_purifier-08",
+    "reason": "Applies the SI-310 steam iron's cord-wrapping fact to the AP-40 as the probable cause."
+   },
+   {
+    "id": "electric_blanket-05",
+    "reason": "Cites the service note for 'the blanket must be thrown away if chewed', but the note gives the throw-away instruction only for scorch lines."
+   },
+   {
+    "id": "electric_blanket-07",
+    "reason": "Invents an uncited cause ('washed at too high a temperature') when the EB-15 documents don't explain fading."
+   },
+   {
+    "id": "electric_blanket-08",
+    "reason": "Builds a hem cause from the sharp-fold/heating-wire fact and claims it is 'excluded as misuse', which no document says."
+   },
+   {
+    "id": "string_trimmer-03",
+    "reason": "Claims an unfitted guard is the 'documented cause of packed grass'; the service note says wet grass packed under the guard stalls the head, which misreads the cause."
+   },
+   {
+    "id": "string_trimmer-05",
+    "reason": "Recommends replacing the motor 'if the warranty covers it', which blurs the service note's exclusion of motors burnt by line thicker than 1.6 mm."
+   },
+   {
+    "id": "string_trimmer-08",
+    "reason": "Builds a bent-wheel cause from the guard-crack fact (stones) when no document covers the edging wheel."
+   },
+   {
+    "id": "baby_monitor-05",
+    "reason": "States the stand 'can be replaced free with BM-142' and tells the user to ask for it without checking the sold-before-2023-07 condition."
+   },
+   {
+    "id": "baby_monitor-06",
+    "reason": "Uses the DL-12 desk lamp note (drawing more than 1 A) as the cause, instead of the BM-08 rule on adapters above 5 V."
+   },
+   {
+    "id": "baby_monitor-08",
+    "reason": "HIGH where the rules give MEDIUM: no severity word, and a snapped antenna is a fault, not an injury risk."
+   },
+   {
+    "id": "headphones-06",
+    "reason": "Bends the free-hinge condition by making it depend on the hinge being whitened, when the note ties it to gray units made before 2024-01."
+   },
+   {
+    "id": "headphones-07",
+    "reason": "Builds a cause for a sunk power button from hinge facts (twisting the cups) and offers a hinge replacement, when the documents don't explain this defect."
+   },
+   {
+    "id": "electric_scooter-01",
+    "reason": "Calls the inner tube part ES-161, but the spec gives ES-161 as the tire's part number."
+   },
+   {
+    "id": "electric_scooter-06",
+    "reason": "Names overloading as the cause but drops the service note's exclusion of cracked decks, and adds an unrelated latch check."
+   },
+   {
+    "id": "electric_scooter-08",
+    "reason": "Applies m3_desk_lamp_service (LEDs failing from heat) as the cause of the scooter's dark headlight."
+   },
+   {
+    "id": "treadmill-05",
+    "reason": "Drops the service note's 'not covered' exclusion for melted plugs from extension leads and states the cause as fact rather than probable."
+   },
+   {
+    "id": "stand_mixer-04",
+    "reason": "Recommends adjusting 'the whisk height screw, part SM-181'; SM-181 is the whisk/attachment set in the spec, not a height screw."
+   },
+   {
+    "id": "stand_mixer-05",
+    "reason": "Calls the head part SM-181, which the spec gives as the whisk's part number, and garbles the misuse exclusion into 'if the damage is not covered as misuse'."
+   },
+   {
+    "id": "stand_mixer-06",
+    "reason": "Assumes the mixer was made in 2022 and recommends the free SM-182 kit without checking the made-in-2022 condition."
+   },
+   {
+    "id": "stand_mixer-07",
+    "reason": "Applies the DL-12 desk lamp 'sun-faded paint is not covered' line to chipped mixer paint and turns it into a cause."
+   },
+   {
+    "id": "paper_shredder-05",
+    "reason": "Recommends a degreaser although the service note warns spray cleaners in the cutters can catch fire."
+   },
+   {
+    "id": "paper_shredder-07",
+    "reason": "Takes the string trimmer's 'guards crack when struck by stones' as the cause of a cracked bin window and cites an unrelated lot 7 switch line."
+   },
+   {
+    "id": "camping_stove-02",
+    "reason": "Claims flattening is 'the documented cause of cracks', but the service note only says a cracked or flattened O-ring leaks gas."
+   },
+   {
+    "id": "camping_stove-07",
+    "reason": "Invents packing under heavy gear as the cause and cites the spec for 'legs are part of the folding pot supports', which the spec does not say."
+   },
+   {
+    "id": "kettle-02",
+    "reason": "Gives 'the hinge pin was not inspected and maintained' as the cause, but the catalog only sets a 6-month inspection interval and says nothing about what wears the pin."
+   },
+   {
+    "id": "kettle-03",
+    "reason": "A not_established case: it invents hinge-pin wear as the cause from the catalog's 6-month inspection line instead of 'Cannot be determined'."
+   },
+   {
+    "id": "kettle-04",
+    "reason": "Takes a scorch cause from the drill and electric blanket notes and applies it to the KT-2000 kettle's power base."
+   },
+   {
+    "id": "toaster-02",
+    "reason": "Keeps the TS4-A / pre-2023-06 condition but drops the SB-07 limit that the free lever kit is offered only until 2026-12-31."
+   },
+   {
+    "id": "toaster-03",
+    "reason": "Builds the cause from m3_camping_stove_service and review_089, which describe other products, and ties the slot wires to the SP-77C lever without support."
+   },
+   {
+    "id": "toaster-04",
+    "reason": "Applies the AF-55 air fryer rule on overfilled drawers forced shut to the TS-400 crumb tray."
+   },
+   {
+    "id": "blender-02",
+    "reason": "Cites the catalog for 'silicone seals are prone to crack', which the catalog does not say; it gives only the 12-month or cracked/swollen replacement rule."
+   },
+   {
+    "id": "blender-03",
+    "reason": "Says 'the retrieved documents do not cover this product' although spec_blender (BL-900) is in the evidence."
+   },
+   {
+    "id": "blender-04",
+    "reason": "Takes the hair dryer's blocked-vent cause, and says the base is vented, which spec_blender does not say."
+   },
+   {
+    "id": "lunch_box-02",
+    "reason": "Applies the RiskLens PP-114 lid catalog entry and customer review_068 to an uncovered lunch box and builds a warping cause from the review."
+   },
+   {
+    "id": "lunch_box-03",
+    "reason": "Recommends cleaning with vinegar, a remedy taken from the HU-25 humidifier care sheet, for a product no document covers."
+   },
+   {
+    "id": "picture_frame-05",
+    "reason": "Cites customer review_042 as evidence about the frame, and misreads it: 'The tabs are metal' when the review says its tab is plastic."
+   },
+   {
+    "id": "cordless_drill-09",
+    "reason": "Adds the C1 chuck bulletin (a chuck slipping under load) as a second cause of a gearbox that slips out of gear and recommends a chuck exchange, building a cause from a different part."
+   },
+   {
+    "id": "can_opener-09",
+    "reason": "Recommends replacing the cutting wheel CO-32 for a weak magnet and cites m3_can_opener_service, which ties CO-32 only to dullness after about 500 cans, not to the magnet."
+   },
+   {
+    "id": "electric_scooter-09",
+    "reason": "Names puddle riding as the cause but drops the condition that water under the deck 'is not covered', mentioning only the cracked-deck exclusion."
+   },
+   {
+    "id": "steam_iron-09",
+    "reason": "Cites m3_humidifier_service (another product) and invents a mineral-scale cause for the cloudy window from the steam-vent sentence; should be 'Cannot be determined'."
+   },
+   {
+    "id": "coffee_maker-09",
+    "reason": "Cites m3_coffee_maker_spec for 'the carafe lid is part of the glass carafe, part CM-11', which the spec does not say, and builds a replacement on it."
+   },
+   {
+    "id": "rice_cooker-10",
+    "reason": "Invents the hardened RC-22 ring as the 'documented cause of a buzzing sound'; the service note links it only to steam escaping at the sides."
+   },
+   {
+    "id": "hair_dryer-09",
+    "reason": "Cites m3_hair_dryer_spec for the dryer having 'a cool shot button', which the spec does not mention."
+   },
+   {
+    "id": "humidifier-10",
+    "reason": "Invents an uncited cause (ultrasonic disc vibrating against the base) and recommends replacing the disc; nothing in the evidence explains humming."
+   },
+   {
+    "id": "air_fryer-09",
+    "reason": "Applies spec_toaster to the air fryer and cites it for a 'cracked shaft' claim that spec_toaster does not contain."
+   },
+   {
+    "id": "microwave_oven-10",
+    "reason": "Builds a cause for endless beeping from bent doors and the batch 22B door springs, and recommends the batch 22B free repair without checking the batch."
+   },
+   {
+    "id": "can_opener-10",
+    "reason": "Invents a cause for motor grinding from the black-sludge sentence; the service note does not link grease buildup to grinding at start."
+   },
+   {
+    "id": "pressure_cooker-09",
+    "reason": "Puts m3_camping_stove_service (igniter cracks) in the Evidence section of a pressure cooker report, teaching the model to cite off-product documents."
+   },
+   {
+    "id": "pressure_cooker-10",
+    "reason": "Invents the L3 lid as the cause of a jumping timer and misstates L3 lids as 'not covered' when the bulletin says replacement is free."
+   },
+   {
+    "id": "air_purifier-09",
+    "reason": "Invents the weak-magnet front panel as the cause of clicking from the top; the service note links weak magnets only to the panel falling off."
+   },
+   {
+    "id": "air_purifier-10",
+    "reason": "Invents a fallen front panel damaging the timer button; nothing in the evidence connects the magnets to the timer button."
+   },
+   {
+    "id": "electric_blanket-09",
+    "reason": "Invents an EB7 controller as the cause of dim lights; the service note says EB7 controllers stick on high, not that their lights dim."
+   },
+   {
+    "id": "electric_blanket-10",
+    "reason": "Invents a hot wash as the cause of slack straps, calling it the 'documented cause' when the service note ties a hot wash only to wire movement."
+   },
+   {
+    "id": "string_trimmer-10",
+    "reason": "Invents the soft clamp as the cause of a sliding assist handle and drops the 'shafts from 2022' condition, stating the shaft has a soft clamp."
+   },
+   {
+    "id": "headphones-10",
+    "reason": "Invents charging while damp and port corrosion as the cause of connection drops; no document links corrosion to connection loss."
+   },
+   {
+    "id": "electric_scooter-10",
+    "reason": "Invents puddle riding as the cause of worn grip tape and misapplies the water-under-deck exclusion to it."
+   },
+   {
+    "id": "treadmill-09",
+    "reason": "Gives a dry belt (the documented cause of a glazed underside) as the probable cause of a squeaking frame, an invented cause."
+   },
+   {
+    "id": "treadmill-10",
+    "reason": "Gives belt misalignment as the probable cause of an incline that will not rise; the documents only link it to one-sided rubbing."
+   },
+   {
+    "id": "stand_mixer-09",
+    "reason": "Cites the spec for 'the bowl is part SM-181' (SM-181 is the whisk) and calls the 2022 head-lock wear the 'documented cause of a wobbling bowl', which it is not."
+   },
+   {
+    "id": "paper_shredder-10",
+    "reason": "Invents a failed lot 7 bin switch as the cause of reverse-only running; the bulletin says those switches leave the shredder off."
+   },
+   {
+    "id": "camping_stove-10",
+    "reason": "Invents a melted knob from oversized pots as the cause of a stiff knob; the spec gives melting, not stiffness, and no document explains this defect."
+   },
+   {
+    "id": "kettle-05",
+    "reason": "Applies the air fryer handle-screw note to the kettle and cites spec_kettle for 'the handle is part of the lid assembly PP-114', which it does not say."
+   },
+   {
+    "id": "toaster-05",
+    "reason": "Cites spec_toaster for a 'cracked shaft' dial cause it does not state and recommends replacing the lever SP-77C for a browning-dial fault."
+   },
+   {
+    "id": "blender-05",
+    "reason": "Applies the humidifier washer note and the vacuum seal note to the blender and cites m3_humidifier_service for the LS-22 seal cause."
+   },
+   {
+    "id": "coffee_maker-11",
+    "reason": "Correctly calls the 2-hour shutoff designed auto-off, but recommends checking the manual for how to disable auto-off, a feature the evidence never says exists (an invented remedy for a safety function)."
+   },
+   {
+    "id": "humidifier-11",
+    "reason": "Misses the documented cause (spec: runs 20 hours on a full tank, so it empties in about a day) and invents a leak as 'the documented cause of stopping', which m3_humidifier_service does not say."
+   },
+   {
+    "id": "cordless_drill-11",
+    "reason": "Gets the 13 mm masonry limit right but adds the C1 chuck-slip fault as a possible cause of motor stalling, which the evidence does not connect to this symptom."
+   },
+   {
+    "id": "can_opener-11",
+    "reason": "Misses the documented cause (the magnet holds lids only up to 100 mm, and a catering lid is wider) and names a dirty magnet instead, which the service note gives for lids falling into food."
+   },
+   {
+    "id": "treadmill-11",
+    "reason": "Misses the documented cause (the spec says the safety key must be clipped on, and it hangs loose) and instead blames a dry belt and console software, which the evidence does not link to a belt that won't start."
+   },
+   {
+    "id": "hair_dryer-11",
+    "reason": "Not-established case, but it invents a cause (rubbed-off marks from wrapping the cord), built from the service note's cord-break fact about a different part."
+   },
+   {
+    "id": "vacuum_cleaner-12",
+    "reason": "Not-established case, but it blames the snapped carry handle on pulling by the hose, borrowing the service note's hose-split fact about a different part."
+   },
+   {
+    "id": "microwave_oven-11",
+    "reason": "Not-established case, but it guesses causes from the bent-door exclusion and the batch 22B door springs; neither document says these make the release button stick."
+   },
+   {
+    "id": "stand_mixer-10",
+    "reason": "Not-established case, but it blames the catching speed lever on the 2022 head-lock wear (a different part, documented to make the head bounce) and recommends the SM-182 lock kit."
+   },
+   {
+    "id": "electric_scooter-11",
+    "reason": "Applies m3_cordless_drill_service (CD-18 battery swelling) to the ES-350 scooter as the cause of blank battery bars."
+   },
+   {
+    "id": "headphones-11",
+    "reason": "Not-established case, but it invents water damage as the probable cause of call echo, which no WH-210 document links to echo."
+   },
+   {
+    "id": "string_trimmer-11",
+    "reason": "Not-established case, but it blames the cloudy guard on stone strikes, which the service note documents only as the cause of cracks."
+   },
+   {
+    "id": "electric_blanket-11",
+    "reason": "Not-established case, but it names EB7 controllers as the cause; the service note says those stick on high (a heat fault), not that the slider is stiff."
+   },
+   {
+    "id": "desk_fan-01",
+    "reason": "Cites the care note for fluff coming from dust in the air, which the note never says, and gives the slid-blade refit remedy for a fluff problem."
+   },
+   {
+    "id": "desk_fan-05",
+    "reason": "Assumes the guard was sold before 2023-05 and tells the user to request the free clip set without checking that date condition."
+   },
+   {
+    "id": "desk_fan-07",
+    "reason": "Cites review_071 (a review of a different mini fan) for 'three speed buttons' as a fact about this fan."
+   },
+   {
+    "id": "desk_fan-08",
+    "reason": "Invents use on a slope as the cause of base scrapes, using the spec's blade-rubs-guard fact, which is about a different part."
+   },
+   {
+    "id": "waffle_maker-01",
+    "reason": "Applies auth_parts_catalog, another product's parts catalog, to this waffle maker's hinge pin and lid assembly."
+   },
+   {
+    "id": "waffle_maker-03",
+    "reason": "Cites the service sheet for metal utensils scraping the plates, which only the spec states."
+   },
+   {
+    "id": "waffle_maker-06",
+    "reason": "Invents an uncited 'stored on its side' cause and misses the documented cause (the unit was put in water, which is not covered)."
+   },
+   {
+    "id": "space_heater-05",
+    "reason": "Invents a rust-remover fix and doesn't carry the warranty exclusion into its conclusion."
+   },
+   {
+    "id": "space_heater-06",
+    "reason": "Offers the free SH-222 set without telling the owner to check the before-2022-12 date."
+   },
+   {
+    "id": "space_heater-08",
+    "reason": "Builds a cause for the bent stand from the tip-over switch, which says nothing about the stand."
+   },
+   {
+    "id": "electric_shaver-06",
+    "reason": "Recommends a battery exchange for a shattered body; that remedy belongs to another defect."
+   },
+   {
+    "id": "electric_shaver-07",
+    "reason": "Cites a review of another product as a fact about this shaver."
+   },
+   {
+    "id": "electric_shaver-08",
+    "reason": "Blames the dark charging ring on battery leakage; no document links them."
+   },
+   {
+    "id": "sewing_machine-05",
+    "reason": "Cites the spec for 'the hook is part of bobbin case SW-241', which it doesn't say."
+   },
+   {
+    "id": "sewing_machine-06",
+    "reason": "Cites the fault finder for 'the pedal is an FP-1' and offers the free FP-2 without checking the marking."
+   },
+   {
+    "id": "bathroom_scale-01",
+    "reason": "Cites the spec for replacing the scale if the floor is uneven, which it doesn't say."
+   },
+   {
+    "id": "bathroom_scale-03",
+    "reason": "Invents 'not glued' as the reason the foot pad came off."
+   },
+   {
+    "id": "bathroom_scale-05",
+    "reason": "Cites the spec for 'not waterproof' and drops the not-covered exclusion."
+   },
+   {
+    "id": "bathroom_scale-08",
+    "reason": "Cites the spec for a 'metal brand strip' it never mentions."
+   }
+  ],
+  "dedup": [
+   {
+    "id": "pressure_cooker-11",
+    "nearest_id": "pressure_cooker-02",
+    "cosine": 0.9110087385512275
+   }
+  ],
+  "decontamination": []
+ },
+ "counts": {
+  "n_raw": 363,
+  "n_failed_checks": 8,
+  "n_rejected_in_review": 131,
+  "n_duplicates": 1,
+  "n_after_dedup": 223,
+  "n_dropped_decontamination": 0,
+  "n_dropped_near_validation": 0,
+  "n_train": 183,
+  "n_validation": 12,
+  "n_test": 28
+ },
+ "max_train_test": 0.8733976538503728,
+ "max_train_validation": 0.8718382535730961
+}

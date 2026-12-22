@@ -1776,5 +1776,316 @@
    "reason": "Not-established case, but it names EB7 controllers as the cause; the service note says those stick on high (a heat fault), not that the slider is stiff."
   }
  ],
- "brandon": []
+ "brandon": [
+  {
+   "id": "bathroom_scale-01",
+   "decision": "reject",
+   "reason": "Cites the spec for replacing the scale if the floor is uneven, which it doesn't say."
+  },
+  {
+   "id": "bathroom_scale-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bathroom_scale-03",
+   "decision": "reject",
+   "reason": "Invents 'not glued' as the reason the foot pad came off."
+  },
+  {
+   "id": "bathroom_scale-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bathroom_scale-05",
+   "decision": "reject",
+   "reason": "Cites the spec for 'not waterproof' and drops the not-covered exclusion."
+  },
+  {
+   "id": "bathroom_scale-06",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bathroom_scale-07",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bathroom_scale-08",
+   "decision": "reject",
+   "reason": "Cites the spec for a 'metal brand strip' it never mentions."
+  },
+  {
+   "id": "bottle-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-05",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-06",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-07",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "bottle-08",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-05",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "electric_shaver-06",
+   "decision": "reject",
+   "reason": "Recommends a battery exchange for a shattered body; that remedy belongs to another defect."
+  },
+  {
+   "id": "electric_shaver-07",
+   "decision": "reject",
+   "reason": "Cites a review of another product as a fact about this shaver."
+  },
+  {
+   "id": "electric_shaver-08",
+   "decision": "reject",
+   "reason": "Blames the dark charging ring on battery leakage; no document links them."
+  },
+  {
+   "id": "sewing_machine-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "sewing_machine-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "sewing_machine-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "sewing_machine-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "sewing_machine-05",
+   "decision": "reject",
+   "reason": "Cites the spec for 'the hook is part of bobbin case SW-241', which it doesn't say."
+  },
+  {
+   "id": "sewing_machine-06",
+   "decision": "reject",
+   "reason": "Cites the fault finder for 'the pedal is an FP-1' and offers the free FP-2 without checking the marking."
+  },
+  {
+   "id": "sewing_machine-07",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "sewing_machine-08",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-05",
+   "decision": "reject",
+   "reason": "Invents a rust-remover fix and doesn't carry the warranty exclusion into its conclusion."
+  },
+  {
+   "id": "space_heater-06",
+   "decision": "reject",
+   "reason": "Offers the free SH-222 set without telling the owner to check the before-2022-12 date."
+  },
+  {
+   "id": "space_heater-07",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (test candidate)."
+  },
+  {
+   "id": "space_heater-08",
+   "decision": "reject",
+   "reason": "Builds a cause for the bent stand from the tip-over switch, which says nothing about the stand."
+  },
+  {
+   "id": "air_purifier-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "air_purifier-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "air_purifier-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "backpack-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "backpack-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "backpack-06",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "backpack-08",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "camping_stove-09",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "desk_lamp-05",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "desk_lamp-07",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "desk_lamp-10",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "electric_blanket-03",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "flashlight-01",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "microwave_oven-08",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "picture_frame-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "rice_cooker-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "steam_iron-10",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "string_trimmer-02",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "treadmill-04",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "umbrella-06",
+   "decision": "approve",
+   "reason": "Approved on the review sheet (seeded sample of Claude's approvals)."
+  },
+  {
+   "id": "paper_shredder-05",
+   "decision": "reject",
+   "reason": "Recommends a degreaser although the service note warns spray cleaners in the cutters can catch fire."
+  },
+  {
+   "id": "baby_monitor-08",
+   "decision": "reject",
+   "reason": "HIGH where the rules give MEDIUM: no severity word, and a snapped antenna is a fault, not an injury risk."
+  }
+ ]
 }

@@ -224,18 +224,25 @@ def cmd_check(ns):
     (DATA / "m3_review_sheet.md").write_text("\n---\n\n".join(parts), encoding="utf-8")
 
 
+N_DESIGNED = 296  # the notes the spec planned; the rest were added to training after review
+
+
 def cmd_clean(ns):
     """data/m3_review.json holds {"claude": [...], "brandon": [...]}; Brandon's decision wins where both exist."""
     docs, scenarios, rows = (read(DATA / f"m3_{n}.json") for n in ("product_docs", "scenarios", "rows"))
     review, teacher, embedder = read(DATA / "m3_review.json"), read(DATA / "m3_teacher.json"), load_embedder()
     records = ask_teacher(ns, rows, "teacher")
     final = list({d["id"]: d for d in [*review["claude"], *review["brandon"]]}.values())
+    claude = {d["id"]: d["decision"] for d in review["claude"]}
     encode = lambda texts: embedder.encode(texts, normalize_embeddings=True)
     result = ns["clean_dataset"](rows, records, final, encode, qwen_counter(ns))
     card = ns["build_card"](result, {
         "teacher_model": teacher["model"], "teacher_settings": teacher["settings"],
         "prompt_version": ns["PROMPT_VERSION"], "embedder": f"{BGE_ID} @ {BGE_REVISION}",
-        "n_products": len({s["product"] for s in scenarios}), "n_trimmed": sum(r["n_trimmed"] > 0 for r in rows)})
+        "n_products": len({s["product"] for s in scenarios}), "n_trimmed": sum(r["n_trimmed"] > 0 for r in rows),
+        "n_designed": N_DESIGNED, "n_uncovered_notes": sum(not s["covered"] for s in scenarios),
+        "n_no_severity": sum(s["severity"] is None for s in scenarios), "n_human_checked": len(review["brandon"]),
+        "n_human_overrides": sum(d["decision"] != claude[d["id"]] for d in review["brandon"] if d["id"] in claude)})
     print(json.dumps(result["counts"], indent=1))
     print(f"maximum cosine: train-test {result['max_train_test']:.4f}, train-validation {result['max_train_validation']:.4f}")
     out = ROOT / "evidence"

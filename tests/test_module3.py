@@ -613,7 +613,8 @@ def test_review_must_cover_every_candidate():
 
 
 PROVENANCE = {"teacher_model": "Teacher", "teacher_settings": "rev 1, temperature 0.15", "prompt_version": "m3_p1",
-              "embedder": "bge @ rev", "n_products": 39, "n_trimmed": 12}
+              "embedder": "bge @ rev", "n_products": 39, "n_trimmed": 12, "n_designed": 6, "n_uncovered_notes": 2,
+              "n_no_severity": 3, "n_human_checked": 5, "n_human_overrides": 1}
 
 
 def test_card_has_exact_given_keys_and_no_none():
@@ -623,6 +624,18 @@ def test_card_has_exact_given_keys_and_no_none():
     assert card["dedup_threshold"] == 0.90 and card["max_train_test_similarity"] == 0.0
     assert "Claude" in card["generation_strategy"] and "1 validation" in card["frozen_split_record"]
     json.dumps(card, allow_nan=False)
+
+
+
+def test_card_states_measured_fractions_and_the_added_notes():
+    build_card = pure_namespace(*CLEANING)["build_card"]
+    text = build_card(_clean(), PROVENANCE)["generation_strategy"]
+    assert "2 of the 10 notes are for products no document covers" in text and "3 omit the severity word" in text
+    assert "1 note in 5" not in text
+    assert "The plan was 6 notes; 4 more training notes were added" in text
+    assert "Brandon checked 5 of Claude's calls and changed 1" in text
+    plain = build_card(_clean(), {**PROVENANCE, "n_designed": 10})["generation_strategy"]
+    assert "were added" not in plain
 
 
 def test_split_rows_work_with_given_helpers():
@@ -1085,3 +1098,43 @@ def test_judge_prompt_templates_are_hashable():
     ns = _judging()
     templates = ns["judge_prompt_templates"]()
     assert len(templates) == 2 and ns["stable_hash"](templates) == ns["stable_hash"](ns["judge_prompt_templates"]())
+
+
+# ---- Task 6: the real frozen files (spec §3, D3.2-D3.3)
+
+def _frozen(name):
+    record = json.loads((ROOT / "evidence" / name).read_text(encoding="utf-8"))
+    assert risklens_support.stable_hash(record["payload"]) == record["sha256"], name
+    return record["payload"]
+
+
+def test_frozen_split_has_enough_test_rows_held_out_by_product():
+    split = _frozen("analyst_data_split_v1.json")
+    assert len(split["test"]) >= 25 and len(split["train"]) >= 100
+    products = {name: {r["product"] for r in rows} for name, rows in split.items()}
+    assert not (products["train"] & products["test"]) and not (products["train"] & products["validation"])
+    assert not (products["validation"] & products["test"])
+    share = sum(not r["covered"] for r in split["train"]) / len(split["train"])
+    assert 0.15 <= share <= 0.25
+
+
+def test_no_module3_document_reaches_two_splits():
+    split = _frozen("analyst_data_split_v1.json")
+    docs = {d["source"]: d["split"] for d in _data("m3_product_docs.json")}
+    for name, rows in split.items():
+        used = {s for r in rows for s in r["evidence_ids"] if s in docs}
+        assert all(docs[s] == name for s in used), name
+
+
+def test_frozen_card_matches_the_split_and_the_screen():
+    card, split = _frozen("m3_dataset_card_v1.json"), _frozen("analyst_data_split_v1.json")
+    assert set(card) == CARD_KEYS and card["max_train_test_similarity"] <= 0.90
+    assert (card["n_train"], card["n_test"]) == (len(split["train"]), len(split["test"]))
+    assert risklens_support.stable_hash(split) in card["frozen_split_record"]
+
+
+def test_every_frozen_row_was_approved_with_brandon_winning():
+    split, review = _frozen("analyst_data_split_v1.json"), _data("m3_review.json")
+    final = {d["id"]: d["decision"] for d in [*review["claude"], *review["brandon"]]}
+    assert all(final[r["id"]] == "approve" for rows in split.values() for r in rows)
+    assert review["brandon"], "the spec promises a human check"
