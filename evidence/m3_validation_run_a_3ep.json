@@ -1,0 +1,62 @@
+{
+  "adapter_sha256": "e8d5cda6ac6517583ef4e1fd8ecb14c7219f634dcca296d618500ddfdd186d41",
+  "epochs": 3,
+  "rows": [
+    {
+      "id": "desk_fan-02",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Desk fan (DF-16)\n**Defect:** The blade sits too far forward on its shaft.\n**Severity:** MEDIUM\n**Evidence:**\n- A blade that has slid forward on its shaft was not pushed fully home [m3_desk_fan_service].\n- The front guard clips, part DF-211, snap open for cleaning [m3_desk_fan_spec].\n**Probable cause:** The blade was probably not pushed fully home, which is the documented cause of this fault [m3_desk_fan_service].\n**Recommended action:** Push the blade fully home and tighten the spinner [m3_desk_fan_service]."
+    },
+    {
+      "id": "desk_fan-03",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Desk fan (DF-16)\n**Defect:** The blade is yellow and a corner has crumbled off.\n**Severity:** HIGH\n**Evidence:**\n- Yellow, brittle blades have been in direct sun [m3_desk_fan_service].\n- Fans left running in rooms above 40 degrees burn out [m3_desk_fan_service].\n**Probable cause:** The blade was probably exposed to direct sunlight, which causes it to become brittle [m3_desk_fan_service].\n**Recommended action:** Stop using the fan. Replace the blade, which should be replaced every six months [m3_desk_fan_service]."
+    },
+    {
+      "id": "desk_fan-04",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Desk fan (DF-16)\n**Defect:** The swing gear has worn teeth and the head hangs to one side.\n**Severity:** MEDIUM\n**Evidence:**\n- The swing range is 80 degrees [m3_desk_fan_spec].\n- Turning the head by hand strips the swing gear [m3_desk_fan_spec].\n**Probable cause:** The swing gear was probably turned by hand, which strips the teeth [m3_desk_fan_spec].\n**Recommended action:** Stop using the fan. Check whether the swing gear is still usable. If not, replace it."
+    },
+    {
+      "id": "waffle_maker-02",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Waffle maker (WM-70)\n**Defect:** A brown sticky film covers both plates.\n**Severity:** LOW\n**Evidence:**\n- Brown sticky film on the plates is old oil that was not wiped off [m3_waffle_maker_service].\n- The plates are nonstick and must not touch hot surfaces [m3_waffle_maker_spec].\n**Probable cause:** Old oil was probably left on the plates, which is the documented cause of this sticky film [m3_waffle_maker_service].\n**Recommended action:** Wipe the plates clean and check whether the sticky film comes off easily. If it does not, replace the plates."
+    },
+    {
+      "id": "waffle_maker-04",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Waffle maker (WM-70)\n**Defect:** Half a waffle is stuck to each plate.\n**Severity:** LOW\n**Evidence:**\n- Waffles that split in half were opened before the green light [m3_waffle_maker_spec].\n- The service reply sheet explains brown sticky film on the plates [m3_waffle_maker_service].\n**Probable cause:** The waffles were probably opened before the green light, which is the documented cause of split waffles [m3_waffle_maker_spec]. The service reply sheet does not mention splitting waffles, so this is the most likely cause [m3_waffle_maker_service].\n**Recommended action:** Check whether the waffles were opened before the green light. If so, replace the waffle maker and follow the instructions for opening the waffles correctly [m3_waffle_maker_spec]."
+    },
+    {
+      "id": "waffle_maker-05",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Waffle maker (WM-70)\n**Defect:** A black waffle sits in a unit with a red base.\n**Severity:** MEDIUM\n**Evidence:**\n- Units with a red base read low thermostats and burn waffles [m3_waffle_maker_service].\n- The thermostat reads low and burns waffles if the unit is put in water [m3_waffle_maker_service].\n**Probable cause:** The thermostat probably reads low because the unit was probably put in water [m3_waffle_maker_service].\n**Recommended action:** Check the thermostat and replace the unit if it reads low [m3_waffle_maker_service]."
+    },
+    {
+      "id": "waffle_maker-07",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Waffle maker (WM-70)\n**Defect:** The ready light is broken inward.\n**Severity:** MEDIUM\n**Evidence:**\n- The ready light turns green at 190 degrees [m3_waffle_maker_spec].\n- Waffles that split in half were opened before the green light [m3_waffle_maker_service].\n**Probable cause:** The ready light probably turned green because the waffles were opened before the green light, which is the documented cause of splits in half [m3_waffle_maker_service].\n**Recommended action:** Check whether the waffles were opened before the green light. If they were, turn the ready light off and check whether the waffles split in half. If they did, replace the ready light."
+    },
+    {
+      "id": "waffle_maker-08",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Waffle maker (WM-70)\n**Defect:** The cord wrap under the base has come unglued.\n**Severity:** LOW\n**Evidence:**\n- The cord should be wrapped under the base [m3_waffle_maker_spec].\n- The service reply sheet explains the sticky film, split halves, closed latch and burnt waffles, but says nothing about the cord wrap [m3_waffle_maker_service].\n**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Inspect the cord wrap for splits or sharp edges. Replace the cord if needed."
+    },
+    {
+      "id": "watering_can-01",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Not identified (watering can)\n**Defect:** Water seeps out where the spout meets the body.\n**Severity:** MEDIUM\n**Evidence:** The retrieved documents do not cover this product.\n**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Inspect the joint for cracks or wear. Stop using the can until the leak is fixed."
+    },
+    {
+      "id": "watering_can-02",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Not identified (sprinkler can)\n**Defect:** The holes in the sprinkler head are plugged with soil.\n**Severity:** LOW\n**Evidence:** The retrieved documents do not cover this product.\n**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Inspect the sprinkler head for damage before using it again."
+    },
+    {
+      "id": "watering_can-03",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Not identified (washing can)\n**Defect:** Green algae coats the inside walls.\n**Severity:** MEDIUM\n**Evidence:** The retrieved documents do not cover this product.\n**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Stop using the can. Inspect the walls for cracks or holes, and replace the can if needed."
+    },
+    {
+      "id": "watering_can-04",
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Watering can (not identified)\n**Defect:** The metal carry handle is bent to one side.\n**Severity:** MEDIUM\n**Evidence:** The retrieved documents do not cover this product.\n**Probable cause:** Cannot be determined from this evidence.\n**Recommended action:** Inspect the handle for splits before using it again. If the bend is shallow, replace the handle."
+    }
+  ],
+  "n_format_ok": 12,
+  "format_rate": 1.0,
+  "eval_losses": [
+    0.26362261176109314,
+    0.2482733130455017,
+    0.24744756519794464
+  ],
+  "needs_more_epochs": false
+}

@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-12-22T09:21:08.631103+00:00",
+  "sha256": "d32cedb92281a75e1daca09148f7b022aff8acf3864cb256874dcc5daaa6dad3",
+  "payload": {
+    "data_sha256": "d37f8a616a03a2b4fdc06363a97ee2ca2519f56bb00d691d52c056f6ed45d810",
+    "prompt_version": "m3_p3",
+    "analyst_rules_sha256": "fb218491a7af2e24f35b399fc44ce70d042afd947d0f52e7c1a6c5111e9b9fa8",
+    "run_a": {
+      "config": {
+        "name": "analyst-lora-adapter",
+        "output_dir": "analyst-lora-adapter",
+        "base_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "quantization": "nf4",
+        "double_quant": true,
+        "compute_dtype": "float16",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "epochs": 3,
+        "learning_rate": 0.0002,
+        "lr_scheduler": "cosine",
+        "batch_size": 2,
+        "grad_accum": 4,
+        "seed": 42,
+        "optim": "paged_adamw_8bit",
+        "max_length": 1536,
+        "completion_only_loss": true,
+        "fp16": true,
+        "bf16": false,
+        "checkpoint": "final",
+        "data_sha256": "d37f8a616a03a2b4fdc06363a97ee2ca2519f56bb00d691d52c056f6ed45d810"
+      },
+      "adapter_sha256": "e8d5cda6ac6517583ef4e1fd8ecb14c7219f634dcca296d618500ddfdd186d41",
+      "steps": 69
+    },
+    "run_b": {
+      "config": {
+        "name": "analyst-lora-adapter-lr1e-4",
+        "output_dir": "analyst-lora-adapter-lr1e-4",
+        "base_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "quantization": "nf4",
+        "double_quant": true,
+        "compute_dtype": "float16",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "epochs": 3,
+        "learning_rate": 0.0001,
+        "lr_scheduler": "cosine",
+        "batch_size": 2,
+        "grad_accum": 4,
+        "seed": 42,
+        "optim": "paged_adamw_8bit",
+        "max_length": 1536,
+        "completion_only_loss": true,
+        "fp16": true,
+        "bf16": false,
+        "checkpoint": "final",
+        "data_sha256": "d37f8a616a03a2b4fdc06363a97ee2ca2519f56bb00d691d52c056f6ed45d810"
+      },
+      "adapter_sha256": "dda9c32e8da125f3ea28954c8ec85730bf55eb9efb1e982a96b1eb45c9664a23",
+      "steps": 69
+    },
+    "validation": {
+      "n_format_ok": 12,
+      "format_rate": 1.0,
+      "eval_losses": [
+        0.26362261176109314,
+        0.2482733130455017,
+        0.24744756519794464
+      ],
+      "needs_more_epochs": false
+    },
+    "generation": {
+      "do_sample": false,
+      "max_new_tokens": 350
+    },
+    "judge_model": "claude-sonnet-5-5",
+    "judge_protocol": "m3_judge_v1",
+    "judge_prompts_sha256": "9512186d2fcb4f09d9d485d9db26137260b9ac125e7695a5ae9e1783d28e559a"
+  }
+}

@@ -1138,3 +1138,57 @@ def test_every_frozen_row_was_approved_with_brandon_winning():
     final = {d["id"]: d["decision"] for d in [*review["claude"], *review["brandon"]]}
     assert all(final[r["id"]] == "approve" for rows in split.values() for r in rows)
     assert review["brandon"], "the spec promises a human check"
+
+
+# ---- Task 9: run 2 (training) records, the locked config and the published adapters -------------------------
+HUB_REPO_PUBLISHED = "darwinz/risklens-analyst-qwen2.5-1.5b-lora"
+HUB_REVISION_PUBLISHED = "1314c1000791fcd99f4237c019d18a335fe6d394"
+
+
+def _evidence(name):
+    with open(ROOT / "evidence" / name, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _run_records():
+    a = _evidence("m3_train_analyst-lora-adapter_3ep.json")["manifest"]
+    b = _evidence("m3_train_analyst-lora-adapter-lr1e-4_3ep.json")["manifest"]
+    return a, b
+
+
+def test_setup_loads_the_published_commit_and_never_trains_by_default():
+    src = _cell("# M3-PURE: setup").source
+    assert f'HUB_REPO = "{HUB_REPO_PUBLISHED}"' in src
+    assert f'HUB_REVISION = "{HUB_REVISION_PUBLISHED}"' in src
+    assert _re.search(r'(?m)^TRAIN_MODE = "load"$', src)
+    assert _re.search(r'(?m)^PUBLISH_ADAPTERS = False\b', _cell("# D3.4 · Publish").source)
+
+
+def test_locked_config_matches_both_training_records():
+    cfg = _frozen("m3_config.json")
+    a, b = _run_records()
+    assert cfg["run_a"]["adapter_sha256"] == a["adapter_sha256"] and cfg["run_a"]["config"] == a["config"]
+    assert cfg["run_b"]["adapter_sha256"] == b["adapter_sha256"] and cfg["run_b"]["config"] == b["config"]
+    assert {k for k in a["config"] if a["config"][k] != b["config"][k]} == {"learning_rate", "name", "output_dir"}
+    val = _evidence("m3_validation_run_a_3ep.json")
+    assert cfg["validation"] == {k: val[k] for k in ("n_format_ok", "format_rate", "eval_losses", "needs_more_epochs")}
+    assert cfg["validation"]["needs_more_epochs"] is False and cfg["run_a"]["config"]["epochs"] == 3
+    assert (cfg["judge_model"], cfg["judge_protocol"], cfg["prompt_version"]) == ("claude-sonnet-5-5", "m3_judge_v1", "m3_p3")
+
+
+def test_judge_trial_judged_validation_rows_only():
+    trial = _evidence("m3_judge_trial_m3_judge_v1.json")
+    val_ids = {r["id"] for r in _frozen("analyst_data_split_v1.json")["validation"]}
+    assert {r["id"] for r in trial["rows"]} <= val_ids
+    assert all(r["status"] == "judged" for r in trial["records"])
+
+
+def test_loss_write_up_quotes_the_saved_losses():
+    md = _cell("#### D3.4 · Training result and loss").source
+    a, b = _run_records()
+    for run in (a, b):
+        for loss in run["eval_losses"]:
+            assert f"{loss:.3f}" in md, loss
+        assert f"{run['steps']} steps" in md
+    drop_a = (a["eval_losses"][-2] - a["eval_losses"][-1]) / a["eval_losses"][-2]
+    assert f"{drop_a:.1%}" in md
