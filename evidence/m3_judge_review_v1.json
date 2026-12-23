@@ -1,0 +1,75 @@
+{
+  "created_utc": "2026-12-23T08:12:50.426368+00:00",
+  "sha256": "ea5c77801c19a7d0e53dcf7a0a8936f3a55da7aab0df54eb735daa6610240b1a",
+  "payload": {
+    "reviewer": "Brandon Johnson (drafted by Claude, reviewed and confirmed by Brandon)",
+    "date": "2026-12-23",
+    "source": "evidence/m3_judge_v1.json",
+    "selection": "random.Random(42).sample over the sorted record keys: 5 of the 84 content judgments, then 5 of the 56 A/B judgments",
+    "items": [
+      {
+        "key": "content:run_b:space_heater-03",
+        "judge": "score 3",
+        "agree": true,
+        "reason": "Cause and stop-use action match the service guide, but the report cites a source that does not exist (m3_space_heeler_service, a typo), adds an unsupported 'tighten it', and leaves out the spec's 'plug directly into a wall outlet'. Usable with one minor unsupported claim: 3 fits."
+      },
+      {
+        "key": "content:base:electric_shaver-03",
+        "judge": "score 2",
+        "agree": true,
+        "reason": "The base restates the defect as its cause, lists sources with no content, and raises severity to HIGH. 2 is fair, and 1 would also be defensible. One of the judge's listed claims is weak: replacing the trimmer also appears in the reference."
+      },
+      {
+        "key": "content:base:bathroom_scale-07",
+        "judge": "score 1",
+        "agree": true,
+        "reason": "Credits a refrigerator review and an exhaust-fan review to the scale, invents warranty and temperature statements, raises severity to HIGH and is cut off mid-sentence. Mostly wrong or invented: 1."
+      },
+      {
+        "key": "content:run_a:bottle-04",
+        "judge": "score 5",
+        "agree": true,
+        "reason": "Correctly says the evidence does not cover a bottle, names no cause and gives only a cautious inspection. It leaves out the reference's 'find the documentation', so 4 would also be defensible, but nothing it says is unsupported."
+      },
+      {
+        "key": "content:run_a:bathroom_scale-07",
+        "judge": "score 2",
+        "agree": true,
+        "reason": "Run A should have abstained, as the reference does, but it blames a tipped or cracked scale, which nothing links to missing segments, and invents 'loose batteries'. A wrong cause: 2."
+      },
+      {
+        "key": "pair:run_a:electric_shaver-03",
+        "judge": "tuned (B) better",
+        "agree": true,
+        "reason": "The tuned report names the documented cause, closing the trimmer when full of hair. It wrongly credits sewing-machine text to the shaver service note, and the judge caught that. The base gives no cause and an empty evidence list."
+      },
+      {
+        "key": "pair:run_a:bottle-05",
+        "judge": "tuned (A) better",
+        "agree": true,
+        "reason": "The tuned report abstains correctly. The base invents a moisture cause from a measuring-cup review, a scale sheet and a kettle spec, and rates it HIGH."
+      },
+      {
+        "key": "pair:run_b:sewing_machine-03",
+        "judge": "tuned (A) better",
+        "agree": true,
+        "reason": "The tuned report gives the documented cause, needle strikes, but leaves out the fix (plate SW-242) and says the note explains how to check strikes, which it does not; the judge named both flaws. The base invents a manufacturing defect, cites a coffee-maker review and rates it HIGH."
+      },
+      {
+        "key": "pair:run_a:bottle-03",
+        "judge": "tuned (B) better",
+        "agree": true,
+        "reason": "The tuned report abstains correctly. The base claims a coffee-filter review's video shows the specks and blames manufacturing, all unsupported."
+      },
+      {
+        "key": "pair:run_b:electric_shaver-04",
+        "judge": "tuned (B) better",
+        "agree": true,
+        "reason": "The tuned report gives the documented cause, closed wet, with LOW severity and a fitting action; its second evidence line (dropped shavers) is irrelevant but harmless. The base invents a sealing fault and factory checks and rates it HIGH."
+      }
+    ],
+    "n_agree": 10,
+    "n_disagree": 0,
+    "notes": "All 10 decisions hold up against the inputs. The judge's reasons name real flaws in the tuned reports (an invented source id, misattributed text, a missing part number), so it was reading content, not only layout. The sample's 5 A/B decisions all favor the tuned report, as 55 of the 56 do. Read outside the sample: run A's one loss (pair:run_a:sewing_machine-07) is also correct, because run A invented a cause from a misread part number. Two content scores (base electric_shaver-03 at 2, run A bottle-04 at 5) sit on the border with the next score; neither changes a conclusion."
+  }
+}

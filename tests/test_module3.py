@@ -1192,3 +1192,91 @@ def test_loss_write_up_quotes_the_saved_losses():
         assert f"{run['steps']} steps" in md
     drop_a = (a["eval_losses"][-2] - a["eval_losses"][-1]) / a["eval_losses"][-2]
     assert f"{drop_a:.1%}" in md
+
+
+# ---- Task 10: run 3 (evaluation) on the frozen test rows ------------------------------------------------------
+def _stage3_code_cells():
+    lo, hi = _index("# M3-PURE: setup"), next(i for i, c in enumerate(nb.cells) if "**Module 3 checkpoint:**" in c.source)
+    return [c for c in nb.cells[lo:hi] if c.cell_type == "code"]
+
+
+def _output_text(cell):
+    return "".join("".join(o.get("text", "")) or "".join(o.get("data", {}).get("text/plain", ""))
+                   for o in cell.get("outputs", []))
+
+
+def test_run3_generated_the_frozen_rows_with_the_locked_adapters():
+    cfg, out = _frozen("m3_config.json"), _evidence("m3_eval_outputs_v1.json")
+    test = _frozen("analyst_data_split_v1.json")["test"]
+    assert [(r["id"], r["input"], r["reference"]) for r in out["rows"]] == [(r["id"], r["input"], r["output"]) for r in test]
+    for run in ("run_a", "run_b"):
+        adapter = out["adapters"][run]
+        assert adapter["adapter_sha256"] == cfg[run]["adapter_sha256"]
+        assert (adapter["where"]["source"], adapter["where"]["revision"]) == ("hub", HUB_REVISION_PUBLISHED)
+    assert out["generation"] == cfg["generation"] and out["prompt_version"] == cfg["prompt_version"]
+
+
+def test_run3_judged_every_row_once_with_the_locked_judge():
+    cfg, out, judge = _frozen("m3_config.json"), _evidence("m3_eval_outputs_v1.json"), _evidence("m3_judge_v1.json")
+    ids = [r["id"] for r in out["rows"]]
+    keys = [r["key"] for r in judge["records"]]
+    expected = {f"content:{arm}:{i}" for arm in ("base", "run_a", "run_b") for i in ids} | \
+               {f"pair:{run}:{i}" for run in ("run_a", "run_b") for i in ids}
+    assert len(keys) == len(set(keys)) and set(keys) == expected
+    assert all(r["status"] == "judged" and r["served_model"] == cfg["judge_model"] for r in judge["records"])
+    assert (judge["protocol"], judge["judge_model"]) == (cfg["judge_protocol"], cfg["judge_model"])
+    assert sorted(judge["tuned_position"]) == sorted(ids)
+    assert list(judge["tuned_position"].values()).count("A") == len(ids) // 2
+    assert judge["summary"] == _judging()["judge_summary"](judge["records"], judge["tuned_position"])
+
+
+def test_reload_check_loaded_run_a_from_the_hub_and_matched():
+    check = _evidence("m3_reload_check_v1.json")
+    assert check["identical"] is True and check["saved"] == check["regenerated"]
+    assert (check["adapter"]["source"], check["adapter"]["revision"]) == ("hub", HUB_REVISION_PUBLISHED)
+    assert check["adapter_sha256"] == _frozen("m3_config.json")["run_a"]["adapter_sha256"]
+
+
+def test_judge_review_covers_the_seeded_ten_and_brandon_confirmed():
+    import random
+    review, judge = _frozen("m3_judge_review_v1.json"), _evidence("m3_judge_v1.json")
+    content = sorted(r["key"] for r in judge["records"] if r["kind"] == "content")
+    pairs = sorted(r["key"] for r in judge["records"] if r["kind"] == "pair")
+    rng = random.Random(42)
+    assert [i["key"] for i in review["items"]] == rng.sample(content, 5) + rng.sample(pairs, 5)
+    assert "confirmed by Brandon" in review["reviewer"]
+    assert review["n_agree"] + review["n_disagree"] == 10 == len(review["items"])
+    assert review["n_agree"] == sum(i["agree"] for i in review["items"])
+
+
+def test_given_cell_reports_match_the_judged_ones_and_probes_ran():
+    probes, out = _evidence("m3_ood_probes_v1.json"), _evidence("m3_eval_outputs_v1.json")
+    assert probes["regenerated"] == {"n": len(out["rows"]), "identical": len(out["rows"]), "differing_ids": []}
+    assert probes["adapter_sha256"] == _frozen("m3_config.json")["run_a"]["adapter_sha256"]
+    frozen = _frozen("m3_ood_inputs_v1.json")["probes"]
+    assert [p["id"] for p in probes["probes"]] == [p["id"] for p in frozen]
+    assert all(p["report"].startswith("## ROOT CAUSE ANALYSIS") for p in probes["probes"])
+    stage3 = _evidence("stage3_outputs.json")
+    by_input = {r["input"]: r["run_a"] for r in out["rows"]}
+    assert [r["output"] for r in stage3["rows"]] == [by_input[r["input"]] for r in stage3["rows"]]
+
+
+def test_week3_results_and_metrics_come_from_the_saved_judgments():
+    judge, stage3 = _evidence("m3_judge_v1.json"), _evidence("stage3_outputs.json")
+    content, pairs = judge["summary"]["content"]["run_a"], judge["summary"]["pairs"]["run_a"]
+    comparison = stage3["comparison"]
+    assert (comparison["rubric_score_tuned"], comparison["rubric_score_base"]) == (content["mean_arm"], content["mean_base"])
+    assert (comparison["win_rate"], comparison["wins"], comparison["losses"]) == (pairs["win_rate"], pairs["wins"], pairs["losses"])
+    metrics = json.loads((ROOT / "capstone_metrics.json").read_text(encoding="utf-8"))
+    history = [json.loads(l) for l in (ROOT / "capstone_metrics_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert [h["stage"] for h in history] == ["stage1_vlm", "stage2_rag", "stage2_rag", "stage3_analyst"]
+    for stage in ("stage1_vlm", "stage2_rag", "stage3_analyst"):
+        assert metrics[stage] == [h for h in history if h["stage"] == stage][-1]["metrics"], stage
+    assert metrics["stage3_analyst"]["comparison"] == comparison and metrics["stage3_analyst"]["n_test"] == len(stage3["rows"])
+
+
+def test_stage3_cells_ran_without_errors_and_show_the_comparison():
+    assert not [c.source.splitlines()[0] for c in _stage3_code_cells()
+                if any(o.get("output_type") == "error" for o in c.get("outputs", []))]
+    assert "identical to the judged ones: 28/28" in _output_text(_cell("# D3.5 · Compare and probes"))
+    assert "140 judgments" in _output_text(_cell("# D3.5 · Judge once"))

@@ -1,0 +1,14 @@
+{
+  "id": "desk_fan-02",
+  "adapter": {
+    "source": "hub",
+    "repo": "darwinz/risklens-analyst-qwen2.5-1.5b-lora",
+    "revision": "1314c1000791fcd99f4237c019d18a335fe6d394",
+    "subfolder": "analyst-lora-adapter"
+  },
+  "adapter_sha256": "e8d5cda6ac6517583ef4e1fd8ecb14c7219f634dcca296d618500ddfdd186d41",
+  "device": "Tesla T4",
+  "identical": true,
+  "saved": "## ROOT CAUSE ANALYSIS\n**Product:** Desk fan (DF-16)\n**Defect:** The blade sits too far forward on its shaft.\n**Severity:** MEDIUM\n**Evidence:**\n- A blade that has slid forward on its shaft was not pushed fully home [m3_desk_fan_service].\n- The front guard clips, part DF-211, snap open for cleaning [m3_desk_fan_spec].\n**Probable cause:** The blade was probably not pushed fully home, which is the documented cause of this fault [m3_desk_fan_service].\n**Recommended action:** Push the blade fully home and tighten the spinner [m3_desk_fan_service].",
+  "regenerated": "## ROOT CAUSE ANALYSIS\n**Product:** Desk fan (DF-16)\n**Defect:** The blade sits too far forward on its shaft.\n**Severity:** MEDIUM\n**Evidence:**\n- A blade that has slid forward on its shaft was not pushed fully home [m3_desk_fan_service].\n- The front guard clips, part DF-211, snap open for cleaning [m3_desk_fan_spec].\n**Probable cause:** The blade was probably not pushed fully home, which is the documented cause of this fault [m3_desk_fan_service].\n**Recommended action:** Push the blade fully home and tighten the spinner [m3_desk_fan_service]."
+}

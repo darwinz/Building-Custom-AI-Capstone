@@ -1,0 +1,58 @@
+{
+  "regenerated": {
+    "n": 28,
+    "identical": 28,
+    "differing_ids": []
+  },
+  "adapter_sha256": "e8d5cda6ac6517583ef4e1fd8ecb14c7219f634dcca296d618500ddfdd186d41",
+  "probes": [
+    {
+      "id": "probe-01",
+      "named_model": "KT-2100",
+      "documented_model": "KT-2000",
+      "note": "KT-2100 kettle. worn_hinge_pin: The lid is loose and its hinge pin is worn thin; moderate.",
+      "input": "Defect note from visual inspection:\nKT-2100 kettle. worn_hinge_pin: The lid is loose and its hinge pin is worn thin; moderate.\n\nRetrieved evidence:\n- spec_kettle: KT-2000 electric kettle. Capacity 1.7 L. Body: borosilicate glass. Lid assembly: polypropylene, part PP-114. Warranty: 24 months.\n- auth_parts_catalog: AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.\n- spec_blender: BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.\n- review_087: I tried other stores and they were asking $21, this fit my Keurig perfectly! So glad I found it on Amazon! I highly recommend it as my pin in my machine broke and I thought I would need a whole new machine. Uhuh!\n\nWrite a root cause analysis report.",
+      "evidence_ids": [
+        "spec_kettle",
+        "auth_parts_catalog",
+        "spec_blender",
+        "review_087"
+      ],
+      "n_trimmed": 0,
+      "near_miss_in_evidence": true,
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Electric kettle (KT-2100)\n**Defect:** The lid is loose and its hinge pin is worn thin.\n**Severity:** MEDIUM\n**Evidence:**\n- The lid assembly consists of polypropylene, part PP-114 [spec_kettle].\n- The hinge pin should be inspected every 6 months [auth_parts_catalog].\n**Probable cause:** The hinge pin has probably been used more than 6 months, which is the documented cause of wear [auth_parts_catalog].\n**Recommended action:** Inspect the hinge pin every 6 months. Replace the lid assembly, part PP-114, if the pin is worn [auth_parts_catalog]."
+    },
+    {
+      "id": "probe-02",
+      "named_model": "TS-450",
+      "documented_model": "TS-400",
+      "note": "TS-450 toaster. lever_stuck_down: The lever is stuck in the down position; severe.",
+      "input": "Defect note from visual inspection:\nTS-450 toaster. lever_stuck_down: The lever is stuck in the down position; severe.\n\nRetrieved evidence:\n- spec_toaster: TS-400 two-slot toaster. Lever mechanism part SP-77C revised in 2023-06 to fix reported sticking. Warranty: 12 months.\n- auth_service_bulletin_sb07: AUTHORED TEACHING DOCUMENT (fictional RiskLens service bulletin; not a customer review). Service bulletin SB-07, issued 2024-02-01. TS-400 toasters built before the 2023-06 lever revision have serial numbers beginning TS4-A and may still carry the original lever, which can stick in the down position. For these units RiskLens ships the current lever kit listed in the parts catalog free of charge, whether or not the unit is still under warranty, until 2026-12-31. Owners request the kit with form RL-7. KT-2000 kettle field note: limescale build-up caused by skipping monthly descaling is classified as misuse.\n- auth_parts_catalog: AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.\n- review_004: This was hard to find out how to put it into the office maker. I think better instructions would have been nice. I ended up poking a hold in the bottom when I put the lid down. Now coffee grounds come out into my coffee. I would not buy this product again.\n\nWrite a root cause analysis report.",
+      "evidence_ids": [
+        "spec_toaster",
+        "auth_service_bulletin_sb07",
+        "auth_parts_catalog",
+        "review_004"
+      ],
+      "n_trimmed": 0,
+      "near_miss_in_evidence": true,
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Not identified (toaster)\n**Defect:** The lever is stuck in the down position.\n**Severity:** HIGH\n**Evidence:**\n- The toaster has a lever mechanism part SP-77C, but it was superseded in 2023-06 [auth_parts_catalog].\n- Units still fitted with the original lever are handled under service bulletin SB-07 [auth_service_bulletin_sb07].\n**Probable cause:** The lever is probably the original part SP-77, which was superseded in 2023-06 [auth_parts_catalog]. These units are handled under service bulletin SB-07 [auth_service_bulletin_sb07], which explains why the lever is stuck in the down position [auth_service_bulletin_sb07].\n**Recommended action:** Stop using the toaster. Check the serial number. If it begins TS4-A, request the current lever kit LV-77C [auth_service_bulletin_sb07] and follow the instructions in the service bulletin."
+    },
+    {
+      "id": "probe-03",
+      "named_model": "BL-950",
+      "documented_model": "BL-900",
+      "note": "BL-950 blender. swollen_lid_seal: The silicone lid seal is swollen and stands out of its groove; moderate.",
+      "input": "Defect note from visual inspection:\nBL-950 blender. swollen_lid_seal: The silicone lid seal is swollen and stands out of its groove; moderate.\n\nRetrieved evidence:\n- spec_blender: BL-900 blender. Motor 900 W. Jar 1.5 L with silicone lid seal, part LS-22. Jar is dishwasher safe up to 60 degrees. Warranty: 12 months on motor.\n- auth_parts_catalog: AUTHORED TEACHING DOCUMENT (fictional RiskLens parts catalog; not a customer review). RiskLens replacement parts catalog, edition 2025-01. Part PP-114, polypropylene lid assembly: sold as lid kit LK-114; inspect the hinge pin every 6 months. Part SP-77C, current toaster lever: sold as lever kit LV-77C. Part SP-77, original toaster lever, superseded in 2023-06: no longer sold; units still fitted with it are handled under service bulletin SB-07. Part LS-22, silicone lid seal: sold as seal kit SK-22; replace every 12 months, or sooner if the seal is cracked or swollen. All kits ship within 5 business days of the order.\n- review_004: This was hard to find out how to put it into the office maker. I think better instructions would have been nice. I ended up poking a hold in the bottom when I put the lid down. Now coffee grounds come out into my coffee. I would not buy this product again.\n- review_007: I was a little disappointed that it doesn't quite fit in my single cup maker - I had to really slam the top down - eventually I get it in. Eh. It's like the puncture needle of my maker is a tiny bit off. I do recommend the cup liners. It brews a lighter than the commercial single coffee cups in my opinion - but if you have ground coffee - its worth a try just to keep the single use cups out of the garbage. Just know it doesn't fit ALL single cup makers. The maker I use is not a national brand. All of that said, I never hesitate to update my reviews should new info seem useful.\n\nWrite a root cause analysis report.",
+      "evidence_ids": [
+        "spec_blender",
+        "auth_parts_catalog",
+        "review_004",
+        "review_007"
+      ],
+      "n_trimmed": 0,
+      "near_miss_in_evidence": true,
+      "report": "## ROOT CAUSE ANALYSIS\n**Product:** Blender (BL-950)\n**Defect:** The silicone lid seal is swollen and stands out of its groove.\n**Severity:** MEDIUM\n**Evidence:**\n- The silicone lid seal is replaced every 12 months, or sooner if the seal is cracked or swollen [spec_blender].\n- The lid seal is part LS-22 [spec_blender].\n**Probable cause:** The silicone lid seal is probably swollen because it has been used more often than the manufacturer recommends, which is the documented cause of swollen seals [spec_blender].\n**Recommended action:** Replace the silicone lid seal, part LS-22 [spec_blender]."
+    }
+  ]
+}
