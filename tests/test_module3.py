@@ -1313,7 +1313,23 @@ def _run3():
     return {"n": len(rows), "rep": rep, "score": score, "covered": covered, "uncovered": uncovered,
             "ref_abstains": ref_abstains, "by_id": by_id, "mean": mean, "summary": judge["summary"],
             "abstained": lambda arm, ids: sum(CND in by_id[i][arm] for i in ids),
-            "tuned_a": list(judge["tuned_position"].values()).count("A")}
+            "tuned_a": list(judge["tuned_position"].values()).count("A"),
+            "sev_rows": [r["id"] for r in rows if test[r["id"]]["severity"]],
+            "contradicts": lambda arm: sum(_severity_label(by_id[r["id"]][arm]) != SEVERITY[test[r["id"]]["severity"]]
+                                           for r in rows if test[r["id"]]["severity"])}
+
+
+SEVERITY = {"minor": "LOW", "moderate": "MEDIUM", "severe": "HIGH"}
+
+
+def _severity_label(report):
+    """The first word after **Severity:**, whatever follows it on the line."""
+    m = _re.search(r"\*\*Severity:\*\*\s*([A-Za-z]+)", report)
+    return m.group(1).upper() if m else None
+
+
+def _ends_mid_sentence(report):
+    return not report.rstrip().endswith((".", "!", ")", "]", "*"))
 
 
 def test_d35_write_up_quotes_the_saved_results_and_limits():
@@ -1325,7 +1341,15 @@ def test_d35_write_up_quotes_the_saved_results_and_limits():
     _assert_quoted(md,
         f"{round(rep['base']['format_rate'] * n)}/{n} ({rep['base']['format_rate']:.0%})",
         f"{round(rep['run_a']['format_rate'] * n)}/{n} ({rep['run_a']['format_rate']:.0%})",
-        f"{n - rep['base']['severity_mismatches']}/{n} ({(n - rep['base']['severity_mismatches']) / n:.0%})",
+        f"severity contradicts the note ({len(r['sev_rows'])} of {n} notes state one) | "
+        f"{r['contradicts']('base')}/{len(r['sev_rows'])} ({r['contradicts']('base') / len(r['sev_rows']):.0%}) | "
+        f"{r['contradicts']('run_a')}/{len(r['sev_rows'])} ({r['contradicts']('run_a') / len(r['sev_rows']):.0%}) |",
+        f"labeled all {sum(_severity_label(x['base']) == 'HIGH' for x in r['by_id'].values())} reports HIGH",
+        f"({rep['base']['severity_mismatches']})",
+        f"{sum('**Probable Cause:**' in x['base'] and '**Recommended Action:**' in x['base'] for x in r['by_id'].values())} of {n} wrote them in title case",
+        f"{_judging()['format_ok'] and sum(_judging()['format_ok'](x['base'].replace('**Probable Cause:**', '**Probable cause:**').replace('**Recommended Action:**', '**Recommended action:**')) for x in r['by_id'].values())} of {n} would pass",
+        f"{sum(_ends_mid_sentence(x['base']) for x in r['by_id'].values())} of {n} end mid-sentence",
+        "m3_space_heeler_",
         f"{s['content']['run_a']['mean_base']} | {s['content']['run_a']['mean_arm']}",
         f"n={s['content']['run_a']['n_valid_both']}",
         f"{pa['wins']} wins, {pa['losses']} loss, {pa['ties']} ties, {pa['invalid_judgments']} invalid",
@@ -1357,7 +1381,10 @@ def test_d37_conclusion_quotes_both_runs_and_the_prediction():
         rows += [f"{p['wins']}–{p['losses']}–{p['ties']}", p["win_rate"]]
     _assert_quoted(md, *rows,
         f"| format_ok | {round(rep['base']['format_rate'] * n)}/{n} | {n}/{n} | {n}/{n} |",
-        f"| severity matches the note | {n - rep['base']['severity_mismatches']}/{n} | {n}/{n} | {n}/{n} |",
+        f"| severity contradicts the note ({len(r['sev_rows'])} of {n} notes state one) | "
+        f"{r['contradicts']('base')}/{len(r['sev_rows'])} | {r['contradicts']('run_a')}/{len(r['sev_rows'])} | "
+        f"{r['contradicts']('run_b')}/{len(r['sev_rows'])} |",
+        f"contradicting the note in {r['contradicts']('base')} of the {len(r['sev_rows'])} rows",
         f"| invented citations | {rep['base']['invented_citations']} | {rep['run_a']['invented_citations']} | "
         f"{rep['run_b']['invented_citations']} |",
         f"| unsupported numbers | {rep['base']['unsupported_numbers']} | {rep['run_a']['unsupported_numbers']} | "
@@ -1414,3 +1441,49 @@ def test_summary_numbers_and_disclosures():
         assert part in text, part
     summary = text.split("## Summary")[1].split("## Where")[0]
     assert len(summary.split()) <= 200
+
+
+def _removals_by_split():
+    """Notes per split before cleaning and rows kept after it, plus the test candidates removed per case."""
+    scenarios = _evidence("m3_scenarios_v1.json")
+    scenarios = scenarios.get("payload", scenarios)["scenarios"]
+    split = _frozen("analyst_data_split_v1.json")
+    before = {name: sum(s["split"] == name for s in scenarios) for name in split}
+    kept = {r["id"] for rows in split.values() for r in rows}
+    test_cases = {}
+    for s in scenarios:
+        if s["split"] == "test":
+            total, removed = test_cases.get(s["case"], (0, 0))
+            test_cases[s["case"]] = (total + 1, removed + (s["id"] not in kept))
+    return before, {name: len(rows) for name, rows in split.items()}, test_cases, len(scenarios)
+
+
+def test_d32_notes_disclose_removals_shared_passages_and_the_sample():
+    md = _md("#### D3.2 · Notes added after the evaluation")
+    before, after, cases, n_notes = _removals_by_split()
+    split = _frozen("analyst_data_split_v1.json")
+    train_ids = {e for r in split["train"] for e in r["evidence_ids"]}
+    shared = [r for r in split["test"] if any(e.startswith("review_") and e in train_ids for e in r["evidence_ids"])]
+    instances = sum(e.startswith("review_") and e in train_ids for r in split["test"] for e in r["evidence_ids"])
+    other = sum(any(not e.startswith("review_") and e in train_ids for e in r["evidence_ids"]) for r in split["test"])
+    review, sample = _data("m3_review.json"), _data("m3_brandon_sample.json")
+    claude = {d["id"]: d["decision"] for d in review["claude"]}
+    overturned = sorted(d["id"] for d in review["brandon"] if claude.get(d["id"]) != d["decision"])
+    first_draw = [i for i in overturned if i in sample["superseded"]["ids"]]
+    assert not [i for i in overturned if i in sample["ids"]]
+    _assert_quoted(md, f"{n_notes} defect notes", *[f"| {name} | {before[name]} | {after[name]} |" for name in after],
+                   *[f"{case} {removed} of {total}" for case, (total, removed) in cases.items()],
+                   f"{len(shared)} of {len(split['test'])} test inputs", f"{instances} passages", f"{other} shares",
+                   *first_draw, f"0 of the {len(sample['ids'])}")
+
+
+def test_loss_cell_points_to_the_training_session_output():
+    md = _md("#### D3.4 · Training result and loss")
+    _assert_quoted(md, "m3-run2-config-locked", "1cf298a")
+
+
+def test_summary_discloses_the_review_fixes():
+    text = " ".join((ROOT / "submissions/module3/SUMMARY.md").read_text(encoding="utf-8").split())
+    before, after, cases, _ = _removals_by_split()
+    _assert_quoted(text, f"{before['test']} → {after['test']}", "title case", "m3-run2-config-locked` (1cf298a)",
+                   "2026-12-22T09:29:07Z", "covered rows")
