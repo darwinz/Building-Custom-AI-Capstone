@@ -1280,3 +1280,137 @@ def test_stage3_cells_ran_without_errors_and_show_the_comparison():
                 if any(o.get("output_type") == "error" for o in c.get("outputs", []))]
     assert "identical to the judged ones: 28/28" in _output_text(_cell("# D3.5 · Compare and probes"))
     assert "140 judgments" in _output_text(_cell("# D3.5 · Judge once"))
+
+
+# ---- Task 11: the write-ups quote only numbers recomputed from the saved evidence ----------------------------
+CND = "Cannot be determined from this evidence."
+
+
+def _md(prefix):
+    cell = _cell(prefix)
+    assert cell.cell_type == "markdown", prefix
+    return cell.source
+
+
+def _assert_quoted(md, *strings):
+    missing = [s for s in strings if s not in md]
+    assert not missing, missing
+
+
+def _run3():
+    """Per-arm counts and content scores from the saved run 3 files, the way the write-ups quote them."""
+    out, judge = _evidence("m3_eval_outputs_v1.json"), _evidence("m3_judge_v1.json")
+    test = {r["id"]: r for r in _frozen("analyst_data_split_v1.json")["test"]}
+    rows = out["rows"]
+    rep = {a: _judging()["arm_report"]([r[a] for r in rows], [test[r["id"]] for r in rows], lambda t: len(t.split()))
+           for a in ("base", "run_a", "run_b")}
+    score = {(r["arm"], r["id"]): r["judgment"]["score"] for r in judge["records"] if r["kind"] == "content"}
+    covered = [r["id"] for r in rows if test[r["id"]]["covered"]]
+    uncovered = [r["id"] for r in rows if not test[r["id"]]["covered"]]
+    ref_abstains = [i for i in covered if CND in test[i]["output"]]
+    by_id = {r["id"]: r for r in rows}
+    mean = lambda arm, ids: sum(score[(arm, i)] for i in ids) / len(ids)
+    return {"n": len(rows), "rep": rep, "score": score, "covered": covered, "uncovered": uncovered,
+            "ref_abstains": ref_abstains, "by_id": by_id, "mean": mean, "summary": judge["summary"],
+            "abstained": lambda arm, ids: sum(CND in by_id[i][arm] for i in ids),
+            "tuned_a": list(judge["tuned_position"].values()).count("A")}
+
+
+def test_d35_write_up_quotes_the_saved_results_and_limits():
+    md, r = _md("#### D3.5 · What the evaluation shows"), _run3()
+    n, rep, s = r["n"], r["rep"], r["summary"]
+    pa = s["pairs"]["run_a"]
+    nu, nc, nra = len(r["uncovered"]), len(r["covered"]), len(r["ref_abstains"])
+    low = sum(r["score"][("run_a", i)] <= 2 for i in r["by_id"])
+    _assert_quoted(md,
+        f"{round(rep['base']['format_rate'] * n)}/{n} ({rep['base']['format_rate']:.0%})",
+        f"{round(rep['run_a']['format_rate'] * n)}/{n} ({rep['run_a']['format_rate']:.0%})",
+        f"{n - rep['base']['severity_mismatches']}/{n} ({(n - rep['base']['severity_mismatches']) / n:.0%})",
+        f"{s['content']['run_a']['mean_base']} | {s['content']['run_a']['mean_arm']}",
+        f"n={s['content']['run_a']['n_valid_both']}",
+        f"{pa['wins']} wins, {pa['losses']} loss, {pa['ties']} ties, {pa['invalid_judgments']} invalid",
+        f"{pa['win_rate']} ({pa['wins'] / (pa['wins'] + pa['losses'] + pa['ties']):.0%})",
+        f"{r['abstained']('run_a', r['uncovered'])}/{nu}",
+        f"{r['mean']('run_a', r['uncovered']):.2f}", f"{r['mean']('base', r['uncovered']):.2f}",
+        f"{r['mean']('run_a', r['covered']):.2f}", f"{r['mean']('base', r['covered']):.2f}",
+        f"{nc} covered", f"{nu} of the {n}",
+        f"{r['abstained']('run_a', r['ref_abstains'])} of those {nra}",
+        f"0 of the {nc - nra}", f"{low} of {n}", f"{rep['run_a']['invented_citations']} run A reports",
+        f"{r['tuned_a']} of {n}", f"{len(_evidence('m3_judge_v1.json')['records'])} judgments",
+        "claude-sonnet-5-5")
+    assert sum(CND in r["by_id"][i]["run_a"] for i in r["covered"] if i not in r["ref_abstains"]) == 0
+    review = _frozen("m3_judge_review_v1.json")
+    _assert_quoted(md, f"{review['n_agree']} of {len(review['items'])}")
+
+
+def test_d37_conclusion_quotes_both_runs_and_the_prediction():
+    md, r = _md("#### D3.7 · Comparison and conclusion"), _run3()
+    n, rep, s = r["n"], r["rep"], r["summary"]
+    a, b = _run_records()
+    differ = [i for i in r["by_id"] if r["score"][("run_a", i)] != r["score"][("run_b", i)]]
+    a_up = sum(r["score"][("run_a", i)] > r["score"][("run_b", i)] for i in differ)
+    dist = lambda arm: sorted(r["score"][(arm, i)] for i in r["by_id"])
+    assert dist("run_a") == dist("run_b")
+    rows = []
+    for arm in ("run_a", "run_b"):
+        p = s["pairs"][arm]
+        rows += [f"{p['wins']}–{p['losses']}–{p['ties']}", p["win_rate"]]
+    _assert_quoted(md, *rows,
+        f"| format_ok | {round(rep['base']['format_rate'] * n)}/{n} | {n}/{n} | {n}/{n} |",
+        f"| severity matches the note | {n - rep['base']['severity_mismatches']}/{n} | {n}/{n} | {n}/{n} |",
+        f"| invented citations | {rep['base']['invented_citations']} | {rep['run_a']['invented_citations']} | "
+        f"{rep['run_b']['invented_citations']} |",
+        f"| unsupported numbers | {rep['base']['unsupported_numbers']} | {rep['run_a']['unsupported_numbers']} | "
+        f"{rep['run_b']['unsupported_numbers']} |",
+        f"| content 1–5, mean (n={n}) | {s['content']['run_a']['mean_base']} | {s['content']['run_a']['mean_arm']} | "
+        f"{s['content']['run_b']['mean_arm']} |",
+        f"| abstains on uncovered rows | {r['abstained']('base', r['uncovered'])}/{len(r['uncovered'])} | "
+        f"{r['abstained']('run_a', r['uncovered'])}/{len(r['uncovered'])} | "
+        f"{r['abstained']('run_b', r['uncovered'])}/{len(r['uncovered'])} |",
+        f"| abstains where the reference does (covered rows) | "
+        f"{r['abstained']('base', r['ref_abstains'])}/{len(r['ref_abstains'])} | "
+        f"{r['abstained']('run_a', r['ref_abstains'])}/{len(r['ref_abstains'])} | "
+        f"{r['abstained']('run_b', r['ref_abstains'])}/{len(r['ref_abstains'])} |",
+        f"{len(differ)} of the {n} rows", f"{a_up} each way", f"{a['steps']} steps",
+        f"{a['eval_losses'][-1]:.3f}", f"{b['eval_losses'][-1]:.3f}", f"{1 / n:.1%}")
+    assert a_up == len(differ) - a_up
+
+
+def test_probe_write_up_and_checklist_quote_the_saved_files():
+    md = _md("#### D3.7 · What the out-of-distribution probes showed")
+    probes, card = _evidence("m3_ood_probes_v1.json"), _frozen("m3_dataset_card_v1.json")
+    split = _frozen("analyst_data_split_v1.json")
+    g = probes["regenerated"]
+    _assert_quoted(md, f"{g['identical']}/{g['n']}", f"{len(probes['probes'])} of {len(probes['probes'])}",
+                   *[p["named_model"] for p in probes["probes"]], *[p["documented_model"] for p in probes["probes"]],
+                   "**Module 3 submission checklist:**", f"{card['n_raw']} raw", f"{card['n_after_dedup']} kept",
+                   f"{len(split['train'])} / {len(split['validation'])} / {len(split['test'])}",
+                   f"{card['max_train_test_similarity']:.3f}", HUB_REPO_PUBLISHED, HUB_REVISION_PUBLISHED[:7],
+                   "heuristic, not proof", "m3-run1-data-frozen")
+
+
+def test_summary_numbers_and_disclosures():
+    text = " ".join((ROOT / "submissions/module3/SUMMARY.md").read_text(encoding="utf-8").split())
+    r, card, split = _run3(), _frozen("m3_dataset_card_v1.json"), _frozen("analyst_data_split_v1.json")
+    n, rep, s = r["n"], r["rep"], r["summary"]
+    pa, pb = s["pairs"]["run_a"], s["pairs"]["run_b"]
+    probes, review = _evidence("m3_ood_probes_v1.json"), _frozen("m3_judge_review_v1.json")
+    a, b = _run_records()
+    for part in [f"**{card['n_raw']}** raw", f"**{card['n_after_dedup']}** kept",
+                 f"{len(split['train'])} / {len(split['validation'])} / {len(split['test'])}",
+                 f"{card['max_train_test_similarity']:.3f}",
+                 f"**{n}/{n}** of run A's reports, against **{round(rep['base']['format_rate'] * n)}/{n}**",
+                 f"**{s['content']['run_a']['mean_arm']}** against **{s['content']['run_a']['mean_base']}** (n={n})",
+                 f"**{pa['win_rate']}** ({pa['wins']} wins, {pa['losses']} loss, {pa['ties']} ties, "
+                 f"{pa['invalid_judgments']} invalid)",
+                 f"{s['content']['run_b']['mean_arm']} and {pb['win_rate']}",
+                 f"{r['abstained']('run_a', r['uncovered'])}/{len(r['uncovered'])}",
+                 f"{r['mean']('run_a', r['covered']):.2f} against {r['mean']('base', r['covered']):.2f}",
+                 f"{len(probes['probes'])} of {len(probes['probes'])} probes",
+                 f"{review['n_agree']} of {len(review['items'])}", f"{a['steps']} steps",
+                 f"{a['eval_losses'][-1]:.3f}", f"{b['eval_losses'][-1]:.3f}",
+                 HUB_REPO_PUBLISHED, HUB_REVISION_PUBLISHED, "m3-run1-data-frozen", "m3-run2-config-locked",
+                 "heuristic, not proof", "restarted", "copied from"]:
+        assert part in text, part
+    summary = text.split("## Summary")[1].split("## Where")[0]
+    assert len(summary.split()) <= 200
