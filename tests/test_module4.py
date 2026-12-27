@@ -216,3 +216,97 @@ def test_decide_branches():
 def test_decide_requires_review_for_passing_arm():
     with pytest.raises(ValueError):
         M["decide"]({"folded_nf4": "PASS", "folded_int8": "PASS"}, {})
+
+
+# ---- Task 3: the gate cell and scripts/m4_gate.py ----------------------------
+import importlib.util
+import shutil
+
+from risklens_support import quality_gate, stable_hash
+
+GATE_FIRST_LINE = "# D4.1 — complete and preserve BEFORE compressed-model scoring."
+
+
+def _gate_cell():
+    return next(c for c in _code_cells(nb) if c.source.startswith(GATE_FIRST_LINE))
+
+
+def _gate_script():
+    spec = importlib.util.spec_from_file_location("m4_gate", ROOT / "scripts/m4_gate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def gate_ns(tmp_path, monkeypatch):
+    """Exec setup and the D4.1 cell in a scratch folder holding copies of the two evidence files it reads."""
+    (tmp_path / "evidence").mkdir()
+    for name in ["analyst_data_split_v1.json", "m3_config.json"]:
+        shutil.copy(ROOT / "evidence" / name, tmp_path / "evidence" / name)
+    monkeypatch.chdir(tmp_path)
+    ns = pure_namespace("setup")
+    ns["GPU_PRICE_PER_H"] = 0.35
+    exec(compile(_gate_cell().source, "<D4.1>", "exec"), ns)
+    return ns
+
+
+def test_gate_holds_approved_values(gate_ns):
+    g = gate_ns["GATE"]
+    assert (g["max_format_drop_pts"], g["max_content_drop_pts"]) == (3.6, 2.0)
+    assert g["format_units"] == "percentage points" and g["content_units"] == "cosine difference multiplied by 100"
+    assert g["arm_to_ship"] == "folded_nf4" and g["candidates"] == ["folded_int8", "folded_nf4"]
+    assert g["fallback_order"] == ["folded_nf4", "folded_int8", "reference"]
+    assert g["gpu_price_per_h"] == 0.35 and "checked 2026-12-24" in g["price_source"]
+    assert "an assumption, not a bill" in g["price_source"]
+    assert len(g["rows"]["ids"]) == 28 and g["content_proxy"]["revision"] == EMBEDDER_PIN_TEXT
+    assert g["rows"]["ids"] == [r["id"] for r in SPLIT["test"]]
+    assert g["rows"]["split_sha256"] == json.loads((ROOT / "evidence/analyst_data_split_v1.json").read_text())["sha256"]
+    assert g["candidate_settings"]["folded_nf4"]["bnb_4bit_quant_type"] == "nf4"
+    assert g["candidate_settings"]["folded_int8"] == {"load_in_8bit": True}
+    assert g["control_settings"] == {} and g["control"]["arm"] == "folded_half"
+    cfg = json.loads((ROOT / "evidence/m3_config.json").read_text())["payload"]
+    assert g["reference"]["adapter_sha256"] == cfg["run_a"]["adapter_sha256"]
+    assert g["reference"]["adapter_revision"] == "1314c1000791fcd99f4237c019d18a335fe6d394"
+    assert g["reference"]["base_revision"] == "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    assert g["generation"] == {"prompt_version": "m3_p3", "messages": "analyst_messages()", "decoding": "greedy",
+                               "max_new_tokens": 350, "dtype": "float16"}
+    assert g["measurement"]["warmup_ids"] == [r["id"] for r in SPLIT["validation"][:2]]
+
+
+EMBEDDER_PIN_TEXT = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+
+
+def test_gate_freezes_and_prints_record(gate_ns, tmp_path):
+    record = json.loads((tmp_path / "evidence/gate_v1.json").read_text())
+    assert record["sha256"] == stable_hash(gate_ns["GATE"]) == gate_ns["GATE_RECORD"]["sha256"]
+
+
+def test_gate_passes_given_quality_gate_inputs(gate_ns):
+    g = gate_ns["GATE"]
+    ref = {"format_rate": 1.0, "content_cosine": 0.90}
+    assert quality_gate(ref, {"format_rate": 27 / 28, "content_cosine": 0.885}, g)["verdict"] == "PASS"
+    assert quality_gate(ref, {"format_rate": 26 / 28, "content_cosine": 0.90}, g)["verdict"] == "FAIL"
+    assert quality_gate(ref, {"format_rate": 1.0, "content_cosine": 0.875}, g)["verdict"] == "FAIL"
+
+
+def test_gate_has_no_none(gate_ns):
+    def walk(value, where):
+        assert value is not None, where
+        if isinstance(value, dict):
+            for k, v in value.items():
+                walk(v, f"{where}.{k}")
+        elif isinstance(value, list):
+            for i, v in enumerate(value):
+                walk(v, f"{where}[{i}]")
+    walk(gate_ns["GATE"], "GATE")
+
+
+def test_gate_cell_keeps_first_line_and_no_stub():
+    src = _gate_cell().source
+    assert "NotImplementedError" not in src
+    assert 'freeze_record("evidence/gate_v1.json", GATE)' in src
+
+
+def test_price_read_from_cell_4():
+    assert _gate_script().read_price(NB_PATH) == 0.35
