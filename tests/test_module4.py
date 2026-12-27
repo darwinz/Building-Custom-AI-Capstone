@@ -81,3 +81,138 @@ def test_setup_values():
 def test_setup_cell_follows_module3_checkpoint():
     idx = next(i for i, c in enumerate(nb.cells) if c.source.startswith("**Module 3 checkpoint:**"))
     assert nb.cells[idx + 1].source.startswith("# M4-PURE: setup")
+
+
+# ---- Task 2: pure measures, decision rule and hash checks --------------------
+import numpy as np
+
+from risklens_support import format_ok
+
+SPLIT = json.loads((ROOT / "evidence/analyst_data_split_v1.json").read_text(encoding="utf-8"))["payload"]
+GOOD = SPLIT["test"][0]["output"]
+M = pure_namespace("setup", "measures")
+
+
+def fake_embed(texts):
+    """Deterministic normalized vectors: equal texts get equal vectors."""
+    vecs = []
+    for t in texts:
+        seed = int(hashlib.sha256(t.encode()).hexdigest()[:8], 16)
+        v = np.random.default_rng(seed).normal(size=8)
+        vecs.append(v / np.linalg.norm(v))
+    return np.array(vecs)
+
+
+def test_good_fixture_is_well_formed():
+    assert format_ok(GOOD)
+
+
+def test_empty_and_truncated_reports_stay_in_denominator():
+    recs = [{"text": "", "new_tokens": 0, "seconds": 1.0, "hit_limit": False},
+            {"text": GOOD, "new_tokens": 350, "seconds": 2.0, "hit_limit": True}]
+    s = M["arm_scores"](recs, [GOOD, GOOD], fake_embed, format_ok)
+    assert (s["n"], s["n_format_ok"]) == (2, 1)
+    assert s["format_rate"] == 0.5
+    t = M["throughput"](recs)
+    assert t["total_new_tokens"] == 350 and t["n_hit_limit"] == 1 and t["tok_per_s"] == 350 / 3.0
+    assert t["total_seconds"] == 3.0
+    assert t["per_row_tok_per_s"] == {"min": 0.0, "mean": 87.5, "max": 175.0}
+
+
+def test_arm_scores_content_is_mean_cosine():
+    recs = [{"text": GOOD}, {"text": GOOD}]
+    s = M["arm_scores"](recs, [GOOD, GOOD], fake_embed, format_ok)
+    assert s["content_cosine"] == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        M["arm_scores"](recs, [GOOD], fake_embed, format_ok)
+
+
+def test_arms_to_run_skips_saved_arms():
+    saved = {M["arm_path"]("reference"), M["arm_path"]("folded_half")}
+    assert M["arm_path"]("folded_nf4") == "evidence/m4_arm_folded_nf4_v1.json"
+    assert M["arms_to_run"](M["ARMS"], lambda p: p in saved) == ["folded_int8", "folded_nf4"]
+    assert M["arms_to_run"](M["ARMS"], lambda p: False) == M["ARMS"]
+
+
+def test_content_refuses_other_embedder_revision():
+    M["check_embedder"](M["EMBEDDER_PIN"])
+    with pytest.raises(ValueError) as err:
+        M["check_embedder"]("abc")
+    assert "abc" in str(err.value) and M["EMBEDDER_PIN"] in str(err.value)
+
+
+def test_mean_cosine_on_small_vectors():
+    a = np.array([[1.0, 0.0], [0.0, 1.0]])
+    assert M["mean_cosine"](a, a) == pytest.approx(1.0)
+    assert M["mean_cosine"](a, np.array([[1.0, 0.0], [1.0, 0.0]])) == pytest.approx(0.5)
+    with pytest.raises(ValueError):
+        M["mean_cosine"](a, np.array([[1.0, 0.0]]))
+
+
+def test_footprint_ratio():
+    assert M["footprint_ratio"](3000, 1000) == 3.0
+
+
+def test_length_summary():
+    assert M["length_summary"]([1, 2, 6]) == {"min": 1, "mean": 3, "max": 6}
+
+
+def test_determinism_diff():
+    old = {"a": "x", "b": "y"}
+    assert M["determinism_diff"]({"a": "x", "b": "z"}, old) == {"same": 1, "different": ["b"]}
+    with pytest.raises(ValueError):
+        M["determinism_diff"]({"a": "x"}, old)
+
+
+def test_folded_hash_check(tmp_path):
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "model.safetensors").write_bytes(b"weights")
+    (tmp_path / "sub" / "config.json").write_text("{}")
+    recorded = M["folded_hashes"](str(tmp_path))
+    assert set(recorded) == {"model.safetensors", "sub/config.json"}
+    assert recorded["model.safetensors"] == hashlib.sha256(b"weights").hexdigest()
+    M["check_folded"](recorded, M["folded_hashes"](str(tmp_path)))
+    (tmp_path / "model.safetensors").write_bytes(b"weightz")
+    with pytest.raises(ValueError) as err:
+        M["check_folded"](recorded, M["folded_hashes"](str(tmp_path)))
+    msg = str(err.value)
+    assert "model.safetensors" in msg and recorded["model.safetensors"] in msg
+    assert hashlib.sha256(b"weightz").hexdigest() in msg
+    (tmp_path / "model.safetensors").write_bytes(b"weights")
+    (tmp_path / "sub" / "config.json").unlink()
+    with pytest.raises(ValueError) as err:
+        M["check_folded"](recorded, M["folded_hashes"](str(tmp_path)))
+    assert "sub/config.json" in str(err.value)
+
+
+def test_review_rows():
+    ids = [f"r{i:02d}" for i in range(28)]
+    same = [True] * 28
+    base = M["review_rows"](ids, same, same)
+    assert len(base) == 6 and base == M["review_rows"](ids, same, same)
+    assert base == [i for i in ids if i in base]
+    outside = next(i for i in ids if i not in base)
+    flags = [i != outside for i in ids]
+    rows = M["review_rows"](ids, same, flags)
+    assert len(rows) == 7 and outside in rows and set(base) < set(rows)
+    assert rows == [i for i in ids if i in rows]
+
+
+def test_decide_branches():
+    decide = M["decide"]
+    clean, dirty = {"unsupported_change": False}, {"unsupported_change": True}
+    d = decide({"folded_nf4": "PASS", "folded_int8": "PASS"}, {"folded_nf4": clean})
+    assert d == {"chosen": "folded_nf4", "fell_back": False, "rejected": {}}
+    d = decide({"folded_nf4": "FAIL", "folded_int8": "PASS"}, {"folded_int8": clean})
+    assert d == {"chosen": "folded_int8", "fell_back": True, "rejected": {"folded_nf4": "failed gate"}}
+    d = decide({"folded_nf4": "PASS", "folded_int8": "FAIL"}, {"folded_nf4": dirty})
+    assert d["chosen"] == "reference" and d["fell_back"] is True
+    assert d["rejected"] == {"folded_nf4": "review found unsupported change", "folded_int8": "failed gate"}
+    d = decide({"folded_nf4": "FAIL", "folded_int8": "FAIL"}, {})
+    assert d["chosen"] == "reference"
+    assert d["rejected"] == {"folded_nf4": "failed gate", "folded_int8": "failed gate"}
+
+
+def test_decide_requires_review_for_passing_arm():
+    with pytest.raises(ValueError):
+        M["decide"]({"folded_nf4": "PASS", "folded_int8": "PASS"}, {})
