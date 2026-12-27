@@ -426,3 +426,216 @@ def test_serving_cells_parse_and_sit_in_stage4():
     assert max(order) < module5
     for first in (HELPERS_FIRST, D42_FIRST, D43_FIRST, RELOAD_FIRST):
         ast.parse(_cell(first).source)
+
+
+# ---- Task 6: scoring, benchmark, decision, checkpoint, review script ---------
+QUALITY_FIRST = "# D4.3 · Same-row quality and gate verdicts"
+D44_FIRST = "# D4.4 — your work goes here"
+DECISION_FIRST = "# M4: decision (run after the paired review is saved)"
+CHECKPOINT_FIRST = "# Add your genuine standalone Module 4 checkpoint outputs here."
+
+# The Module 1–3 cells rerun in the Module 4 Colab session, by first line (the runbook lists them by heading).
+M4_SESSION_M3_CELLS = [
+    '"""Run this cell first in a fresh Colab session, before importing model libraries."""',
+    "import torch, json, os, re, time, random",
+    '"""Given evidence utilities for RiskLens.',
+    "from transformers import AutoProcessor, AutoModelForImageTextToText",
+    "from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig",
+    "def build_index(texts):",
+    "# ⚙️ GIVEN · CAPSTONE_DOCS",
+    "# M1 run setup (Colab)",
+    "# M3-PURE: setup",
+    "# Stage 3 · GPU memory",
+    "# D3.2 + D3.3 · The dataset card",
+    "# M3-PURE: rules",
+    "# M3-PURE: training",
+    "# D3.4 · Train function",
+    "# D3.4 · Train or load run A",
+]
+WRITERS = {"write_json", "freeze_record", "record_metrics", "save_pretrained", "write_text", "write_bytes",
+           "copytree", "push_to_hub", "upload_folder"}
+GUARDS = ("TRAIN_MODE == 'train'", "m3_guard(", "run2_guard(", "m1_guard(", "m2_guard(")  # as ast.unparse prints them
+
+
+def _record(n_ok, cosine, seconds=2.0, tokens=100):
+    return [{"id": f"r{i}", "text": GOOD if i < n_ok else "", "new_tokens": tokens, "prompt_tokens": 400,
+             "seconds": seconds, "hit_limit": False} for i in range(28)]
+
+
+def _fixture_evidence():
+    arms = {
+        "reference": {"arm": "reference", "identity": {"lora_layers": 196, "quantized_layer_classes": ["Linear4bit"]},
+                      "footprint_bytes": 1200 * 2**20, "peak_bytes": 1500 * 2**20, "records": _record(28, 0.9)},
+        "folded_half": {"arm": "folded_half", "identity": {"lora_layers": 0, "quantized_layer_classes": []},
+                        "footprint_bytes": 3000 * 2**20, "peak_bytes": 3300 * 2**20, "records": _record(28, 0.9)},
+        "folded_int8": {"arm": "folded_int8", "identity": {"lora_layers": 0, "quantized_layer_classes": ["Linear8bitLt"]},
+                        "footprint_bytes": 2000 * 2**20, "peak_bytes": 2300 * 2**20, "records": _record(27, 0.9, 5.0)},
+        "folded_nf4": {"arm": "folded_nf4", "identity": {"lora_layers": 0, "quantized_layer_classes": ["Linear4bit"]},
+                       "footprint_bytes": 1250 * 2**20, "peak_bytes": 1550 * 2**20, "records": _record(28, 0.9, 3.0)},
+    }
+    scores = {"reference": {"format_rate": 1.0, "n_format_ok": 28, "n": 28, "content_cosine": 0.91},
+              "folded_half": {"format_rate": 1.0, "n_format_ok": 28, "n": 28, "content_cosine": 0.905},
+              "folded_int8": {"format_rate": 27 / 28, "n_format_ok": 27, "n": 28, "content_cosine": 0.90},
+              "folded_nf4": {"format_rate": 1.0, "n_format_ok": 28, "n": 28, "content_cosine": 0.88}}
+    gate = {"max_format_drop_pts": 3.6, "max_content_drop_pts": 2.0}
+    quality = {"scores": scores,
+               "verdicts": {c: quality_gate(scores["reference"], scores[c], gate) for c in ["folded_int8", "folded_nf4"]},
+               "control": quality_gate(scores["reference"], scores["folded_half"], gate)}
+    bench = {a: {"latency": risklens_support.latency_summary([r["seconds"] for r in arms[a]["records"]]),
+                 "throughput_tok_s": 50.0, "cost_per_1000": 0.2} for a in arms}
+    decision = {"chosen": "folded_int8", "fell_back": True, "rejected": {"folded_nf4": "failed gate"}}
+    reload = {"arm": "folded_int8", "row_id": "r0", "format_ok": True, "matches_2a": True}
+    build = {"folded_files": {"model.safetensors": "x", "config.json": "y"}}
+    return build, arms, quality, bench, decision, reload
+
+
+def test_checkpoint_table_rows():
+    table = M["checkpoint_table"](*_fixture_evidence())
+    assert [r["arm"] for r in table] == ["reference", "folded_half", "folded_int8", "folded_nf4"]
+    by = {r["arm"]: r for r in table}
+    assert by["folded_half"]["verdict"] == "control" and by["reference"]["verdict"] == "reference"
+    assert by["folded_nf4"]["verdict"] == "FAIL" and by["folded_int8"]["verdict"] == "PASS"
+    assert by["folded_half"]["footprint_ratio"] == 1.0
+    assert by["folded_int8"]["footprint_ratio"] == 1.5 and by["folded_int8"]["footprint_mib"] == 2000.0
+    assert by["folded_int8"]["format_rate"] == 27 / 28 and by["folded_int8"]["n_format_ok"] == 27
+    assert by["folded_int8"]["format_drop_pts"] == pytest.approx(100 / 28)
+    assert by["reference"]["format_drop_pts"] == 0.0 and by["reference"]["content_drop_pts"] == 0.0
+    assert by["folded_int8"]["p50_s"] == 5.0 and by["folded_int8"]["cost_per_1000"] == 0.2
+    assert by["folded_int8"]["chosen"] is True and by["folded_nf4"]["chosen"] is False
+    assert by["folded_int8"]["reload_matches_2a"] is True and "reload_matches_2a" not in by["folded_nf4"]
+
+
+def test_decision_record_links_gate_and_follows_rule():
+    _, _, quality, _, _, _ = _fixture_evidence()
+    review = {"arms": {"folded_int8": {"rows": [], "unsupported_change": False}}, "confirmed_by": "Brandon"}
+    payload = {"arm_to_ship": "folded_nf4", "fallback_order": ["folded_nf4", "folded_int8", "reference"]}
+    gate_record = {"sha256": stable_hash(payload), "payload": payload}
+    d = M["decision_record"](quality, review, gate_record)
+    assert d["chosen"] == "folded_int8" and d["fell_back"] is True and d["intended"] == "folded_nf4"
+    assert d["rejected"] == {"folded_nf4": "failed gate"} and d["gate_sha256"] == stable_hash(payload)
+    with pytest.raises(ValueError):
+        M["decision_record"](quality, review, {**gate_record, "sha256": "edited"})
+    assert d["links"]["quality"] == "evidence/m4_quality_v1.json" and d["links"]["bench"] == "evidence/m4_bench_v1.json"
+    assert d["links"]["arm_files"]["folded_int8"] == "evidence/m4_arm_folded_int8_v1.json"
+    assert d["review_confirmed_by"] == "Brandon"
+
+
+def test_checkpoint_never_calls_analyze_product():
+    src = _cell(CHECKPOINT_FIRST).source
+    assert "analyze_product" not in src
+    assert src.startswith(CHECKPOINT_FIRST + "\n# Do not use an integration stub to satisfy this checkpoint.\n")
+    assert 'record_metrics("stage4_compression"' in src and "checkpoint_table(" in src
+
+
+def test_cost_uses_mean_not_p50():
+    src = _cell(D44_FIRST).source
+    assert re.search(r'"cost_per_1000":\s*cost_per_1000\(_lat\["mean_s"\],\s*GATE\["gpu_price_per_h"\]', src)
+    assert re.search(r'"p50_cost_proxy":\s*cost_per_1000\(_lat\["p50_s"\]', src)
+    assert "latency_summary(" in src and "throughput(" in src
+
+
+def test_quality_cell_checks_embedder_and_uses_given_gate():
+    src = _cell(QUALITY_FIRST).source
+    assert src.index("check_embedder(EMBEDDER_REVISION)") < src.index("arm_scores(")
+    assert "quality_gate(" in src and "determinism_diff(" in src and 'r["output"]' in src
+
+
+def _guarded(node, parents):
+    """Under a TRAIN_MODE == "train" or evidence-guard branch, or inside a throwaway temporary directory."""
+    for p in parents:
+        if isinstance(p, ast.If) and any(g in ast.unparse(p.test) for g in GUARDS):
+            return True
+        if isinstance(p, ast.With) and any("TemporaryDirectory" in ast.unparse(i.context_expr) for i in p.items):
+            return True
+    return False
+
+
+def test_session_m3_cells_write_nothing():
+    cells = [_cell(first) for first in M4_SESSION_M3_CELLS]
+    trees = [ast.parse(c.source) for c in cells]
+    # Functions defined in the session cells that write when called.
+    writing_fns = set()
+    for tree in trees:
+        for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)]:
+            calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call)]
+            if any(getattr(c.func, "attr", getattr(c.func, "id", "")) in WRITERS for c in calls):
+                writing_fns.add(fn.name)
+    problems = []
+    for first, tree in zip(M4_SESSION_M3_CELLS, trees):
+        def visit(node, parents):
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                return
+            if isinstance(node, ast.Call):
+                name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+                if (name in WRITERS or name in writing_fns) and not _guarded(node, parents):
+                    problems.append(f"{first}: {ast.unparse(node)[:80]}")
+            for child in ast.iter_child_nodes(node):
+                visit(child, parents + [node])
+        visit(tree, [])
+    assert not problems, problems
+
+
+def _review_script():
+    spec = importlib.util.spec_from_file_location("m4_review", ROOT / "scripts/m4_review.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _review(rows):
+    checks = {k: {"ok": True, "note": "same"} for k in
+              ["product_identity", "cited_sources", "severity", "uncertainty", "recommended_action"]}
+    return {"arms": {"folded_nf4": {"rows": [{"id": i, "checks": dict(checks)} for i in rows],
+                                    "unsupported_change": False}},
+            "confirmed_by": "Brandon Johnson", "confirmed_utc": "2026-12-27T12:00:00+00:00"}
+
+
+def test_review_freeze_validation(tmp_path):
+    script = _review_script()
+    expected = {"folded_nf4": ["a", "b"]}
+    script.validate_review(_review(["a", "b"]), expected)
+    bad = _review(["a", "b"]); del bad["arms"]["folded_nf4"]["rows"][0]["checks"]["severity"]
+    with pytest.raises(ValueError):
+        script.validate_review(bad, expected)
+    bad = _review(["a", "b"]); bad["arms"]["folded_nf4"]["unsupported_change"] = "no"
+    with pytest.raises(ValueError):
+        script.validate_review(bad, expected)
+    bad = _review(["a"])
+    with pytest.raises(ValueError):
+        script.validate_review(bad, expected)
+    bad = _review(["a", "b"]); bad["confirmed_by"] = " "
+    with pytest.raises(ValueError):
+        script.validate_review(bad, expected)
+    src, out = tmp_path / "review.json", tmp_path / "evidence" / "m4_review_v1.json"
+    src.write_text(json.dumps(_review(["a", "b"])))
+    record = script.freeze_review(src, out, expected)
+    assert json.loads(out.read_text())["sha256"] == record["sha256"] == stable_hash(_review(["a", "b"]))
+
+
+def test_stage4_cell_order():
+    firsts = ["# M4-PURE: setup", "# M4-PURE: measures", HELPERS_FIRST, GATE_FIRST_LINE, D42_FIRST, QUALITY_FIRST,
+              D43_FIRST, D44_FIRST, DECISION_FIRST, RELOAD_FIRST, CHECKPOINT_FIRST, "# Module 5 ·"]
+    positions = [next(i for i, c in enumerate(nb.cells) if c.source.startswith(f)) for f in firsts]
+    assert positions == sorted(positions), dict(zip(firsts, positions))
+
+
+def test_review_sheet_and_expected_rows(tmp_path, monkeypatch):
+    script = _review_script()
+    (tmp_path / "evidence").mkdir()
+    (tmp_path / "data").mkdir()
+    shutil.copy(ROOT / "evidence/analyst_data_split_v1.json", tmp_path / "evidence")
+    shutil.copy(NB_PATH, tmp_path / "capstone_starter.ipynb")
+    ids = [r["id"] for r in SPLIT["test"]]
+    ref = [{"id": i, "text": r["output"]} for i, r in zip(ids, SPLIT["test"])]
+    nf4 = [dict(r) for r in ref]
+    nf4[-1]["text"] = ""   # one format failure the sample may not include
+    for arm, recs in [("reference", ref), ("folded_nf4", nf4)]:
+        (tmp_path / f"evidence/m4_arm_{arm}_v1.json").write_text(json.dumps({"records": recs}))
+    monkeypatch.setattr(script, "ROOT", tmp_path)
+    monkeypatch.setattr(script, "EVIDENCE", tmp_path / "evidence")
+    ns = script.notebook_namespace()
+    rows = script.expected_rows(ns, ["folded_nf4"])["folded_nf4"]
+    assert ids[-1] in rows and len(rows) in (6, 7) and rows == [i for i in ids if i in rows]
+    script.write_sheet(ns, "folded_nf4")
+    sheet = (tmp_path / "data/m4_review_sheet_folded_nf4.md").read_text()
+    assert all(f"## {i}" in sheet for i in rows) and "(empty report)" in sheet
