@@ -639,3 +639,42 @@ def test_review_sheet_and_expected_rows(tmp_path, monkeypatch):
     script.write_sheet(ns, "folded_nf4")
     sheet = (tmp_path / "data/m4_review_sheet_folded_nf4.md").read_text()
     assert all(f"## {i}" in sheet for i in rows) and "(empty report)" in sheet
+
+
+# ---- Task 7: technique note, method note, runbook ----------------------------
+def _markdown(start):
+    hits = [c for c in nb.cells if c.cell_type == "markdown" and c.source.startswith(start)]
+    assert len(hits) == 1, (start, len(hits))
+    return hits[0]
+
+
+def test_technique_note_covers_rubric_pairs():
+    note = _markdown("### Technique note (C4.1)")
+    text = note.source.lower()
+    for phrase in ["data parallelism", "model parallelism", "training-time", "inference-time",
+                   "teacher-output distillation", "logit distillation", "adapter folding", "multi-model merging",
+                   "quantization", "bottleneck", "device placement"]:
+        assert phrase in text, phrase
+    assert "evidence/gate_v1.json" in note.source and "ARM_SETTINGS" in note.source
+    idx = nb.cells.index(note)
+    assert nb.cells[idx + 1].source.startswith("### ✏️ D4.1")
+
+
+def test_method_note_explains_latency():
+    note = _markdown("#### D4.4 · How the serving numbers were measured")
+    text = note.source.lower()
+    for phrase in ["warm-up", "28", "perf_counter", "synchron", "max_new_tokens", "mean", "p50",
+                   "not a production sla", "dequantiz", "save memory without reducing latency", "assumption"]:
+        assert phrase in text, phrase
+    d44 = next(i for i, c in enumerate(nb.cells) if c.source.startswith(D44_FIRST))
+    assert nb.cells[d44 + 1] is note
+
+
+def test_runbook_lists_session_cells_by_heading():
+    book = _markdown("#### Module 4 session runbook")
+    setup = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# M4-PURE: setup"))
+    assert nb.cells[setup + 1] is book
+    for first in ["# Stage 3 · GPU memory", "# D3.2 + D3.3 · The dataset card", "# D3.4 · Train or load run A",
+                  HELPERS_FIRST, QUALITY_FIRST, DECISION_FIRST, RELOAD_FIRST, "Restart session", "Run all",
+                  "_v2"]:
+        assert first.lstrip("# ") in book.source, first
