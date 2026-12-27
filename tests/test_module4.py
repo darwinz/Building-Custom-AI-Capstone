@@ -310,3 +310,119 @@ def test_gate_cell_keeps_first_line_and_no_stub():
 
 def test_price_read_from_cell_4():
     assert _gate_script().read_price(NB_PATH) == 0.35
+
+
+# ---- Task 5: serving cells (GPU; syntax-checked here) -------------------------
+import ast
+import re
+
+D42_FIRST = "# D4.2 — your work goes here"
+D43_FIRST = "# D4.3 — your work goes here"
+HELPERS_FIRST = "# M4: serving helpers"
+RELOAD_FIRST = "# M4: reload check (run after Runtime → Restart session)"
+
+
+def _cell(first_line):
+    hits = [c for c in _code_cells(nb) if c.source.startswith(first_line)]
+    assert len(hits) == 1, (first_line, len(hits))
+    return hits[0]
+
+
+def _function_ns(first_line, name, base=None):
+    """Exec one top-level def from a cell (the rest of the cell needs torch) into a namespace."""
+    tree = ast.parse(_cell(first_line).source)
+    node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    ns = dict(M if base is None else base)
+    exec(compile(ast.Module(body=[node], type_ignores=[]), f"<{name}>", "exec"), ns)
+    return ns
+
+
+def _folder(path, payload=b"weights"):
+    path.mkdir(parents=True)
+    (path / "model.safetensors").write_bytes(payload)
+    (path / "config.json").write_text("{}")
+    return path
+
+
+def _serving_fixture(tmp_path, chosen="folded_int8"):
+    local = _folder(tmp_path / "local")
+    drive = _folder(tmp_path / "drive")
+    build = tmp_path / "build.json"
+    build.write_text(json.dumps({"folded_files": M["folded_hashes"](str(local))}))
+    decision = tmp_path / "decision.json"
+    decision.write_text(json.dumps({"chosen": chosen}))
+    return local, drive, build, decision
+
+
+def test_serving_plan_follows_decision_not_gate(tmp_path):
+    local, drive, build, decision = _serving_fixture(tmp_path)
+    ns = _function_ns(D43_FIRST, "serving_plan")
+    ns["GATE"] = {"arm_to_ship": "folded_nf4"}
+    plan = ns["serving_plan"](str(decision), str(build), str(local), str(drive))
+    assert plan == {"arm": "folded_int8", "settings": {"load_in_8bit": True}, "folder": str(local)}
+
+
+def test_serving_plan_reference_needs_no_folder(tmp_path):
+    local, drive, build, decision = _serving_fixture(tmp_path, chosen="reference")
+    plan = _function_ns(D43_FIRST, "serving_plan")["serving_plan"](str(decision), str(build), str(local), str(drive))
+    assert plan == {"arm": "reference", "settings": None, "folder": None}
+
+
+def test_serving_plan_requires_decision(tmp_path):
+    local, drive, build, decision = _serving_fixture(tmp_path)
+    decision.unlink()
+    with pytest.raises(FileNotFoundError):
+        _function_ns(D43_FIRST, "serving_plan")["serving_plan"](str(decision), str(build), str(local), str(drive))
+
+
+def test_serving_plan_prefers_checked_local_then_drive(tmp_path):
+    local, drive, build, decision = _serving_fixture(tmp_path, chosen="folded_nf4")
+    serving_plan = _function_ns(D43_FIRST, "serving_plan")["serving_plan"]
+    (local / "model.safetensors").write_bytes(b"corrupt")
+    assert serving_plan(str(decision), str(build), str(local), str(drive))["folder"] == str(drive)
+    (drive / "config.json").unlink()
+    assert serving_plan(str(decision), str(build), str(local), str(drive))["folder"] == "refold"
+    assert serving_plan(str(decision), str(build), str(tmp_path / "none"), str(tmp_path / "nope"))["folder"] == "refold"
+
+
+def test_arm_file_written_after_all_rows():
+    tree = ast.parse(_cell(D42_FIRST).source)
+    run_arm = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run_arm")
+    loops = [n for n in ast.walk(run_arm) if isinstance(n, ast.For)]
+    writes = [n for n in ast.walk(run_arm) if isinstance(n, ast.Call) and getattr(n.func, "id", "") == "write_json"]
+    assert loops and len(writes) == 1
+    for loop in loops:
+        inside = {id(n) for n in ast.walk(loop)}
+        assert id(writes[0]) not in inside, "the arm file must not be written inside a loop"
+    row_loop = next(l for l in loops if "TEST_ROWS" in ast.unparse(l.iter))
+    assert writes[0].lineno > row_loop.end_lineno
+
+
+def test_no_bench_or_new_token_cap_shortcut():
+    for first in (HELPERS_FIRST, D42_FIRST, D43_FIRST, RELOAD_FIRST):
+        src = _cell(first).source
+        assert "bench(" not in src, first
+        assert not re.search(r"(?<!max_)new_tokens\"?\s*[:=]\s*(MAX_NEW_TOKENS|350)\b", src), first
+    helpers = _cell(HELPERS_FIRST).source
+    assert '"new_tokens": len(new_ids)' in helpers
+    assert helpers.count("torch.cuda.synchronize()") >= 2 and "time.perf_counter()" in helpers
+
+
+def test_contract_cell_has_no_stub():
+    src = _cell(D43_FIRST).source
+    assert "NotImplementedError" not in src
+    tree = ast.parse(src)
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "analyst_report_compressed")
+    assert [a.arg for a in fn.args.args] == ["defect_note", "evidence"]
+    doc = ast.get_docstring(fn)
+    assert "arm_to_ship" in doc and "fallback" in doc and "m4_decision_v1.json" in doc
+
+
+def test_serving_cells_parse_and_sit_in_stage4():
+    order = [i for i, c in enumerate(nb.cells) if c.cell_type == "code" and c.source.startswith(
+        (HELPERS_FIRST, D42_FIRST, D43_FIRST, RELOAD_FIRST))]
+    assert len(order) == 4
+    module5 = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# Module 5 ·"))
+    assert max(order) < module5
+    for first in (HELPERS_FIRST, D42_FIRST, D43_FIRST, RELOAD_FIRST):
+        ast.parse(_cell(first).source)
