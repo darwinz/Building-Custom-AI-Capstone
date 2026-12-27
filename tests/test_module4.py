@@ -678,3 +678,15 @@ def test_runbook_lists_session_cells_by_heading():
                   HELPERS_FIRST, QUALITY_FIRST, DECISION_FIRST, RELOAD_FIRST, "Restart session", "Run all",
                   "_v2"]:
         assert first.lstrip("# ") in book.source, first
+
+
+# ---- Task 4: the frozen gate --------------------------------------------------
+def test_frozen_gate_matches_cell(gate_ns):
+    frozen = json.loads((ROOT / "evidence/gate_v1.json").read_text(encoding="utf-8"))
+    assert stable_hash(gate_ns["GATE"]) == frozen["sha256"] == stable_hash(frozen["payload"])
+    assert frozen["payload"]["reference"]["adapter_sha256"].startswith("e8d5cda6")  # run A, not run B (dda9c32e)
+
+
+def test_frozen_gate_reverifies_through_script():
+    record = _gate_script()
+    assert record.read_price(NB_PATH) == json.loads((ROOT / "evidence/gate_v1.json").read_text())["payload"]["gpu_price_per_h"]
