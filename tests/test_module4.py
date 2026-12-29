@@ -724,7 +724,8 @@ def test_no_hardcoded_per_vm_paths():
     import re
     start = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# M4-PURE: setup"))
     end = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# Module 5 ·"))
-    texts = [c.source for c in nb.cells[start:end]] + [(ROOT / "scripts/m4_review.py").read_text()]
+    # Code only: the write-ups (the decision note) name the actual v2 files on purpose.
+    texts = [c.source for c in nb.cells[start:end] if c.cell_type == "code"] + [(ROOT / "scripts/m4_review.py").read_text()]
     per_vm = re.compile(r"m4_(arm_\w+|build|quality|bench|reload)_v\d")
     for text in texts:
         for line in text.splitlines():
@@ -775,3 +776,93 @@ def test_session_v2_arms_share_one_vm_and_versions():
     assert all(r["identity"]["ok"] and len(r["records"]) == 28 for r in arms.values())
     v1 = _ev("m4_arm_reference_v1.json")   # attempt v1's record, from the VM that was lost
     assert [r["text"] for r in v1["records"]] == [r["text"] for r in arms["reference"]["records"]]
+
+
+# ---- Task 9: the write-ups quote only numbers recomputed from the saved evidence ---------
+def _numbers():
+    """Every number the decision note and the summary quote, recomputed from the evidence files."""
+    q, b = _ev("m4_quality_v2.json"), _ev("m4_bench_v2.json")
+    arms = {a: _ev(f"m4_arm_{a}_v2.json") for a in M["ARMS"]}
+    rev = _ev("m4_review_v1.json")["payload"]
+    mib = {a: r["footprint_bytes"] / 2**20 for a, r in arms.items()}
+    half_fail = [r["id"] for r in arms["folded_half"]["records"] if not format_ok(r["text"])]
+    return {
+        "q": q, "b": b, "dec": _ev("m4_decision_v1.json"), "rel": _ev("m4_reload_v2.json"), "rev": rev,
+        "mib": {a: f"{v:.1f} MiB" for a, v in mib.items()},
+        "ratio": {a: f"{mib['folded_half'] / v:.2f}" for a, v in mib.items()},
+        "drops": {a: f"{v['format_drop_pts']:.2f} / {v['content_drop_pts']:.2f}" for a, v in q["verdicts"].items()},
+        "mean": {a: f"{v['latency']['mean_s']:.2f} s" for a, v in b.items()},
+        "p50": {a: f"{v['latency']['p50_s']:.2f} s" for a, v in b.items()},
+        "p95": {a: f"{v['latency']['p95_s']:.2f} s" for a, v in b.items()},
+        "tok": {a: f"{v['throughput']['tok_per_s']:.1f} tok/s" for a, v in b.items()},
+        "cost": {a: f"${v['cost_per_1000']:.4f}" for a, v in b.items()},
+        "nf4_cost_share": f"{b['folded_nf4']['cost_per_1000'] / b['reference']['cost_per_1000']:.0%}",
+        "nf4_speedup": f"{b['folded_nf4']['throughput']['tok_per_s'] / b['reference']['throughput']['tok_per_s']:.1f}×",
+        "severity_kept": {a: f"{sum(r['checks']['severity']['ok'] for r in v['rows'])} of {len(v['rows'])}"
+                          for a, v in rev["arms"].items()},
+        "same_as_m3": f"{q['determinism']['same']} of {len(arms['reference']['records'])}",
+        "half_format": f"{q['scores']['folded_half']['n_format_ok']}/{q['scores']['folded_half']['n']}",
+        "half_fail": half_fail,
+        "half_drop": f"{q['control']['format_drop_pts']:.2f}",
+        "reload_s": f"{_ev('m4_reload_v2.json')['seconds']:.1f} s",
+    }
+
+
+def _quotes_numbers(md, n):
+    missing = [s for s in [
+        n["mib"]["reference"], n["mib"]["folded_half"], n["mib"]["folded_int8"], n["mib"]["folded_nf4"],
+        n["ratio"]["reference"], n["ratio"]["folded_int8"], n["ratio"]["folded_nf4"],
+        n["drops"]["folded_nf4"], n["drops"]["folded_int8"],
+        n["mean"]["reference"], n["mean"]["folded_nf4"], n["mean"]["folded_int8"],
+        n["cost"]["reference"], n["cost"]["folded_nf4"], n["cost"]["folded_int8"],
+        n["tok"]["reference"], n["tok"]["folded_nf4"], n["tok"]["folded_int8"],
+        n["nf4_cost_share"], n["nf4_speedup"]] if s not in md]
+    assert not missing, missing
+
+
+def test_decision_note_quotes_the_saved_evidence():
+    note = _markdown("#### D4.3 · Decision note")
+    decision = next(i for i, c in enumerate(nb.cells) if c.source.startswith(DECISION_FIRST))
+    assert nb.cells[decision + 1] is note
+    md, n = note.source, _numbers()
+    assert n["dec"]["chosen"] == "reference" and "**Served: the Module 3 reference**" in md
+    _quotes_numbers(md, n)
+    for s in [n["p50"]["reference"], n["p95"]["reference"], n["p50"]["folded_nf4"], n["p95"]["folded_nf4"],
+              n["severity_kept"]["folded_nf4"], n["same_as_m3"], n["half_format"], n["half_drop"], n["reload_s"],
+              n["rel"]["row_id"], "review found unsupported change", "SH-221", "dust screen",
+              "stepped on the heater", "SEVERE", *n["half_fail"]]:
+        assert s in md, s
+    assert n["severity_kept"]["folded_nf4"] == n["severity_kept"]["folded_int8"] == "6 of 6"
+    for f in ["gate_v1.json", "m4_quality_v2.json", "m4_bench_v2.json", "m4_build_v2.json", "m4_review_v1.json",
+              "m4_decision_v1.json", "m4_reload_v2.json", "m4_checkpoint_v1.json", "m4_arm_reference_v1.json"]:
+        assert f"evidence/{f}" in md, f
+    text = md.lower()
+    for limit in ["proxy", "512 tokens", "3.57", "regression check", "not a production sla", "$0.35", "2026-12-24",
+                  "2026-12-27t01:03:23z", "production-ready", "dequantiz", "latency did not decide", "folder: null"]:
+        assert limit in text, limit
+
+
+def test_checkpoint_record_recomputes_from_the_evidence():
+    saved = _ev("m4_checkpoint_v1.json")
+    arms = {a: _ev(f"m4_arm_{a}_v2.json") for a in M["ARMS"]}
+    table = M["checkpoint_table"](_ev("m4_build_v2.json"), arms, _ev("m4_quality_v2.json"), _ev("m4_bench_v2.json"),
+                                  _ev("m4_decision_v1.json"), _ev("m4_reload_v2.json"))
+    assert saved["table"] == table
+    assert saved["decision"] == _ev("m4_decision_v1.json") and saved["reload"] == _ev("m4_reload_v2.json")
+    assert [r["arm"] for r in table if r["chosen"]] == ["reference"]
+
+
+def test_module4_summary():
+    text = (ROOT / "submissions/module4/SUMMARY.md").read_text(encoding="utf-8")
+    summary = text.split("## Summary", 1)[1].split("\n## ", 1)[0]
+    assert len(summary.split()) <= 200
+    evidence_map = text.split("## Where the evidence is", 1)[1].split("\n## ", 1)[0]
+    order = [evidence_map.index(f"| C4.{k}") for k in (2, 1, 3, 4, 5)]
+    assert order == sorted(order)
+    n = _numbers()
+    _quotes_numbers(text, n)
+    issues = text.split("## Known issues", 1)[1]
+    for s in ['GATE["arm_to_ship"]', "stage4_ship", "attempt v1", "SH-221", "m4-gate-frozen", "2026-12-27T01:03:23Z",
+              "folder: null", n["half_format"]]:
+        assert s in text, s
+    assert 'GATE["arm_to_ship"]' in issues and "m4-submission-1" in text
