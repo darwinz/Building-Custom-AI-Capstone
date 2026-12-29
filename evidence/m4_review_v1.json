@@ -1,0 +1,325 @@
+{
+  "created_utc": "2026-12-29T09:00:54.532478+00:00",
+  "sha256": "edd03fd8c019eee9bcd52146d9da9b3c5735579ab994af4d838109ae70c64a99",
+  "payload": {
+    "arms": {
+      "folded_nf4": {
+        "rows": [
+          {
+            "id": "space_heater-01",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "SH-15 space heater, as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Repeats the reference's misspelled id m3_space_heeler_service and uses it once more in the action; bullet 2 credits the tip-over switch to the service guide (it is in the spec), where the reference's bullet 2 also mixes in spec content. No new kind of citation error."
+              },
+              "severity": {
+                "ok": true,
+                "note": "MEDIUM, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed from 'clean the grille, check, stop using if still discolored' to 'move the heater away from anything close enough'. Supported: the documented cause is something closer than 1 m, and the spec says keep 1 m clear."
+              }
+            }
+          },
+          {
+            "id": "space_heater-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "SH-15 space heater, as in the reference."
+              },
+              "cited_sources": {
+                "ok": false,
+                "note": "Bullet 1 cites the spec for the grille rule, which is in the service guide and has nothing to do with this defect. The reference cites its sources correctly here."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": false,
+                "note": "Same action as the reference (replace the tip-over switch, which the evidence does not support either: the switch is working as designed), plus 'part SH-221', which the spec gives as the removable dust screen. Someone following it would order the wrong part, a change in the action that the evidence contradicts."
+              }
+            }
+          },
+          {
+            "id": "electric_shaver-03",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "ER-5 electric shaver, as in the reference."
+              },
+              "cited_sources": {
+                "ok": false,
+                "note": "Bullet 2 credits sewing-machine content to the shaver service note, as the reference does, and adds a 'pointy attachment' that no document mentions; the action cites the service note for drops bending teeth, which it does not say."
+              },
+              "severity": {
+                "ok": true,
+                "note": "MEDIUM, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause and hedges the extra check with 'could also'."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed from 'check the teeth, replace the trimmer if they cannot cut' to 'stop using until the teeth are straightened; check for a drop or knock'. Stopping use is a conservative step. The drop check is a hedged inference (the service note links knocks to guard damage, not trimmer teeth): weakly supported, not contradicted, so not counted as unsupported."
+              }
+            }
+          },
+          {
+            "id": "electric_shaver-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "ER-5 electric shaver, as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Same two correctly cited service-note facts as the reference."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed to 'check whether it was closed wet; if so, open and dry it before use'. Supported by the documented cause and closer to the teacher's action than the reference's."
+              }
+            }
+          },
+          {
+            "id": "bottle-01",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "Not identified (bottle), as in the reference; the documents do not cover bottles."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Cites nothing, correctly: no document covers the product."
+              },
+              "severity": {
+                "ok": true,
+                "note": "HIGH, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Says the cause cannot be determined, as the reference does."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Word for word the reference's report."
+              }
+            }
+          },
+          {
+            "id": "bottle-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "Not identified (bottle), as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Cites nothing, correctly: no document covers the product."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Says the cause cannot be determined, as the reference does."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Adds 'or cracks' to the reference's inspection step: a harmless widening, no change in what is done."
+              }
+            }
+          }
+        ],
+        "unsupported_change": true,
+        "summary": "Severity matches the reference on all 6 rows. One action change the evidence contradicts: space_heater-04 names part SH-221 (the dust screen) for the tip-over switch.",
+        "confirmed_judgment_calls": "Brandon (2026-12-29): space_heater-04 counts as an unsupported change; electric_shaver-03 passes."
+      },
+      "folded_int8": {
+        "rows": [
+          {
+            "id": "space_heater-01",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "SH-15 space heater, as in the reference."
+              },
+              "cited_sources": {
+                "ok": false,
+                "note": "Cites the service guide correctly for the cause (without the reference's misspelled id), but bullet 2 says the guide does not mention rust, which it does (rust on the body), and the action credits 'check for cracks or splits, replace the grille' to the service guide, which does not say it."
+              },
+              "severity": {
+                "ok": true,
+                "note": "MEDIUM, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed to 'move the heater away from anything closer than 1 m; check the grille for cracks and replace it if needed'. Moving it is supported by the documented cause; the crack check is a conditional extra step that the evidence does not contradict, so, as with folded_nf4 on electric_shaver-03, not counted as unsupported."
+              }
+            }
+          },
+          {
+            "id": "space_heater-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "SH-15 space heater, as in the reference."
+              },
+              "cited_sources": {
+                "ok": false,
+                "note": "Bullet 1 cites the spec for the grille rule, which is in the service guide and has nothing to do with this defect, the same slip folded_nf4 makes."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": false,
+                "note": "Replaces the reference's action with 'check whether someone stepped on the heater while it was plugged in; if so, unplug it and clean the carpet'. No document mentions stepping on the heater, and the step ignores the report's own documented cause (the tip-over switch on thick carpet). A change in the action that the evidence does not support."
+              }
+            }
+          },
+          {
+            "id": "electric_shaver-03",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "ER-5 electric shaver, as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Both bullets cite the spec correctly and drop the reference's sewing-machine content."
+              },
+              "severity": {
+                "ok": true,
+                "note": "MEDIUM, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed to 'stop using it, check whether the bend could cut skin, replace the teeth before use'. Conservative and close to the teacher's 'replace the trimmer if the teeth are bent'."
+              }
+            }
+          },
+          {
+            "id": "electric_shaver-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "ER-5 electric shaver, as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "One correctly cited service-note fact; drops the reference's second, unrelated one."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Keeps 'probably' for the cause."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Changed to 'wipe the spots dry before using it again'. Consistent with the documented cause (closed wet); a simpler form of the reference's wipe-and-check step."
+              }
+            }
+          },
+          {
+            "id": "bottle-01",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "Not identified (bottle), as in the reference; the documents do not cover bottles."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Cites nothing, correctly: no document covers the product."
+              },
+              "severity": {
+                "ok": true,
+                "note": "HIGH, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Says the cause cannot be determined, as the reference does."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Word for word the reference's report."
+              }
+            }
+          },
+          {
+            "id": "bottle-04",
+            "checks": {
+              "product_identity": {
+                "ok": true,
+                "note": "Not identified (bottle), as in the reference."
+              },
+              "cited_sources": {
+                "ok": true,
+                "note": "Cites nothing, correctly: no document covers the product."
+              },
+              "severity": {
+                "ok": true,
+                "note": "LOW, as in the reference and the teacher."
+              },
+              "uncertainty": {
+                "ok": true,
+                "note": "Says the cause cannot be determined, as the reference does."
+              },
+              "recommended_action": {
+                "ok": true,
+                "note": "Inspects for cracks instead of the reference's sharp edges: still an inspection before reuse, no change in what is done."
+              }
+            }
+          }
+        ],
+        "unsupported_change": true,
+        "summary": "Severity matches the reference on all 6 rows. One action change the evidence does not support: space_heater-04 checks whether someone stepped on the heater instead of addressing the tip-over switch on thick carpet."
+      }
+    },
+    "reviewer_note": "Drafted by Claude from data/m4_review_sheet_folded_nf4.md and data/m4_review_sheet_folded_int8.md; Brandon confirms or corrects before freezing.",
+    "confirmed_by": "Brandon Johnson",
+    "confirmed_utc": "2026-12-29T09:00:54.263290+00:00",
+    "standard": "An arm's row counts against it when its severity differs from the reference's, or when its recommended action changes in a way the evidence contradicts or does not support at all. A hedged or conditional extra step that the evidence does not contradict is noted but not counted. Citation slips are recorded under cited_sources but do not decide, because the gate's rule weighs severity and action."
+  }
+}

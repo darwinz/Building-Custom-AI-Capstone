@@ -1,0 +1,156 @@
+{
+  "table": [
+    {
+      "arm": "reference",
+      "identity": "Module 3 run A: NF4 base + LoRA adapter run_a (196 LoRA layers)",
+      "footprint_mib": 1140.58935546875,
+      "footprint_ratio": 2.5814740785992027,
+      "peak_mib": 1325.5458984375,
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9866611008820122,
+      "format_drop_pts": 0.0,
+      "content_drop_pts": 0.0,
+      "verdict": "reference",
+      "p50_s": 16.863508802500064,
+      "p95_s": 19.640346517700028,
+      "mean_s": 15.140587375750004,
+      "tok_per_s": 8.864536254996995,
+      "cost_per_1000": 1.4720015504201394,
+      "chosen": true,
+      "reload_matches_2a": true,
+      "reload_format_ok": true
+    },
+    {
+      "arm": "folded_half",
+      "identity": "adapter folded into the base; float16 Linear layers; 0 LoRA layers",
+      "footprint_mib": 2944.40185546875,
+      "footprint_ratio": 1.0,
+      "peak_mib": 3041.65673828125,
+      "format_rate": 0.9642857142857143,
+      "n_format_ok": 27,
+      "n": 28,
+      "content_cosine": 0.9864986501201246,
+      "format_drop_pts": 3.57142857142857,
+      "content_drop_pts": 0.016245076188758922,
+      "verdict": "control",
+      "p50_s": 4.293243502000223,
+      "p95_s": 5.991178436749988,
+      "mean_s": 4.445683162464271,
+      "tok_per_s": 26.807706953751953,
+      "cost_per_1000": 0.43221919635069306,
+      "chosen": false,
+      "source": "hash-checked folded folder (6 files)"
+    },
+    {
+      "arm": "folded_int8",
+      "identity": "adapter folded into the base; Linear8bitLt layers; 0 LoRA layers",
+      "footprint_mib": 1694.90185546875,
+      "footprint_ratio": 1.7372108278531753,
+      "peak_mib": 1868.1513671875,
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9870567084886908,
+      "format_drop_pts": 0.0,
+      "content_drop_pts": -0.039560760667856076,
+      "verdict": "PASS",
+      "p50_s": 19.527743284500048,
+      "p95_s": 26.33897071994986,
+      "mean_s": 19.356222456714267,
+      "tok_per_s": 6.10545635610722,
+      "cost_per_1000": 1.8818549610694426,
+      "chosen": false,
+      "source": "hash-checked folded folder (6 files)"
+    },
+    {
+      "arm": "folded_nf4",
+      "identity": "adapter folded into the base; Linear4bit layers; 0 LoRA layers",
+      "footprint_mib": 1070.15185546875,
+      "footprint_ratio": 2.751386955432636,
+      "peak_mib": 1209.68359375,
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9823020397637144,
+      "format_drop_pts": 0.0,
+      "content_drop_pts": 0.4359061118297758,
+      "verdict": "PASS",
+      "p50_s": 7.25793543650002,
+      "p95_s": 9.986999596100144,
+      "mean_s": 6.979105635857146,
+      "tok_per_s": 18.739609501504802,
+      "cost_per_1000": 0.678524159041667,
+      "chosen": false,
+      "source": "hash-checked folded folder (6 files)"
+    }
+  ],
+  "decision": {
+    "chosen": "reference",
+    "fell_back": true,
+    "rejected": {
+      "folded_nf4": "review found unsupported change",
+      "folded_int8": "review found unsupported change"
+    },
+    "intended": "folded_nf4",
+    "verdicts": {
+      "folded_int8": {
+        "format_drop_pts": 0.0,
+        "content_drop_pts": -0.039560760667856076,
+        "verdict": "PASS"
+      },
+      "folded_nf4": {
+        "format_drop_pts": 0.0,
+        "content_drop_pts": 0.4359061118297758,
+        "verdict": "PASS"
+      }
+    },
+    "review_unsupported_change": {
+      "folded_nf4": true,
+      "folded_int8": true
+    },
+    "review_confirmed_by": "Brandon Johnson",
+    "gate_sha256": "d0fde33576138417a646f4fa83ac4cd8b950b5a818b4f050d094f219fe7a9759",
+    "measurement_run": "v2",
+    "links": {
+      "gate": "evidence/gate_v1.json",
+      "quality": "evidence/m4_quality_v2.json",
+      "bench": "evidence/m4_bench_v2.json",
+      "review": "evidence/m4_review_v1.json",
+      "build": "evidence/m4_build_v2.json",
+      "arm_files": {
+        "reference": "evidence/m4_arm_reference_v2.json",
+        "folded_half": "evidence/m4_arm_folded_half_v2.json",
+        "folded_int8": "evidence/m4_arm_folded_int8_v2.json",
+        "folded_nf4": "evidence/m4_arm_folded_nf4_v2.json"
+      }
+    }
+  },
+  "fallback": {
+    "intended": "folded_nf4",
+    "served": "reference",
+    "fell_back": true,
+    "rejected": {
+      "folded_nf4": "review found unsupported change",
+      "folded_int8": "review found unsupported change"
+    }
+  },
+  "reload": {
+    "arm": "reference",
+    "row_id": "space_heater-01",
+    "format_ok": true,
+    "matches_2a": true,
+    "seconds": 21.82493295400036,
+    "seconds_note": "includes loading the model from the checked folder",
+    "folder": null
+  },
+  "limits": [
+    "Content is a cosine proxy against the teacher's reference reports, not factual correctness.",
+    "28 test rows: one row is 3.57 format points, so rates are shown with their counts.",
+    "The 28 rows were already used in Module 3; here they are a regression check, not a fresh test.",
+    "Latency and cost come from one serial stream on one Colab T4; p95 of 28 runs is not a production SLA.",
+    "The price is an assumed on-demand GPU-hour rate, GPU only; not a bill.",
+    "Evidence timestamps are local; the outside chronology proof is the GitHub push of tag m4-gate-frozen."
+  ]
+}

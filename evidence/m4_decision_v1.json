@@ -1,0 +1,41 @@
+{
+  "chosen": "reference",
+  "fell_back": true,
+  "rejected": {
+    "folded_nf4": "review found unsupported change",
+    "folded_int8": "review found unsupported change"
+  },
+  "intended": "folded_nf4",
+  "verdicts": {
+    "folded_int8": {
+      "format_drop_pts": 0.0,
+      "content_drop_pts": -0.039560760667856076,
+      "verdict": "PASS"
+    },
+    "folded_nf4": {
+      "format_drop_pts": 0.0,
+      "content_drop_pts": 0.4359061118297758,
+      "verdict": "PASS"
+    }
+  },
+  "review_unsupported_change": {
+    "folded_nf4": true,
+    "folded_int8": true
+  },
+  "review_confirmed_by": "Brandon Johnson",
+  "gate_sha256": "d0fde33576138417a646f4fa83ac4cd8b950b5a818b4f050d094f219fe7a9759",
+  "measurement_run": "v2",
+  "links": {
+    "gate": "evidence/gate_v1.json",
+    "quality": "evidence/m4_quality_v2.json",
+    "bench": "evidence/m4_bench_v2.json",
+    "review": "evidence/m4_review_v1.json",
+    "build": "evidence/m4_build_v2.json",
+    "arm_files": {
+      "reference": "evidence/m4_arm_reference_v2.json",
+      "folded_half": "evidence/m4_arm_folded_half_v2.json",
+      "folded_int8": "evidence/m4_arm_folded_int8_v2.json",
+      "folded_nf4": "evidence/m4_arm_folded_nf4_v2.json"
+    }
+  }
+}

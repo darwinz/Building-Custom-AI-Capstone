@@ -1269,7 +1269,7 @@ def test_week3_results_and_metrics_come_from_the_saved_judgments():
     assert (comparison["win_rate"], comparison["wins"], comparison["losses"]) == (pairs["win_rate"], pairs["wins"], pairs["losses"])
     metrics = json.loads((ROOT / "capstone_metrics.json").read_text(encoding="utf-8"))
     history = [json.loads(l) for l in (ROOT / "capstone_metrics_history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert [h["stage"] for h in history] == ["stage1_vlm", "stage2_rag", "stage2_rag", "stage3_analyst"]
+    assert [h["stage"] for h in history][:4] == ["stage1_vlm", "stage2_rag", "stage2_rag", "stage3_analyst"]  # later modules append
     for stage in ("stage1_vlm", "stage2_rag", "stage3_analyst"):
         assert metrics[stage] == [h for h in history if h["stage"] == stage][-1]["metrics"], stage
     assert metrics["stage3_analyst"]["comparison"] == comparison and metrics["stage3_analyst"]["n_test"] == len(stage3["rows"])
