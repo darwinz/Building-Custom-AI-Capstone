@@ -76,6 +76,29 @@ def test_setup_values():
     assert ns["EMBEDDER_PIN"] == "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     assert ns["FOLDED_DIR"] == "/content/analyst-folded-fp16"
     assert ns["DRIVE_FOLDED_DIR"] == "analyst-folded-fp16"
+    assert ns["M4_RUN"] == "v2"   # attempt v1 lost its VM after the reference arm (2026-12-28)
+
+
+def test_per_vm_files_carry_the_run_tag():
+    ns = pure_namespace("setup")
+    assert ns["run_path"]("build") == "evidence/m4_build_v2.json"
+    assert ns["run_path"]("quality") == "evidence/m4_quality_v2.json"
+
+
+def test_torchao_blocker():
+    blocker = pure_namespace("setup")["torchao_blocker"]
+    assert blocker(None) is None and blocker("0.16.0") is None and blocker("0.17.1+cu126") is None
+    msg = blocker("0.10.0")
+    assert "0.10.0" in msg and "pip uninstall -y torchao" in msg and "Restart session" in msg
+
+
+def test_setup_checks_torchao_only_in_colab():
+    import ast
+    tree = ast.parse(next(c for c in _code_cells(nb) if c.source.startswith("# M4-PURE: setup")).source)
+    guard = next(n for n in tree.body if isinstance(n, ast.If) and "m4_test" in ast.unparse(n.test))
+    assert "torchao_blocker(" in ast.unparse(guard)
+    assert "torchao_blocker(" not in "".join(ast.unparse(n) for n in tree.body if n is not guard
+                                            and not isinstance(n, ast.FunctionDef))
 
 
 def test_setup_cell_follows_module3_checkpoint():
@@ -129,7 +152,7 @@ def test_arm_scores_content_is_mean_cosine():
 
 def test_arms_to_run_skips_saved_arms():
     saved = {M["arm_path"]("reference"), M["arm_path"]("folded_half")}
-    assert M["arm_path"]("folded_nf4") == "evidence/m4_arm_folded_nf4_v1.json"
+    assert M["arm_path"]("folded_nf4") == "evidence/m4_arm_folded_nf4_v2.json"
     assert M["arms_to_run"](M["ARMS"], lambda p: p in saved) == ["folded_int8", "folded_nf4"]
     assert M["arms_to_run"](M["ARMS"], lambda p: False) == M["ARMS"]
 
@@ -515,8 +538,10 @@ def test_decision_record_links_gate_and_follows_rule():
     assert d["rejected"] == {"folded_nf4": "failed gate"} and d["gate_sha256"] == stable_hash(payload)
     with pytest.raises(ValueError):
         M["decision_record"](quality, review, {**gate_record, "sha256": "edited"})
-    assert d["links"]["quality"] == "evidence/m4_quality_v1.json" and d["links"]["bench"] == "evidence/m4_bench_v1.json"
-    assert d["links"]["arm_files"]["folded_int8"] == "evidence/m4_arm_folded_int8_v1.json"
+    assert d["links"]["quality"] == "evidence/m4_quality_v2.json" and d["links"]["bench"] == "evidence/m4_bench_v2.json"
+    assert d["links"]["build"] == "evidence/m4_build_v2.json" and d["links"]["review"] == "evidence/m4_review_v1.json"
+    assert d["links"]["arm_files"]["folded_int8"] == "evidence/m4_arm_folded_int8_v2.json"
+    assert d["links"]["gate"] == "evidence/gate_v1.json" and d["measurement_run"] == "v2"
     assert d["review_confirmed_by"] == "Brandon"
 
 
@@ -630,7 +655,7 @@ def test_review_sheet_and_expected_rows(tmp_path, monkeypatch):
     nf4 = [dict(r) for r in ref]
     nf4[-1]["text"] = ""   # one format failure the sample may not include
     for arm, recs in [("reference", ref), ("folded_nf4", nf4)]:
-        (tmp_path / f"evidence/m4_arm_{arm}_v1.json").write_text(json.dumps({"records": recs}))
+        (tmp_path / M["arm_path"](arm)).write_text(json.dumps({"records": recs}))
     monkeypatch.setattr(script, "ROOT", tmp_path)
     monkeypatch.setattr(script, "EVIDENCE", tmp_path / "evidence")
     ns = script.notebook_namespace()
@@ -676,8 +701,40 @@ def test_runbook_lists_session_cells_by_heading():
     assert nb.cells[setup + 1] is book
     for first in ["# Stage 3 · GPU memory", "# D3.2 + D3.3 · The dataset card", "# D3.4 · Train or load run A",
                   HELPERS_FIRST, QUALITY_FIRST, DECISION_FIRST, RELOAD_FIRST, "Restart session", "Run all",
-                  "_v2"]:
+                  "_v2", "M4_RUN", "pip uninstall -y torchao", "free -h", "pkill -f pyright-langserver",
+                  "GIVEN · Evidence, contracts and measurement helpers"]:
         assert first.lstrip("# ") in book.source, first
+    assert "failed fold" in book.source.lower() and "m4_arm_reference_v1.json" in book.source
+
+
+def test_fold_memory_problem():
+    problem = M["fold_memory_problem"]
+    assert problem(8 * 2**30) is None and problem(int(7.5 * 2**30)) is None
+    msg = problem(7 * 2**30)
+    assert "7.0 GiB" in msg and "7.5 GiB" in msg and "Restart session" in msg
+
+
+def test_d42_checks_memory_before_folding():
+    src = _cell(D42_FIRST).source
+    assert src.index("fold_memory_problem(") < src.index("fold_to(FOLDED_DIR)")
+    assert "/proc/meminfo" in src and "MemAvailable" in src
+
+
+def test_no_hardcoded_per_vm_paths():
+    import re
+    start = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# M4-PURE: setup"))
+    end = next(i for i, c in enumerate(nb.cells) if c.source.startswith("# Module 5 ·"))
+    texts = [c.source for c in nb.cells[start:end]] + [(ROOT / "scripts/m4_review.py").read_text()]
+    per_vm = re.compile(r"m4_(arm_\w+|build|quality|bench|reload)_v\d")
+    for text in texts:
+        for line in text.splitlines():
+            if per_vm.search(line) and "m4_arm_reference_v1.json" not in line:
+                raise AssertionError(line)
+    for first, kept in [(DECISION_FIRST, "evidence/m4_decision_v1.json"),
+                        (CHECKPOINT_FIRST, "evidence/m4_checkpoint_v1.json"),
+                        (D43_FIRST, "evidence/m4_decision_v1.json")]:
+        assert kept in _cell(first).source, (first, kept)
+    assert 'FROZEN = EVIDENCE / "m4_review_v1.json"' in (ROOT / "scripts/m4_review.py").read_text()
 
 
 # ---- Task 4: the frozen gate --------------------------------------------------
