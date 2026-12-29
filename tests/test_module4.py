@@ -747,3 +747,31 @@ def test_frozen_gate_matches_cell(gate_ns):
 def test_frozen_gate_reverifies_through_script():
     record = _gate_script()
     assert record.read_price(NB_PATH) == json.loads((ROOT / "evidence/gate_v1.json").read_text())["payload"]["gpu_price_per_h"]
+
+
+# ---- Task 8: the session's evidence ------------------------------------------
+def _ev(name):
+    return json.loads((ROOT / "evidence" / name).read_text(encoding="utf-8"))
+
+
+def test_stage4_metrics_entry_comes_from_the_saved_evidence():
+    metrics = json.loads((ROOT / "capstone_metrics.json").read_text(encoding="utf-8"))
+    history = [json.loads(l) for l in (ROOT / "capstone_metrics_history.jsonl").read_text(encoding="utf-8").splitlines()
+               if l.strip()]
+    assert [h["stage"] for h in history] == ["stage1_vlm", "stage2_rag", "stage2_rag", "stage3_analyst",
+                                             "stage4_compression"]
+    m = metrics["stage4_compression"]
+    assert m == history[-1]["metrics"]
+    decision = _ev("m4_decision_v1.json")
+    assert (m["chosen_arm"], m["intended_arm"], m["fell_back"]) == (decision["chosen"], decision["intended"], True)
+    assert decision["chosen"] == "reference" and decision["measurement_run"] == "v2"
+
+
+def test_session_v2_arms_share_one_vm_and_versions():
+    arms = {a: _ev(f"m4_arm_{a}_v2.json") for a in M["ARMS"]}
+    assert {r["gpu"] for r in arms.values()} == {"Tesla T4"}
+    assert len({json.dumps(r["versions"], sort_keys=True) for r in arms.values()}) == 1
+    assert _ev("m4_build_v2.json")["versions"] == arms["reference"]["versions"]
+    assert all(r["identity"]["ok"] and len(r["records"]) == 28 for r in arms.values())
+    v1 = _ev("m4_arm_reference_v1.json")   # attempt v1's record, from the VM that was lost
+    assert [r["text"] for r in v1["records"]] == [r["text"] for r in arms["reference"]["records"]]

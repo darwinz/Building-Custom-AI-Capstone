@@ -1,0 +1,162 @@
+{
+  "reference": {
+    "latency": {
+      "n_runs": 28,
+      "mean_s": 15.140587375750004,
+      "p50_s": 16.863508802500064,
+      "p95_s": 19.640346517700028,
+      "percentile_method": "linear",
+      "sample_limit": "Descriptive sample percentiles, not a production SLA"
+    },
+    "throughput": {
+      "total_new_tokens": 3758,
+      "total_seconds": 423.9364465210001,
+      "tok_per_s": 8.864536254996995,
+      "per_row_tok_per_s": {
+        "min": 8.488739983032568,
+        "mean": 8.870399989894754,
+        "max": 9.580316115122653
+      },
+      "n_hit_limit": 0
+    },
+    "throughput_tok_s": 8.864536254996995,
+    "cost_per_1000": 1.4720015504201394,
+    "p50_cost_proxy": 1.6395078002430616,
+    "prompt_tokens": {
+      "min": 803,
+      "mean": 877.7857142857143,
+      "max": 981
+    },
+    "new_tokens": {
+      "min": 73,
+      "mean": 134.21428571428572,
+      "max": 209
+    },
+    "footprint_bytes": 1195994624,
+    "peak_bytes": 1389935616,
+    "n_runs": 28,
+    "warmups": 2,
+    "gpu": "Tesla T4",
+    "assumptions": "serial requests, fully utilized GPU, assumed price of $0.35 per T4 GPU-hour (the gate's price_source); excludes idle capacity, the host machine, model load time, retrieval and storage"
+  },
+  "folded_half": {
+    "latency": {
+      "n_runs": 28,
+      "mean_s": 4.445683162464271,
+      "p50_s": 4.293243502000223,
+      "p95_s": 5.991178436749988,
+      "percentile_method": "linear",
+      "sample_limit": "Descriptive sample percentiles, not a production SLA"
+    },
+    "throughput": {
+      "total_new_tokens": 3337,
+      "total_seconds": 124.4791285489996,
+      "tok_per_s": 26.807706953751953,
+      "per_row_tok_per_s": {
+        "min": 21.65778224732897,
+        "mean": 26.936994522016317,
+        "max": 29.50939746671447
+      },
+      "n_hit_limit": 0
+    },
+    "throughput_tok_s": 26.807706953751953,
+    "cost_per_1000": 0.43221919635069306,
+    "p50_cost_proxy": 0.41739867380557716,
+    "prompt_tokens": {
+      "min": 803,
+      "mean": 877.7857142857143,
+      "max": 981
+    },
+    "new_tokens": {
+      "min": 72,
+      "mean": 119.17857142857143,
+      "max": 210
+    },
+    "footprint_bytes": 3087429120,
+    "peak_bytes": 3189408256,
+    "n_runs": 28,
+    "warmups": 2,
+    "gpu": "Tesla T4",
+    "assumptions": "serial requests, fully utilized GPU, assumed price of $0.35 per T4 GPU-hour (the gate's price_source); excludes idle capacity, the host machine, model load time, retrieval and storage"
+  },
+  "folded_int8": {
+    "latency": {
+      "n_runs": 28,
+      "mean_s": 19.356222456714267,
+      "p50_s": 19.527743284500048,
+      "p95_s": 26.33897071994986,
+      "percentile_method": "linear",
+      "sample_limit": "Descriptive sample percentiles, not a production SLA"
+    },
+    "throughput": {
+      "total_new_tokens": 3309,
+      "total_seconds": 541.9742287879994,
+      "tok_per_s": 6.10545635610722,
+      "per_row_tok_per_s": {
+        "min": 5.915770508121428,
+        "mean": 6.1062276394567885,
+        "max": 6.3280167163668395
+      },
+      "n_hit_limit": 0
+    },
+    "throughput_tok_s": 6.10545635610722,
+    "cost_per_1000": 1.8818549610694426,
+    "p50_cost_proxy": 1.8985305971041713,
+    "prompt_tokens": {
+      "min": 803,
+      "mean": 877.7857142857143,
+      "max": 981
+    },
+    "new_tokens": {
+      "min": 72,
+      "mean": 118.17857142857143,
+      "max": 194
+    },
+    "footprint_bytes": 1777233408,
+    "peak_bytes": 1958898688,
+    "n_runs": 28,
+    "warmups": 2,
+    "gpu": "Tesla T4",
+    "assumptions": "serial requests, fully utilized GPU, assumed price of $0.35 per T4 GPU-hour (the gate's price_source); excludes idle capacity, the host machine, model load time, retrieval and storage"
+  },
+  "folded_nf4": {
+    "latency": {
+      "n_runs": 28,
+      "mean_s": 6.979105635857146,
+      "p50_s": 7.25793543650002,
+      "p95_s": 9.986999596100144,
+      "percentile_method": "linear",
+      "sample_limit": "Descriptive sample percentiles, not a production SLA"
+    },
+    "throughput": {
+      "total_new_tokens": 3662,
+      "total_seconds": 195.4149578040001,
+      "tok_per_s": 18.739609501504802,
+      "per_row_tok_per_s": {
+        "min": 17.038791272702827,
+        "mean": 18.819092634279148,
+        "max": 20.474149485507112
+      },
+      "n_hit_limit": 0
+    },
+    "throughput_tok_s": 18.739609501504802,
+    "cost_per_1000": 0.678524159041667,
+    "p50_cost_proxy": 0.7056326118819464,
+    "prompt_tokens": {
+      "min": 803,
+      "mean": 877.7857142857143,
+      "max": 981
+    },
+    "new_tokens": {
+      "min": 73,
+      "mean": 130.78571428571428,
+      "max": 196
+    },
+    "footprint_bytes": 1122135552,
+    "peak_bytes": 1268445184,
+    "n_runs": 28,
+    "warmups": 2,
+    "gpu": "Tesla T4",
+    "assumptions": "serial requests, fully utilized GPU, assumed price of $0.35 per T4 GPU-hour (the gate's price_source); excludes idle capacity, the host machine, model load time, retrieval and storage"
+  }
+}

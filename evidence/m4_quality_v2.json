@@ -1,0 +1,62 @@
+{
+  "scores": {
+    "reference": {
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9866611008820122
+    },
+    "folded_half": {
+      "format_rate": 0.9642857142857143,
+      "n_format_ok": 27,
+      "n": 28,
+      "content_cosine": 0.9864986501201246
+    },
+    "folded_int8": {
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9870567084886908
+    },
+    "folded_nf4": {
+      "format_rate": 1.0,
+      "n_format_ok": 28,
+      "n": 28,
+      "content_cosine": 0.9823020397637144
+    }
+  },
+  "verdicts": {
+    "folded_int8": {
+      "format_drop_pts": 0.0,
+      "content_drop_pts": -0.039560760667856076,
+      "verdict": "PASS"
+    },
+    "folded_nf4": {
+      "format_drop_pts": 0.0,
+      "content_drop_pts": 0.4359061118297758,
+      "verdict": "PASS"
+    }
+  },
+  "control": {
+    "arm": "folded_half",
+    "format_drop_pts": 3.57142857142857,
+    "content_drop_pts": 0.016245076188758922,
+    "within_gate_limits": true,
+    "role": "control: measures what folding alone changes; no ship verdict"
+  },
+  "thresholds": {
+    "max_format_drop_pts": 3.6,
+    "max_content_drop_pts": 2.0
+  },
+  "determinism": {
+    "same": 28,
+    "different": [],
+    "against": "evidence/m3_eval_outputs_v1.json run_a (Module 3 session)"
+  },
+  "embedder": {
+    "id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "device": "cpu",
+    "prefix": "none"
+  }
+}
