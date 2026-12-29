@@ -866,3 +866,45 @@ def test_module4_summary():
               "folder: null", n["half_format"]]:
         assert s in text, s
     assert 'GATE["arm_to_ship"]' in issues and "m4-submission-1" in text
+
+
+# ---- Final review fix pass: each assertion pins one finding ------------------------------
+DRIVE_CREATED = {"build": "08:10:48Z", "first_compressed": "08:13:30Z"}
+
+
+def test_write_ups_answer_the_final_review():
+    note = _markdown("#### D4.3 · Decision note").source
+    d44 = _markdown("#### D4.4 · How the serving numbers were measured").source
+    summary = (ROOT / "submissions/module4/SUMMARY.md").read_text(encoding="utf-8")
+    step2a = next(r for r in _ev("m4_arm_reference_v2.json")["records"] if r["id"] == _ev("m4_reload_v2.json")["row_id"])
+    # 1. The reload time is one un-warmed generation; the reference path loads nothing.
+    for md in (note, summary):
+        assert "including the load" not in md and "does not include loading" in md
+        assert f"{step2a['seconds']:.1f} s in step 2a" in md and "loads nothing" in md
+    # 2. C4.4 states input and output lengths, per arm, from the bench file.
+    b = _ev("m4_bench_v2.json")
+    p = b["reference"]["prompt_tokens"]
+    assert all(v["prompt_tokens"] == p for v in b.values())
+    assert f"{p['min']}–{p['max']} tokens (mean {p['mean']:.0f})" in d44
+    for arm, v in b.items():
+        n = v["new_tokens"]
+        assert f"`{arm}` {n['min']}–{n['max']} (mean {n['mean']:.1f})" in d44, arm
+    assert "partly reflect" in d44
+    # 3. The fallback's own error on the deciding row; the review is relative, not a factual check.
+    assert "carries the factual check" not in note
+    assert "working as designed" in note and "relative to the reference, on 6 of 28 rows" in note
+    ref = _ev("m4_arm_reference_v2.json")["records"]
+    for md in (note, summary):
+        assert f"{sum('m3_space_heeler_' in r['text'] for r in ref)} of its {len(ref)} reports" in md
+    # 4. What was fixed before the results and what was written after.
+    assert "frozen on 2026-12-27" in note and "written on 2026-12-29" in note and "stricter reading" in note
+    # 5. Outside evidence for both sides of the chronology, and the exact GitHub record.
+    for md in (note, summary):
+        assert DRIVE_CREATED["build"] in md and DRIVE_CREATED["first_compressed"] in md
+        assert "07:24:26Z" in md and "4aa6444" in md and "branch" in md
+        assert "push of the gate commit and tag" not in md and "with the tag `m4-gate-frozen` at" not in md
+    # Re-graded minors: v1/v2, execution order, what PASS means, hedged causes, rule 3's wording.
+    assert "measurement attempt" in note and "24–31" in note and "32–34" in note
+    assert "PASS is the numeric gate verdict only" in note
+    assert "its unmerged LoRA layers add extra matrix multiplies" not in note and "likely" in note
+    assert "no compressed arm met the gate" in note
